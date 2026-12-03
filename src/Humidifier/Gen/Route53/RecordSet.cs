@@ -64,6 +64,14 @@ namespace Humidifier.Route53
         /// </summary>
         public dynamic SetIdentifier { get; set; }
         /// <summary>
+        /// AZAffinity
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordset.html#cfn-route53-recordset-azaffinity
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AZAffinity
+        /// </summary>
+        public Humidifier.Route53.RecordSetTypes.AZAffinity AZAffinity { get; set; }
+        /// <summary>
         /// TTL
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordset.html#cfn-route53-recordset-ttl
         /// Required: False
@@ -134,6 +142,26 @@ namespace Humidifier.Route53
 
     namespace RecordSetTypes
     {
+        public class AZAffinity : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// LocationId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-recordset-azaffinity.html#cfn-route53-recordset-azaffinity-locationid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic LocationId { get; set; }
+            /// <summary>
+            /// LocationType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-recordset-azaffinity.html#cfn-route53-recordset-azaffinity-locationtype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic LocationType { get; set; }
+        }
+
         public class AliasTarget : Humidifier.Base.BaseSubResource, IHaveHostedZoneId, IHaveDNSName, IHaveEvaluateTargetHealth
         {
             /// <summary>

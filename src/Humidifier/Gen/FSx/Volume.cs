@@ -121,6 +121,26 @@ namespace Humidifier.FSx
             public dynamic Clients { get; set; }
         }
 
+        public class CloneConfiguration : Humidifier.Base.BaseSubResource, IHaveSnapshotId
+        {
+            /// <summary>
+            /// SnapshotId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-cloneconfiguration.html#cfn-fsx-volume-cloneconfiguration-snapshotid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SnapshotId { get; set; }
+            /// <summary>
+            /// ParentVolumeId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-cloneconfiguration.html#cfn-fsx-volume-cloneconfiguration-parentvolumeid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ParentVolumeId { get; set; }
+        }
+
         public class NfsExports : Humidifier.Base.BaseSubResource
         {
             /// <summary>
@@ -160,6 +180,14 @@ namespace Humidifier.FSx
             /// Type: TieringPolicy
             /// </summary>
             public Humidifier.FSx.VolumeTypes.TieringPolicy TieringPolicy { get; set; }
+            /// <summary>
+            /// CloneConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-ontapconfiguration.html#cfn-fsx-volume-ontapconfiguration-cloneconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: CloneConfiguration
+            /// </summary>
+            public Humidifier.FSx.VolumeTypes.CloneConfiguration CloneConfiguration { get; set; }
             /// <summary>
             /// SizeInMegabytes
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-ontapconfiguration.html#cfn-fsx-volume-ontapconfiguration-sizeinmegabytes

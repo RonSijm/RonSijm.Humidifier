@@ -240,6 +240,33 @@ namespace Humidifier.ComputeOptimizer
             /// PrimitiveItemType: String
             /// </summary>
             public dynamic AccountIds { get; set; }
+            /// <summary>
+            /// ExcludedAccountIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-excludedaccountids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic ExcludedAccountIds { get; set; }
+            /// <summary>
+            /// OrganizationalUnitIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-organizationalunitids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic OrganizationalUnitIds { get; set; }
+            /// <summary>
+            /// ExcludedOrganizationalUnitIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-excludedorganizationalunitids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic ExcludedOrganizationalUnitIds { get; set; }
         }
 
         public class ResourceTagsCriteriaCondition : Humidifier.Base.BaseSubResource, IHaveKey, IHaveValues, IHaveComparison

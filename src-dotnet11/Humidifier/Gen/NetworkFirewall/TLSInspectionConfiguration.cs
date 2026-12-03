@@ -146,7 +146,7 @@ namespace Humidifier.NetworkFirewall
             public Union<IReadOnlyList<Humidifier.NetworkFirewall.TLSInspectionConfigurationTypes.ServerCertificate>, IReadOnlyList<Union<Humidifier.NetworkFirewall.TLSInspectionConfigurationTypes.ServerCertificate, BaseFunction>>, BaseFunction>? ServerCertificates { get; set; }
         }
 
-        public class ServerCertificateScope : Humidifier.Base.BaseSubResource, IHaveIntegerListOfProtocols, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesPortRangeDestinationPorts, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesAddressDestinations, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesAddressSources, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesPortRangeSourcePorts
+        public class ServerCertificateScope : Humidifier.Base.BaseSubResource, IHaveIntegerListOfProtocols, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesPortRangeDestinationPorts, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesAddressDestinations, IHaveDeploymentMode, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesAddressSources, IHaveListOfNetworkFirewallTLSInspectionConfigurationTypesPortRangeSourcePorts
         {
             /// <summary>
             /// Protocols
@@ -175,6 +175,14 @@ namespace Humidifier.NetworkFirewall
             /// ItemType: Address
             /// </summary>
             public Union<IReadOnlyList<Humidifier.NetworkFirewall.TLSInspectionConfigurationTypes.Address>, IReadOnlyList<Union<Humidifier.NetworkFirewall.TLSInspectionConfigurationTypes.Address, BaseFunction>>, BaseFunction>? Destinations { get; set; }
+            /// <summary>
+            /// DeploymentMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-servercertificatescope.html#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-deploymentmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? DeploymentMode { get; set; }
             /// <summary>
             /// Sources
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-tlsinspectionconfiguration-servercertificatescope.html#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-sources

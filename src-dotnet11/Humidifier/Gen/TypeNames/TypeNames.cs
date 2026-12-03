@@ -12,6 +12,21 @@ public class AWS
     {
         public const string InvestigationGroup = "AWS::AIOps::InvestigationGroup";
     }
+    public class APIPortal
+    {
+        public const string DiscoveryConfiguration = "AWS::APIPortal::DiscoveryConfiguration";
+        public const string DiscoveryEnablement = "AWS::APIPortal::DiscoveryEnablement";
+        public const string ManagedApi = "AWS::APIPortal::ManagedApi";
+        public const string OrganizationDiscoveryConfiguration = "AWS::APIPortal::OrganizationDiscoveryConfiguration";
+        public const string Portal = "AWS::APIPortal::Portal";
+        public const string PortalPublication = "AWS::APIPortal::PortalPublication";
+        public const string Product = "AWS::APIPortal::Product";
+        public const string ProductApiPage = "AWS::APIPortal::ProductApiPage";
+        public const string ProductDisplayOrder = "AWS::APIPortal::ProductDisplayOrder";
+        public const string ProductManagedApiAssociation = "AWS::APIPortal::ProductManagedApiAssociation";
+        public const string ProductPage = "AWS::APIPortal::ProductPage";
+        public const string ProductSharingPolicy = "AWS::APIPortal::ProductSharingPolicy";
+    }
     public class APS
     {
         public const string AnomalyDetector = "AWS::APS::AnomalyDetector";
@@ -45,6 +60,7 @@ public class AWS
     }
     public class AgentRegistry
     {
+        public const string Publisher = "AWS::AgentRegistry::Publisher";
         public const string Registry = "AWS::AgentRegistry::Registry";
         public const string RegistryRecord = "AWS::AgentRegistry::RegistryRecord";
     }
@@ -61,6 +77,18 @@ public class AWS
         public const string Domain = "AWS::Amplify::Domain";
         public const string Jobs = "AWS::Amplify::Jobs";
         public const string Webhook = "AWS::Amplify::Webhook";
+    }
+    public class AmplifyGen3
+    {
+        public const string Alias = "AWS::AmplifyGen3::Alias";
+        public const string App = "AWS::AmplifyGen3::App";
+        public const string Branch = "AWS::AmplifyGen3::Branch";
+        public const string Deployment = "AWS::AmplifyGen3::Deployment";
+        public const string DomainAssociation = "AWS::AmplifyGen3::DomainAssociation";
+        public const string Environment = "AWS::AmplifyGen3::Environment";
+        public const string IntegrationConfiguration = "AWS::AmplifyGen3::IntegrationConfiguration";
+        public const string IntegrationConnection = "AWS::AmplifyGen3::IntegrationConnection";
+        public const string NetworkConnector = "AWS::AmplifyGen3::NetworkConnector";
     }
     public class AmplifyUIBuilder
     {
@@ -219,6 +247,10 @@ public class AWS
     {
         public const string ComplianceInquiry = "AWS::Artifact::ComplianceInquiry";
         public const string Report = "AWS::Artifact::Report";
+    }
+    public class Assurance
+    {
+        public const string Environment = "AWS::Assurance::Environment";
     }
     public class Athena
     {
@@ -492,6 +524,11 @@ public class AWS
     {
         public const string EnvironmentEC2 = "AWS::Cloud9::EnvironmentEC2";
     }
+    public class CloudExtensions
+    {
+        public const string Profile = "AWS::CloudExtensions::Profile";
+        public const string ProfileEntry = "AWS::CloudExtensions::ProfileEntry";
+    }
     public class CloudFormation
     {
         public const string ChangeSet = "AWS::CloudFormation::ChangeSet";
@@ -570,6 +607,7 @@ public class AWS
         public const string Domain = "AWS::CloudWatch::Domain";
         public const string DomainAccessGrantForOrganization = "AWS::CloudWatch::DomainAccessGrantForOrganization";
         public const string DomainForOrganization = "AWS::CloudWatch::DomainForOrganization";
+        public const string Experiment = "AWS::CloudWatch::Experiment";
         public const string InsightRule = "AWS::CloudWatch::InsightRule";
         public const string Integration = "AWS::CloudWatch::Integration";
         public const string LogAlarm = "AWS::CloudWatch::LogAlarm";
@@ -644,6 +682,7 @@ public class AWS
     }
     public class Cognito
     {
+        public const string CIMDPolicy = "AWS::Cognito::CIMDPolicy";
         public const string IdentityPool = "AWS::Cognito::IdentityPool";
         public const string IdentityPoolPrincipalTag = "AWS::Cognito::IdentityPoolPrincipalTag";
         public const string IdentityPoolRoleAttachment = "AWS::Cognito::IdentityPoolRoleAttachment";
@@ -765,6 +804,11 @@ public class AWS
         public const string EnabledBaseline = "AWS::ControlTower::EnabledBaseline";
         public const string EnabledControl = "AWS::ControlTower::EnabledControl";
         public const string LandingZone = "AWS::ControlTower::LandingZone";
+    }
+    public class CredentialBroker
+    {
+        public const string CredentialProvider = "AWS::CredentialBroker::CredentialProvider";
+        public const string CredentialProviderPool = "AWS::CredentialBroker::CredentialProviderPool";
     }
     public class CustomerProfiles
     {
@@ -1105,6 +1149,7 @@ public class AWS
     }
     public class ECR
     {
+        public const string PublicPremiumRepository = "AWS::ECR::PublicPremiumRepository";
         public const string PublicRepository = "AWS::ECR::PublicRepository";
         public const string PullThroughCacheRule = "AWS::ECR::PullThroughCacheRule";
         public const string PullTimeUpdateExclusion = "AWS::ECR::PullTimeUpdateExclusion";
@@ -1217,6 +1262,11 @@ public class AWS
     {
         public const string LoadBalancer = "AWS::ElasticLoadBalancing::LoadBalancer";
     }
+    public class ElasticLoadBalancingProxy
+    {
+        public const string CertificateAssociation = "AWS::ElasticLoadBalancingProxy::CertificateAssociation";
+        public const string Proxy = "AWS::ElasticLoadBalancingProxy::Proxy";
+    }
     public class ElasticLoadBalancingV2
     {
         public const string Listener = "AWS::ElasticLoadBalancingV2::Listener";
@@ -1297,12 +1347,17 @@ public class AWS
     public class FSx
     {
         public const string Backup = "AWS::FSx::Backup";
+        public const string ClusterPeer = "AWS::FSx::ClusterPeer";
         public const string DataRepositoryAssociation = "AWS::FSx::DataRepositoryAssociation";
         public const string FileCache = "AWS::FSx::FileCache";
         public const string FileSystem = "AWS::FSx::FileSystem";
         public const string S3AccessPointAttachment = "AWS::FSx::S3AccessPointAttachment";
+        public const string SnapmirrorPolicy = "AWS::FSx::SnapmirrorPolicy";
+        public const string SnapmirrorRelationship = "AWS::FSx::SnapmirrorRelationship";
         public const string Snapshot = "AWS::FSx::Snapshot";
+        public const string SnapshotPolicy = "AWS::FSx::SnapshotPolicy";
         public const string StorageVirtualMachine = "AWS::FSx::StorageVirtualMachine";
+        public const string StorageVirtualMachinePeer = "AWS::FSx::StorageVirtualMachinePeer";
         public const string Task = "AWS::FSx::Task";
         public const string Volume = "AWS::FSx::Volume";
     }
@@ -1675,6 +1730,7 @@ public class AWS
     public class Kinesis
     {
         public const string Channel = "AWS::Kinesis::Channel";
+        public const string Queue = "AWS::Kinesis::Queue";
         public const string ResourcePolicy = "AWS::Kinesis::ResourcePolicy";
         public const string Stream = "AWS::Kinesis::Stream";
         public const string StreamConsumer = "AWS::Kinesis::StreamConsumer";
@@ -2031,6 +2087,8 @@ public class AWS
         public const string LinkAssociation = "AWS::NetworkManager::LinkAssociation";
         public const string Site = "AWS::NetworkManager::Site";
         public const string SiteToSiteVpnAttachment = "AWS::NetworkManager::SiteToSiteVpnAttachment";
+        public const string SseConnect = "AWS::NetworkManager::SseConnect";
+        public const string SseConnectTransitGatewayAttachment = "AWS::NetworkManager::SseConnectTransitGatewayAttachment";
         public const string TransitGatewayPeering = "AWS::NetworkManager::TransitGatewayPeering";
         public const string TransitGatewayRegistration = "AWS::NetworkManager::TransitGatewayRegistration";
         public const string TransitGatewayRouteTableAttachment = "AWS::NetworkManager::TransitGatewayRouteTableAttachment";
@@ -2118,6 +2176,10 @@ public class AWS
     {
         public const string DataSource = "AWS::OpenSearch::DataSource";
     }
+    public class OpenSearchMemory
+    {
+        public const string Space = "AWS::OpenSearchMemory::Space";
+    }
     public class OpenSearchServerless
     {
         public const string AccessPolicy = "AWS::OpenSearchServerless::AccessPolicy";
@@ -2134,6 +2196,7 @@ public class AWS
     {
         public const string Application = "AWS::OpenSearchService::Application";
         public const string Domain = "AWS::OpenSearchService::Domain";
+        public const string ReplicationPeer = "AWS::OpenSearchService::ReplicationPeer";
     }
     public class OpsWorks
     {
@@ -2385,6 +2448,7 @@ public class AWS
     }
     public class RedshiftServerless
     {
+        public const string ExpressConfiguration = "AWS::RedshiftServerless::ExpressConfiguration";
         public const string Namespace = "AWS::RedshiftServerless::Namespace";
         public const string RecoveryPoint = "AWS::RedshiftServerless::RecoveryPoint";
         public const string Snapshot = "AWS::RedshiftServerless::Snapshot";
@@ -2551,6 +2615,7 @@ public class AWS
     public class S3Tables
     {
         public const string Namespace = "AWS::S3Tables::Namespace";
+        public const string StorageLens = "AWS::S3Tables::StorageLens";
         public const string Table = "AWS::S3Tables::Table";
         public const string TableBucket = "AWS::S3Tables::TableBucket";
         public const string TableBucketPolicy = "AWS::S3Tables::TableBucketPolicy";
@@ -2702,6 +2767,7 @@ public class AWS
         public const string Domain = "AWS::SageMaker::Domain";
         public const string Endpoint = "AWS::SageMaker::Endpoint";
         public const string EndpointConfig = "AWS::SageMaker::EndpointConfig";
+        public const string EndpointPolicy = "AWS::SageMaker::EndpointPolicy";
         public const string Experiment = "AWS::SageMaker::Experiment";
         public const string Extension = "AWS::SageMaker::Extension";
         public const string FeatureGroup = "AWS::SageMaker::FeatureGroup";
@@ -2713,6 +2779,7 @@ public class AWS
         public const string ImageVersion = "AWS::SageMaker::ImageVersion";
         public const string InferenceComponent = "AWS::SageMaker::InferenceComponent";
         public const string InferenceExperiment = "AWS::SageMaker::InferenceExperiment";
+        public const string InferenceRouter = "AWS::SageMaker::InferenceRouter";
         public const string MlflowApp = "AWS::SageMaker::MlflowApp";
         public const string MlflowTrackingServer = "AWS::SageMaker::MlflowTrackingServer";
         public const string Model = "AWS::SageMaker::Model";

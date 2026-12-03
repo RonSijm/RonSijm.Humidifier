@@ -109,6 +109,18 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.CapacityProviderTypes.Ec2Configuration, BaseFunction>? Ec2Configuration { get; set; }
         }
 
+        public class CpuOptions : Humidifier.Base.BaseSubResource, IHaveNestedVirtualization
+        {
+            /// <summary>
+            /// NestedVirtualization
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-cpuoptions.html#cfn-bedrockagentcore-capacityprovider-cpuoptions-nestedvirtualization
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? NestedVirtualization { get; set; }
+        }
+
         public class EbsVolumeConfiguration : Humidifier.Base.BaseSubResource, IHaveSnapshotId, IHaveVolumeType, IHaveKmsKeyId, IHaveEncrypted_Boolean, IHaveSizeGiB_Integer, IHaveThroughput_Integer, IHaveIops_Integer, IHaveName
         {
             /// <summary>
@@ -359,7 +371,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedInstanceTypes { get; set; }
         }
 
-        public class LaunchParameters : Humidifier.Base.BaseSubResource, IHaveOperatingSystem, IHaveSshKeyName, IHaveListOfBedrockAgentCoreCapacityProviderTypesLicenseSpecificationLicenseSpecifications, IHaveStringDictionaryOfPropagatedTags, IHaveListOfBedrockAgentCoreCapacityProviderTypesEphemeralBlockDeviceMappingEphemeralVolumes, IHaveBedrockAgentCoreCapacityProviderTypesInstanceRequirementsInstanceRequirements, IHaveInstanceProfileArn, IHaveBedrockAgentCoreCapacityProviderTypesCapacityReservationSpecificationCapacityReservationSpecification, IHaveMonitoring
+        public class LaunchParameters : Humidifier.Base.BaseSubResource, IHaveOperatingSystem, IHaveSshKeyName, IHaveListOfBedrockAgentCoreCapacityProviderTypesLicenseSpecificationLicenseSpecifications, IHaveStringDictionaryOfPropagatedTags, IHaveBedrockAgentCoreCapacityProviderTypesCpuOptionsCpuOptions, IHaveListOfBedrockAgentCoreCapacityProviderTypesEphemeralBlockDeviceMappingEphemeralVolumes, IHaveBedrockAgentCoreCapacityProviderTypesInstanceRequirementsInstanceRequirements, IHaveInstanceProfileArn, IHaveBedrockAgentCoreCapacityProviderTypesCapacityReservationSpecificationCapacityReservationSpecification, IHaveMonitoring
         {
             /// <summary>
             /// OperatingSystem
@@ -395,6 +407,14 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? PropagatedTags { get; set; }
+            /// <summary>
+            /// CpuOptions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-launchparameters.html#cfn-bedrockagentcore-capacityprovider-launchparameters-cpuoptions
+            /// Required: False
+            /// UpdateType: Immutable
+            /// Type: CpuOptions
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.CapacityProviderTypes.CpuOptions, BaseFunction>? CpuOptions { get; set; }
             /// <summary>
             /// EphemeralVolumes
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-launchparameters.html#cfn-bedrockagentcore-capacityprovider-launchparameters-ephemeralvolumes

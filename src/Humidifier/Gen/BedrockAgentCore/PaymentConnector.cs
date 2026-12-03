@@ -79,6 +79,22 @@ namespace Humidifier.BedrockAgentCore
         public class CredentialsProviderConfiguration : Humidifier.Base.BaseSubResource
         {
             /// <summary>
+            /// PayPal
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentconnector-credentialsproviderconfiguration.html#cfn-bedrockagentcore-paymentconnector-credentialsproviderconfiguration-paypal
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PaymentCredentialProviderConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.PaymentConnectorTypes.PaymentCredentialProviderConfiguration PayPal { get; set; }
+            /// <summary>
+            /// Stripe
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentconnector-credentialsproviderconfiguration.html#cfn-bedrockagentcore-paymentconnector-credentialsproviderconfiguration-stripe
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PaymentCredentialProviderConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.PaymentConnectorTypes.PaymentCredentialProviderConfiguration Stripe { get; set; }
+            /// <summary>
             /// CoinbaseCDP
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentconnector-credentialsproviderconfiguration.html#cfn-bedrockagentcore-paymentconnector-credentialsproviderconfiguration-coinbasecdp
             /// Required: False
@@ -94,6 +110,14 @@ namespace Humidifier.BedrockAgentCore
             /// Type: PaymentCredentialProviderConfiguration
             /// </summary>
             public Humidifier.BedrockAgentCore.PaymentConnectorTypes.PaymentCredentialProviderConfiguration StripePrivy { get; set; }
+            /// <summary>
+            /// AmazonPay
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentconnector-credentialsproviderconfiguration.html#cfn-bedrockagentcore-paymentconnector-credentialsproviderconfiguration-amazonpay
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PaymentCredentialProviderConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.PaymentConnectorTypes.PaymentCredentialProviderConfiguration AmazonPay { get; set; }
         }
 
         public class PaymentCredentialProviderConfiguration : Humidifier.Base.BaseSubResource

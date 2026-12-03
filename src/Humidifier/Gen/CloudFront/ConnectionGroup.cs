@@ -1,6 +1,7 @@
 namespace Humidifier.CloudFront
 {
     using global::System.Collections.Generic;
+    using ConnectionGroupTypes;
 
     public class ConnectionGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveName, IHaveTags, IHaveEnabled
     {
@@ -34,6 +35,14 @@ namespace Humidifier.CloudFront
         /// </summary>
         public dynamic AnycastIpListId { get; set; }
         /// <summary>
+        /// ViewerFallback
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-connectiongroup.html#cfn-cloudfront-connectiongroup-viewerfallback
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: ViewerFallback
+        /// </summary>
+        public Humidifier.CloudFront.ConnectionGroupTypes.ViewerFallback ViewerFallback { get; set; }
+        /// <summary>
         /// Enabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-connectiongroup.html#cfn-cloudfront-connectiongroup-enabled
         /// Required: False
@@ -51,5 +60,20 @@ namespace Humidifier.CloudFront
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
         public dynamic Name { get => GivenName; set => GivenName = value; }
+    }
+
+    namespace ConnectionGroupTypes
+    {
+        public class ViewerFallback : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// DistributionId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-connectiongroup-viewerfallback.html#cfn-cloudfront-connectiongroup-viewerfallback-distributionid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic DistributionId { get; set; }
+        }
     }
 }

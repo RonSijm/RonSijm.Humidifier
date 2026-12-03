@@ -42,6 +42,14 @@ namespace Humidifier.MGN
         [Required]
         public Humidifier.MGN.NetworkMigrationDefinitionTypes.TargetS3Configuration TargetS3Configuration { get; set; }
         /// <summary>
+        /// VpcProvisioningStrategy
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-vpcprovisioningstrategy
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic VpcProvisioningStrategy { get; set; }
+        /// <summary>
         /// TargetDeployment
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-targetdeployment
         /// Required: False
@@ -80,10 +88,39 @@ namespace Humidifier.MGN
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
         public dynamic Name { get => GivenName; set => GivenName = value; }
+        /// <summary>
+        /// CidrMappings
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-cidrmappings
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: CidrMapping
+        /// </summary>
+        public List<Humidifier.MGN.NetworkMigrationDefinitionTypes.CidrMapping> CidrMappings { get; set; }
     }
 
     namespace NetworkMigrationDefinitionTypes
     {
+        public class CidrMapping : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// UpdatedCidr
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html#cfn-mgn-networkmigrationdefinition-cidrmapping-updatedcidr
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic UpdatedCidr { get; set; }
+            /// <summary>
+            /// OriginalCidr
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html#cfn-mgn-networkmigrationdefinition-cidrmapping-originalcidr
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic OriginalCidr { get; set; }
+        }
+
         public class SourceConfiguration : Humidifier.Base.BaseSubResource
         {
             /// <summary>

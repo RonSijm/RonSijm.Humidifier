@@ -364,6 +364,14 @@ namespace Humidifier.EventsV2
             /// </summary>
             public dynamic TargetArn { get; set; }
             /// <summary>
+            /// MskParameters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-invokeconfiguration.html#cfn-eventsv2-subscriber-invokeconfiguration-mskparameters
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MskParameters
+            /// </summary>
+            public Humidifier.EventsV2.SubscriberTypes.MskParameters MskParameters { get; set; }
+            /// <summary>
             /// KinesisParameters
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-invokeconfiguration.html#cfn-eventsv2-subscriber-invokeconfiguration-kinesisparameters
             /// Required: False
@@ -511,6 +519,87 @@ namespace Humidifier.EventsV2
             /// PrimitiveType: String
             /// </summary>
             public dynamic BinaryValue { get; set; }
+        }
+
+        public class MskHeader : Humidifier.Base.BaseSubResource, IHaveValue, IHaveKey
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskheader.html#cfn-eventsv2-subscriber-mskheader-value
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Value { get; set; }
+            /// <summary>
+            /// Key
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskheader.html#cfn-eventsv2-subscriber-mskheader-key
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Key { get; set; }
+        }
+
+        public class MskParameters : Humidifier.Base.BaseSubResource, IHaveClientId, IHaveCompression, IHaveTopicName, IHavePartitionKey
+        {
+            /// <summary>
+            /// Compression
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-compression
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Compression { get; set; }
+            /// <summary>
+            /// Acks
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-acks
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Acks { get; set; }
+            /// <summary>
+            /// Headers
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-headers
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: MskHeader
+            /// </summary>
+            public List<Humidifier.EventsV2.SubscriberTypes.MskHeader> Headers { get; set; }
+            /// <summary>
+            /// PartitionKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-partitionkey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic PartitionKey { get; set; }
+            /// <summary>
+            /// ClientId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-clientid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ClientId { get; set; }
+            /// <summary>
+            /// Connectivity
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-connectivity
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Connectivity { get; set; }
+            /// <summary>
+            /// TopicName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-subscriber-mskparameters.html#cfn-eventsv2-subscriber-mskparameters-topicname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic TopicName { get; set; }
         }
 
         public class OnFailureConfiguration : Humidifier.Base.BaseSubResource, IHaveArn

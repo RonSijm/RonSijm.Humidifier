@@ -29,6 +29,14 @@ namespace Humidifier.CloudFront
         [Required]
         public dynamic Domains { get; set; }
         /// <summary>
+        /// OnDomainTakeover
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distributiontenant.html#cfn-cloudfront-distributiontenant-ondomaintakeover
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic OnDomainTakeover { get; set; }
+        /// <summary>
         /// Parameters
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distributiontenant.html#cfn-cloudfront-distributiontenant-parameters
         /// Required: False
@@ -37,6 +45,15 @@ namespace Humidifier.CloudFront
         /// ItemType: Parameter
         /// </summary>
         public List<Humidifier.CloudFront.DistributionTenantTypes.Parameter> Parameters { get; set; }
+        /// <summary>
+        /// DomainMappings
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distributiontenant.html#cfn-cloudfront-distributiontenant-domainmappings
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: DomainMapping
+        /// </summary>
+        public List<Humidifier.CloudFront.DistributionTenantTypes.DomainMapping> DomainMappings { get; set; }
         /// <summary>
         /// Customizations
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distributiontenant.html#cfn-cloudfront-distributiontenant-customizations
@@ -133,6 +150,26 @@ namespace Humidifier.CloudFront
             public Humidifier.CloudFront.DistributionTenantTypes.Certificate Certificate { get; set; }
         }
 
+        public class DomainMapping : Humidifier.Base.BaseSubResource, IHaveDomain
+        {
+            /// <summary>
+            /// ServeOn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainmapping.html#cfn-cloudfront-distributiontenant-domainmapping-serveon
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ServeOn { get; set; }
+            /// <summary>
+            /// Domain
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainmapping.html#cfn-cloudfront-distributiontenant-domainmapping-domain
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Domain { get; set; }
+        }
+
         public class DomainResult : Humidifier.Base.BaseSubResource, IHaveStatus, IHaveDomain
         {
             /// <summary>
@@ -143,6 +180,30 @@ namespace Humidifier.CloudFront
             /// PrimitiveType: String
             /// </summary>
             public dynamic Status { get; set; }
+            /// <summary>
+            /// ServeOn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainresult.html#cfn-cloudfront-distributiontenant-domainresult-serveon
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ServeOn { get; set; }
+            /// <summary>
+            /// StatusReason
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainresult.html#cfn-cloudfront-distributiontenant-domainresult-statusreason
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic StatusReason { get; set; }
+            /// <summary>
+            /// StatusReasonCode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainresult.html#cfn-cloudfront-distributiontenant-domainresult-statusreasoncode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic StatusReasonCode { get; set; }
             /// <summary>
             /// Domain
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distributiontenant-domainresult.html#cfn-cloudfront-distributiontenant-domainresult-domain

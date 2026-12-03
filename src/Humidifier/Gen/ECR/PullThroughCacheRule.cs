@@ -38,6 +38,14 @@ namespace Humidifier.ECR
         /// </summary>
         public dynamic UpstreamRegistry { get; set; }
         /// <summary>
+        /// UpstreamRoleArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecr-pullthroughcacherule.html#cfn-ecr-pullthroughcacherule-upstreamrolearn
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic UpstreamRoleArn { get; set; }
+        /// <summary>
         /// CredentialArn
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecr-pullthroughcacherule.html#cfn-ecr-pullthroughcacherule-credentialarn
         /// Required: False

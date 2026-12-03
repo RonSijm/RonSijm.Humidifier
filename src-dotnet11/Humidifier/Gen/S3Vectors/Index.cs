@@ -61,7 +61,7 @@ namespace Humidifier.S3Vectors
         /// MetadataConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3vectors-index.html#cfn-s3vectors-index-metadataconfiguration
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Mutable
         /// Type: MetadataConfiguration
         /// </summary>
         public Union<Humidifier.S3Vectors.IndexTypes.MetadataConfiguration, BaseFunction>? MetadataConfiguration { get; set; }
@@ -108,7 +108,7 @@ namespace Humidifier.S3Vectors
             public Union<string, BaseFunction>? SseType { get; set; }
         }
 
-        public class MetadataConfiguration : Humidifier.Base.BaseSubResource, IHaveStringListOfNonFilterableMetadataKeys
+        public class MetadataConfiguration : Humidifier.Base.BaseSubResource, IHaveStringListOfNonFilterableMetadataKeys, IHaveListOfS3VectorsIndexTypesTextSearchConfigurationTextSearchConfigurations
         {
             /// <summary>
             /// NonFilterableMetadataKeys
@@ -119,6 +119,35 @@ namespace Humidifier.S3Vectors
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NonFilterableMetadataKeys { get; set; }
+            /// <summary>
+            /// TextSearchConfigurations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-metadataconfiguration.html#cfn-s3vectors-index-metadataconfiguration-textsearchconfigurations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: TextSearchConfiguration
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.S3Vectors.IndexTypes.TextSearchConfiguration>, IReadOnlyList<Union<Humidifier.S3Vectors.IndexTypes.TextSearchConfiguration, BaseFunction>>, BaseFunction>? TextSearchConfigurations { get; set; }
+        }
+
+        public class TextSearchConfiguration : Humidifier.Base.BaseSubResource, IHaveLanguage, IHaveMetadataKey
+        {
+            /// <summary>
+            /// Language
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-textsearchconfiguration.html#cfn-s3vectors-index-textsearchconfiguration-language
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Language { get; set; }
+            /// <summary>
+            /// MetadataKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-textsearchconfiguration.html#cfn-s3vectors-index-textsearchconfiguration-metadatakey
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? MetadataKey { get; set; }
         }
     }
 }

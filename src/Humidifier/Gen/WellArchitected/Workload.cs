@@ -58,6 +58,15 @@ namespace Humidifier.WellArchitected
         /// </summary>
         public dynamic NonAwsRegions { get; set; }
         /// <summary>
+        /// ProfileArns
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-profilearns
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public dynamic ProfileArns { get; set; }
+        /// <summary>
         /// IndustryType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-industrytype
         /// Required: False
@@ -93,6 +102,15 @@ namespace Humidifier.WellArchitected
         /// </summary>
         [Required]
         public dynamic Environment { get; set; }
+        /// <summary>
+        /// PillarPriorities
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-pillarpriorities
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public dynamic PillarPriorities { get; set; }
         /// <summary>
         /// DiscoveryConfig
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-discoveryconfig

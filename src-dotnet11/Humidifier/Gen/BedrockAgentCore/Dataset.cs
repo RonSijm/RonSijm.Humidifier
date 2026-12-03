@@ -3,7 +3,7 @@ namespace Humidifier.BedrockAgentCore
     using global::System.Collections.Generic;
     using DatasetTypes;
 
-    public class Dataset : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveKmsKeyArn, IHaveDatasetName, IHaveSchemaType, IHaveBedrockAgentCoreDatasetTypesDataSourceTypeSource
+    public class Dataset : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveKmsKeyArn, IHaveDatasetName, IHaveBedrockAgentCoreDatasetTypesDataSourceTypeSource
     {
         public class Attributes
         {
@@ -33,16 +33,6 @@ namespace Humidifier.BedrockAgentCore
         /// </summary>
         public Union<string, BaseFunction>? KmsKeyArn { get; set; }
         public Union<string, BaseFunction>? DatasetName { get => GivenName; set => GivenName = value; }
-
-        /// <summary>
-        /// SchemaType
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-dataset.html#cfn-bedrockagentcore-dataset-schematype
-        /// Required: True
-        /// UpdateType: Immutable
-        /// PrimitiveType: String
-        /// </summary>
-        [Required]
-        public Union<string, BaseFunction>? SchemaType { get; set; }
         /// <summary>
         /// Source
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-dataset.html#cfn-bedrockagentcore-dataset-source

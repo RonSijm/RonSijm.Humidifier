@@ -3,7 +3,7 @@ namespace Humidifier.Glue
     using global::System.Collections.Generic;
     using UserDefinedFunctionTypes;
 
-    public class UserDefinedFunction : Humidifier.Base.BaseResource, IHaveFunctionName, IHaveOwnerName, IHaveOwnerType, IHaveFunctionType, IHaveListOfGlueUserDefinedFunctionTypesResourceUriResourceUris, IHaveDatabaseName, IHaveClassName
+    public class UserDefinedFunction : Humidifier.Base.BaseResource, IHaveFunctionName, IHaveOwnerName, IHaveOwnerType, IHaveFunctionType, IHaveListOfGlueUserDefinedFunctionTypesResourceUriResourceUris, IHaveDatabaseName, IHaveClassName, IHaveArtifactLocation, IHaveGovernanceMode
     {
         public class Attributes
         {
@@ -72,12 +72,36 @@ namespace Humidifier.Glue
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? ClassName { get; set; }
+        /// <summary>
+        /// ArtifactLocation
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-glue-userdefinedfunction.html#cfn-glue-userdefinedfunction-artifactlocation
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? ArtifactLocation { get; set; }
+        /// <summary>
+        /// GovernanceMode
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-glue-userdefinedfunction.html#cfn-glue-userdefinedfunction-governancemode
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? GovernanceMode { get; set; }
     }
 
     namespace UserDefinedFunctionTypes
     {
-        public class ResourceUri : Humidifier.Base.BaseSubResource, IHaveResourceType, IHaveUri
+        public class ResourceUri : Humidifier.Base.BaseSubResource, IHaveLastModified, IHaveResourceType, IHaveUri
         {
+            /// <summary>
+            /// LastModified
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-userdefinedfunction-resourceuri.html#cfn-glue-userdefinedfunction-resourceuri-lastmodified
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? LastModified { get; set; }
             /// <summary>
             /// ResourceType
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-glue-userdefinedfunction-resourceuri.html#cfn-glue-userdefinedfunction-resourceuri-resourcetype

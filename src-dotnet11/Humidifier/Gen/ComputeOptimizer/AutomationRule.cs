@@ -221,7 +221,7 @@ namespace Humidifier.ComputeOptimizer
             public Union<string, BaseFunction>? Comparison { get; set; }
         }
 
-        public class OrganizationConfiguration : Humidifier.Base.BaseSubResource, IHaveRuleApplyOrder, IHaveStringListOfAccountIds
+        public class OrganizationConfiguration : Humidifier.Base.BaseSubResource, IHaveRuleApplyOrder, IHaveStringListOfAccountIds, IHaveStringListOfExcludedAccountIds, IHaveStringListOfOrganizationalUnitIds, IHaveStringListOfExcludedOrganizationalUnitIds
         {
             /// <summary>
             /// RuleApplyOrder
@@ -240,6 +240,33 @@ namespace Humidifier.ComputeOptimizer
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AccountIds { get; set; }
+            /// <summary>
+            /// ExcludedAccountIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-excludedaccountids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ExcludedAccountIds { get; set; }
+            /// <summary>
+            /// OrganizationalUnitIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-organizationalunitids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? OrganizationalUnitIds { get; set; }
+            /// <summary>
+            /// ExcludedOrganizationalUnitIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-computeoptimizer-automationrule-organizationconfiguration.html#cfn-computeoptimizer-automationrule-organizationconfiguration-excludedorganizationalunitids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ExcludedOrganizationalUnitIds { get; set; }
         }
 
         public class ResourceTagsCriteriaCondition : Humidifier.Base.BaseSubResource, IHaveComparison, IHaveStringListOfValues, IHaveKey

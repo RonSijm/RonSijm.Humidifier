@@ -3,7 +3,7 @@ namespace Humidifier.WAFv2
     using global::System.Collections.Generic;
     using WebACLTypes;
 
-    public class WebACL : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveWAFv2WebACLTypesAssociationConfigAssociationConfig, IHaveWAFv2WebACLTypesChallengeConfigChallengeConfig, IHaveWAFv2WebACLTypesDataProtectionConfigDataProtectionConfig, IHaveWAFv2WebACLTypesMonetizationConfigMonetizationConfig, IHaveWAFv2WebACLTypesOnSourceDDoSProtectionConfigOnSourceDDoSProtectionConfig, IHaveListOfWAFv2WebACLTypesRuleRules, IHaveWAFv2WebACLTypesVisibilityConfigVisibilityConfig, IHaveName, IHaveStringListOfTokenDomains, IHaveWAFv2WebACLTypesDefaultActionDefaultAction, IHaveScope, IHaveWAFv2WebACLTypesApplicationConfigApplicationConfig, IHaveMapOfWAFv2WebACLTypesCustomResponseBodyCustomResponseBodies, IHaveWAFv2WebACLTypesCaptchaConfigCaptchaConfig
+    public class WebACL : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveWAFv2WebACLTypesAssociationConfigAssociationConfig, IHaveWAFv2WebACLTypesChallengeConfigChallengeConfig, IHaveWAFv2WebACLTypesDataProtectionConfigDataProtectionConfig, IHaveWAFv2WebACLTypesMonetizationConfigMonetizationConfig, IHaveWAFv2WebACLTypesOnSourceDDoSProtectionConfigOnSourceDDoSProtectionConfig, IHaveListOfWAFv2WebACLTypesRuleRules, IHaveWAFv2WebACLTypesVisibilityConfigVisibilityConfig, IHaveName, IHaveStringListOfTokenDomains, IHaveWAFv2WebACLTypesDefaultActionDefaultAction, IHaveScope, IHaveWAFv2WebACLTypesApplicationConfigApplicationConfig, IHaveMapOfWAFv2WebACLTypesCustomResponseBodyCustomResponseBodies, IHaveWAFv2WebACLTypesAnalyticsConfigAnalyticsConfig, IHaveWAFv2WebACLTypesCaptchaConfigCaptchaConfig
     {
         public class Attributes
         {
@@ -128,6 +128,14 @@ namespace Humidifier.WAFv2
         /// ItemType: CustomResponseBody
         /// </summary>
         public Union<IReadOnlyDictionary<string, Humidifier.WAFv2.WebACLTypes.CustomResponseBody>, IReadOnlyDictionary<string, Union<Humidifier.WAFv2.WebACLTypes.CustomResponseBody, BaseFunction>>, BaseFunction>? CustomResponseBodies { get; set; }
+        /// <summary>
+        /// AnalyticsConfig
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wafv2-webacl.html#cfn-wafv2-webacl-analyticsconfig
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AnalyticsConfig
+        /// </summary>
+        public Union<Humidifier.WAFv2.WebACLTypes.AnalyticsConfig, BaseFunction>? AnalyticsConfig { get; set; }
         /// <summary>
         /// CaptchaConfig
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wafv2-webacl.html#cfn-wafv2-webacl-captchaconfig
@@ -279,6 +287,18 @@ namespace Humidifier.WAFv2
             /// Type: CustomRequestHandling
             /// </summary>
             public Union<Humidifier.WAFv2.WebACLTypes.CustomRequestHandling, BaseFunction>? CustomRequestHandling { get; set; }
+        }
+
+        public class AnalyticsConfig : Humidifier.Base.BaseSubResource, IHaveMode
+        {
+            /// <summary>
+            /// Mode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-analyticsconfig.html#cfn-wafv2-webacl-analyticsconfig-mode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Mode { get; set; }
         }
 
         public class AndStatement : Humidifier.Base.BaseSubResource, IHaveListOfWAFv2WebACLTypesStatementStatements

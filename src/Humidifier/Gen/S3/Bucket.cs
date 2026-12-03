@@ -41,6 +41,14 @@ namespace Humidifier.S3
         /// </summary>
         public dynamic BucketNamePrefix { get; set; }
         /// <summary>
+        /// DefaultStorageClass
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html#cfn-s3-bucket-defaultstorageclass
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic DefaultStorageClass { get; set; }
+        /// <summary>
         /// WebsiteConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html#cfn-s3-bucket-websiteconfiguration
         /// Required: False

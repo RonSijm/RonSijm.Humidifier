@@ -3,7 +3,7 @@ namespace Humidifier.Route53
     using global::System.Collections.Generic;
     using RecordSetTypes;
 
-    public class RecordSet : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveHealthCheckId, IHaveRoute53RecordSetTypesAliasTargetAliasTarget, IHaveComment, IHaveHostedZoneName, IHaveStringListOfResourceRecords, IHaveHostedZoneId, IHaveSetIdentifier, IHaveTTL, IHaveWeight_Integer, IHaveName, IHaveType, IHaveRoute53RecordSetTypesCidrRoutingConfigCidrRoutingConfig, IHaveFailover, IHaveRegion, IHaveRoute53RecordSetTypesGeoLocationGeoLocation, IHaveMultiValueAnswer_Boolean
+    public class RecordSet : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveHealthCheckId, IHaveRoute53RecordSetTypesAliasTargetAliasTarget, IHaveComment, IHaveHostedZoneName, IHaveStringListOfResourceRecords, IHaveHostedZoneId, IHaveSetIdentifier, IHaveRoute53RecordSetTypesAZAffinityAZAffinity, IHaveTTL, IHaveWeight_Integer, IHaveName, IHaveType, IHaveRoute53RecordSetTypesCidrRoutingConfigCidrRoutingConfig, IHaveFailover, IHaveRegion, IHaveRoute53RecordSetTypesGeoLocationGeoLocation, IHaveMultiValueAnswer_Boolean
     {
         public override string AWSTypeName { get => AWS.Route53.RecordSet; }
         /// <summary>
@@ -63,6 +63,14 @@ namespace Humidifier.Route53
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? SetIdentifier { get; set; }
+        /// <summary>
+        /// AZAffinity
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordset.html#cfn-route53-recordset-azaffinity
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AZAffinity
+        /// </summary>
+        public Union<Humidifier.Route53.RecordSetTypes.AZAffinity, BaseFunction>? AZAffinity { get; set; }
         /// <summary>
         /// TTL
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53-recordset.html#cfn-route53-recordset-ttl
@@ -134,6 +142,26 @@ namespace Humidifier.Route53
 
     namespace RecordSetTypes
     {
+        public class AZAffinity : Humidifier.Base.BaseSubResource, IHaveLocationId, IHaveLocationType
+        {
+            /// <summary>
+            /// LocationId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-recordset-azaffinity.html#cfn-route53-recordset-azaffinity-locationid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? LocationId { get; set; }
+            /// <summary>
+            /// LocationType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-recordset-azaffinity.html#cfn-route53-recordset-azaffinity-locationtype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? LocationType { get; set; }
+        }
+
         public class AliasTarget : Humidifier.Base.BaseSubResource, IHaveHostedZoneId, IHaveDNSName, IHaveEvaluateTargetHealth_Boolean
         {
             /// <summary>

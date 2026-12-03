@@ -1,8 +1,9 @@
 namespace Humidifier.CloudFront
 {
     using global::System.Collections.Generic;
+    using ConnectionGroupTypes;
 
-    public class ConnectionGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveIpv6Enabled_Boolean, IHaveAnycastIpListId, IHaveEnabled_Boolean, IHaveName
+    public class ConnectionGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveIpv6Enabled_Boolean, IHaveAnycastIpListId, IHaveCloudFrontConnectionGroupTypesViewerFallbackViewerFallback, IHaveEnabled_Boolean, IHaveName
     {
         public class Attributes
         {
@@ -34,6 +35,14 @@ namespace Humidifier.CloudFront
         /// </summary>
         public Union<string, BaseFunction>? AnycastIpListId { get; set; }
         /// <summary>
+        /// ViewerFallback
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-connectiongroup.html#cfn-cloudfront-connectiongroup-viewerfallback
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: ViewerFallback
+        /// </summary>
+        public Union<Humidifier.CloudFront.ConnectionGroupTypes.ViewerFallback, BaseFunction>? ViewerFallback { get; set; }
+        /// <summary>
         /// Enabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-connectiongroup.html#cfn-cloudfront-connectiongroup-enabled
         /// Required: False
@@ -51,5 +60,20 @@ namespace Humidifier.CloudFront
         /// </summary>
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
+    }
+
+    namespace ConnectionGroupTypes
+    {
+        public class ViewerFallback : Humidifier.Base.BaseSubResource, IHaveDistributionId
+        {
+            /// <summary>
+            /// DistributionId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-connectiongroup-viewerfallback.html#cfn-cloudfront-connectiongroup-viewerfallback-distributionid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? DistributionId { get; set; }
+        }
     }
 }

@@ -7,6 +7,7 @@ namespace Humidifier.EventSchemas
         public class Attributes
         {
             public static string Id =  "Id" ;
+            public static string RevisionId =  "RevisionId" ;
         }
 
         public override string AWSTypeName { get => AWS.EventSchemas.RegistryPolicy; }
@@ -30,13 +31,5 @@ namespace Humidifier.EventSchemas
         /// </summary>
         [Required]
         public dynamic RegistryName { get; set; }
-        /// <summary>
-        /// RevisionId
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eventschemas-registrypolicy.html#cfn-eventschemas-registrypolicy-revisionid
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic RevisionId { get; set; }
     }
 }

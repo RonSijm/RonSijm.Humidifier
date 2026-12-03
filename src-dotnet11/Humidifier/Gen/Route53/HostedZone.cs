@@ -67,7 +67,47 @@ namespace Humidifier.Route53
 
     namespace HostedZoneTypes
     {
-        public class HostedZoneConfig : Humidifier.Base.BaseSubResource, IHaveComment
+        public class ChangeGuardrail : Humidifier.Base.BaseSubResource, IHaveStatus, IHaveName
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changeguardrail.html#cfn-route53-hostedzone-changeguardrail-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Status { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changeguardrail.html#cfn-route53-hostedzone-changeguardrail-name
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
+        }
+
+        public class ChangeHistory : Humidifier.Base.BaseSubResource, IHaveStatus, IHaveRetentionStartsAt
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changehistory.html#cfn-route53-hostedzone-changehistory-status
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Status { get; set; }
+            /// <summary>
+            /// RetentionStartsAt
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-changehistory.html#cfn-route53-hostedzone-changehistory-retentionstartsat
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RetentionStartsAt { get; set; }
+        }
+
+        public class HostedZoneConfig : Humidifier.Base.BaseSubResource, IHaveComment, IHaveHostedZoneTier
         {
             /// <summary>
             /// Comment
@@ -77,10 +117,26 @@ namespace Humidifier.Route53
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Comment { get; set; }
+            /// <summary>
+            /// HostedZoneTier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzoneconfig.html#cfn-route53-hostedzone-hostedzoneconfig-hostedzonetier
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? HostedZoneTier { get; set; }
         }
 
-        public class HostedZoneFeatures : Humidifier.Base.BaseSubResource, IHaveEnableAcceleratedRecovery_Boolean
+        public class HostedZoneFeatures : Humidifier.Base.BaseSubResource, IHaveRoute53HostedZoneTypesChangeHistoryChangeHistory, IHaveEnableAcceleratedRecovery_Boolean, IHaveEnablePublicDNSFallback_Boolean, IHaveListOfRoute53HostedZoneTypesChangeGuardrailChangeGuardrails
         {
+            /// <summary>
+            /// ChangeHistory
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzonefeatures.html#cfn-route53-hostedzone-hostedzonefeatures-changehistory
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ChangeHistory
+            /// </summary>
+            public Union<Humidifier.Route53.HostedZoneTypes.ChangeHistory, BaseFunction>? ChangeHistory { get; set; }
             /// <summary>
             /// EnableAcceleratedRecovery
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzonefeatures.html#cfn-route53-hostedzone-hostedzonefeatures-enableacceleratedrecovery
@@ -89,6 +145,23 @@ namespace Humidifier.Route53
             /// PrimitiveType: Boolean
             /// </summary>
             public Union<bool, BaseFunction>? EnableAcceleratedRecovery { get; set; }
+            /// <summary>
+            /// EnablePublicDNSFallback
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzonefeatures.html#cfn-route53-hostedzone-hostedzonefeatures-enablepublicdnsfallback
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public Union<bool, BaseFunction>? EnablePublicDNSFallback { get; set; }
+            /// <summary>
+            /// ChangeGuardrails
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53-hostedzone-hostedzonefeatures.html#cfn-route53-hostedzone-hostedzonefeatures-changeguardrails
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ChangeGuardrail
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.Route53.HostedZoneTypes.ChangeGuardrail>, IReadOnlyList<Union<Humidifier.Route53.HostedZoneTypes.ChangeGuardrail, BaseFunction>>, BaseFunction>? ChangeGuardrails { get; set; }
         }
 
         public class HostedZoneTag : Humidifier.Base.BaseSubResource, IHaveValue, IHaveKey

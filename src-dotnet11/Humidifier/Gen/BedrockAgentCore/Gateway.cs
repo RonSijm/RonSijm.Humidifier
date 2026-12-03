@@ -3,7 +3,7 @@ namespace Humidifier.BedrockAgentCore
     using global::System.Collections.Generic;
     using GatewayTypes;
 
-    public class Gateway : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAuthorizerType, IHaveRoleArn, IHaveName, IHaveBedrockAgentCoreGatewayTypesGatewayPolicyEngineConfigurationPolicyEngineConfiguration, IHaveBedrockAgentCoreGatewayTypesGatewayProtocolConfigurationProtocolConfiguration, IHaveExceptionLevel, IHaveKmsKeyArn, IHaveProtocolType_Json, IHaveListOfBedrockAgentCoreGatewayTypesGatewayInterceptorConfigurationInterceptorConfigurations, IHaveBedrockAgentCoreGatewayTypesWafConfigurationWafConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreGatewayTypesAuthorizerConfigurationAuthorizerConfiguration
+    public class Gateway : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAuthorizerType, IHaveBedrockAgentCoreGatewayTypesDomainOverrideDomainOverride, IHaveRoleArn, IHaveName, IHaveBedrockAgentCoreGatewayTypesGatewayPolicyEngineConfigurationPolicyEngineConfiguration, IHaveBedrockAgentCoreGatewayTypesGatewayProtocolConfigurationProtocolConfiguration, IHaveExceptionLevel, IHaveKmsKeyArn, IHaveProtocolType_Json, IHaveListOfBedrockAgentCoreGatewayTypesGatewayInterceptorConfigurationInterceptorConfigurations, IHaveBedrockAgentCoreGatewayTypesWafConfigurationWafConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreGatewayTypesAuthorizerConfigurationAuthorizerConfiguration
     {
         public class Attributes
         {
@@ -37,6 +37,14 @@ namespace Humidifier.BedrockAgentCore
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? AuthorizerType { get; set; }
+        /// <summary>
+        /// DomainOverride
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-domainoverride
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DomainOverride
+        /// </summary>
+        public Union<Humidifier.BedrockAgentCore.GatewayTypes.DomainOverride, BaseFunction>? DomainOverride { get; set; }
 
         /// <summary>
         /// RoleArn
@@ -158,6 +166,26 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? ClaimMatchOperator { get; set; }
         }
 
+        public class CertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreGatewayTypesS3CertificateConfigurationS3, IHaveBedrockAgentCoreGatewayTypesSecretsManagerCertificateConfigurationSecretsManager
+        {
+            /// <summary>
+            /// S3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-certificateconfiguration.html#cfn-bedrockagentcore-gateway-certificateconfiguration-s3
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: S3CertificateConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.GatewayTypes.S3CertificateConfiguration, BaseFunction>? S3 { get; set; }
+            /// <summary>
+            /// SecretsManager
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-certificateconfiguration.html#cfn-bedrockagentcore-gateway-certificateconfiguration-secretsmanager
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SecretsManagerCertificateConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.GatewayTypes.SecretsManagerCertificateConfiguration, BaseFunction>? SecretsManager { get; set; }
+        }
+
         public class ClaimMatchValueType : Humidifier.Base.BaseSubResource, IHaveMatchValueString, IHaveStringListOfMatchValueStringList
         {
             /// <summary>
@@ -207,7 +235,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? InboundTokenClaimValueType { get; set; }
         }
 
-        public class CustomJWTAuthorizerConfiguration : Humidifier.Base.BaseSubResource, IHaveStringDictionaryOfAdvertisedScopeMapping, IHaveDiscoveryUrl, IHaveStringListOfAllowedAudience, IHaveListOfBedrockAgentCoreGatewayTypesCustomClaimValidationTypeCustomClaims, IHaveBedrockAgentCoreGatewayTypesPrivateEndpointPrivateEndpoint, IHaveStringListOfAllowedClients, IHaveStringListOfAllowedScopes
+        public class CustomJWTAuthorizerConfiguration : Humidifier.Base.BaseSubResource, IHaveStringDictionaryOfAdvertisedScopeMapping, IHaveDiscoveryUrl, IHaveStringListOfAllowedAudience, IHaveListOfBedrockAgentCoreGatewayTypesCertificateConfigurationCertificateConfigurations, IHaveListOfBedrockAgentCoreGatewayTypesCustomClaimValidationTypeCustomClaims, IHaveBedrockAgentCoreGatewayTypesPrivateEndpointPrivateEndpoint, IHaveStringListOfAllowedClients, IHaveStringListOfAllowedScopes
         {
             /// <summary>
             /// AdvertisedScopeMapping
@@ -235,6 +263,15 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedAudience { get; set; }
+            /// <summary>
+            /// CertificateConfigurations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-customjwtauthorizerconfiguration.html#cfn-bedrockagentcore-gateway-customjwtauthorizerconfiguration-certificateconfigurations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: CertificateConfiguration
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.BedrockAgentCore.GatewayTypes.CertificateConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.GatewayTypes.CertificateConfiguration, BaseFunction>>, BaseFunction>? CertificateConfigurations { get; set; }
             /// <summary>
             /// CustomClaims
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-customjwtauthorizerconfiguration.html#cfn-bedrockagentcore-gateway-customjwtauthorizerconfiguration-customclaims
@@ -272,8 +309,37 @@ namespace Humidifier.BedrockAgentCore
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedScopes { get; set; }
         }
 
-        public class GatewayInterceptorConfiguration : Humidifier.Base.BaseSubResource, IHaveStringListOfInterceptionPoints, IHaveBedrockAgentCoreGatewayTypesInterceptorConfigurationInterceptor, IHaveBedrockAgentCoreGatewayTypesInterceptorInputConfigurationInputConfiguration
+        public class DomainOverride : Humidifier.Base.BaseSubResource, IHaveStringListOfAlternateDomains, IHaveDefaultDomain
         {
+            /// <summary>
+            /// AlternateDomains
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-domainoverride.html#cfn-bedrockagentcore-gateway-domainoverride-alternatedomains
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AlternateDomains { get; set; }
+            /// <summary>
+            /// DefaultDomain
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-domainoverride.html#cfn-bedrockagentcore-gateway-domainoverride-defaultdomain
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? DefaultDomain { get; set; }
+        }
+
+        public class GatewayInterceptorConfiguration : Humidifier.Base.BaseSubResource, IHaveResponseInterceptionMode, IHaveStringListOfInterceptionPoints, IHaveBedrockAgentCoreGatewayTypesInterceptorConfigurationInterceptor, IHaveBedrockAgentCoreGatewayTypesInterceptorInputConfigurationInputConfiguration, IHaveBedrockAgentCoreGatewayTypesResponseStreamingConfigurationResponseStreamingConfiguration
+        {
+            /// <summary>
+            /// ResponseInterceptionMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-gatewayinterceptorconfiguration.html#cfn-bedrockagentcore-gateway-gatewayinterceptorconfiguration-responseinterceptionmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ResponseInterceptionMode { get; set; }
             /// <summary>
             /// InterceptionPoints
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-gatewayinterceptorconfiguration.html#cfn-bedrockagentcore-gateway-gatewayinterceptorconfiguration-interceptionpoints
@@ -299,6 +365,14 @@ namespace Humidifier.BedrockAgentCore
             /// Type: InterceptorInputConfiguration
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.GatewayTypes.InterceptorInputConfiguration, BaseFunction>? InputConfiguration { get; set; }
+            /// <summary>
+            /// ResponseStreamingConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-gatewayinterceptorconfiguration.html#cfn-bedrockagentcore-gateway-gatewayinterceptorconfiguration-responsestreamingconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ResponseStreamingConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.GatewayTypes.ResponseStreamingConfiguration, BaseFunction>? ResponseStreamingConfiguration { get; set; }
         }
 
         public class GatewayPolicyEngineConfiguration : Humidifier.Base.BaseSubResource, IHaveMode, IHaveArn
@@ -528,6 +602,50 @@ namespace Humidifier.BedrockAgentCore
             /// Type: SelfManagedLatticeResource
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.GatewayTypes.SelfManagedLatticeResource, BaseFunction>? SelfManagedLatticeResource { get; set; }
+        }
+
+        public class ResponseStreamingConfiguration : Humidifier.Base.BaseSubResource, IHaveMaxEventsPerInvocation_Integer
+        {
+            /// <summary>
+            /// MaxEventsPerInvocation
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-responsestreamingconfiguration.html#cfn-bedrockagentcore-gateway-responsestreamingconfiguration-maxeventsperinvocation
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? MaxEventsPerInvocation { get; set; }
+        }
+
+        public class S3CertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveBucketOwnerAccountId, IHaveUri
+        {
+            /// <summary>
+            /// BucketOwnerAccountId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-s3certificateconfiguration.html#cfn-bedrockagentcore-gateway-s3certificateconfiguration-bucketowneraccountid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? BucketOwnerAccountId { get; set; }
+            /// <summary>
+            /// Uri
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-s3certificateconfiguration.html#cfn-bedrockagentcore-gateway-s3certificateconfiguration-uri
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Uri { get; set; }
+        }
+
+        public class SecretsManagerCertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveSecretArn
+        {
+            /// <summary>
+            /// SecretArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-secretsmanagercertificateconfiguration.html#cfn-bedrockagentcore-gateway-secretsmanagercertificateconfiguration-secretarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecretArn { get; set; }
         }
 
         public class SelfManagedLatticeResource : Humidifier.Base.BaseSubResource, IHaveResourceConfigurationIdentifier

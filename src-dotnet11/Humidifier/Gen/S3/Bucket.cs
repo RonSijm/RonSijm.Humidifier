@@ -3,7 +3,7 @@ namespace Humidifier.S3
     using global::System.Collections.Generic;
     using BucketTypes;
 
-    public class Bucket : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveBucketNamespace, IHaveListOfS3BucketTypesInventoryConfigurationInventoryConfigurations, IHaveBucketNamePrefix, IHaveS3BucketTypesWebsiteConfigurationWebsiteConfiguration, IHaveAccessControl, IHaveS3BucketTypesMetadataTableConfigurationMetadataTableConfiguration, IHaveListOfS3BucketTypesAnalyticsConfigurationAnalyticsConfigurations, IHaveAbacStatus, IHaveS3BucketTypesAccelerateConfigurationAccelerateConfiguration, IHaveS3BucketTypesPublicAccessBlockConfigurationPublicAccessBlockConfiguration, IHaveBucketName, IHaveS3BucketTypesOwnershipControlsOwnershipControls, IHaveS3BucketTypesObjectLockConfigurationObjectLockConfiguration, IHaveObjectLockEnabled_Boolean, IHaveS3BucketTypesLoggingConfigurationLoggingConfiguration, IHaveS3BucketTypesMetadataConfigurationMetadataConfiguration, IHaveS3BucketTypesReplicationConfigurationReplicationConfiguration, IHaveS3BucketTypesBucketEncryptionBucketEncryption, IHaveS3BucketTypesNotificationConfigurationNotificationConfiguration, IHaveS3BucketTypesLifecycleConfigurationLifecycleConfiguration, IHaveS3BucketTypesVersioningConfigurationVersioningConfiguration, IHaveListOfS3BucketTypesMetricsConfigurationMetricsConfigurations, IHaveListOfS3BucketTypesIntelligentTieringConfigurationIntelligentTieringConfigurations, IHaveS3BucketTypesCorsConfigurationCorsConfiguration
+    public class Bucket : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveBucketNamespace, IHaveListOfS3BucketTypesInventoryConfigurationInventoryConfigurations, IHaveBucketNamePrefix, IHaveDefaultStorageClass, IHaveS3BucketTypesWebsiteConfigurationWebsiteConfiguration, IHaveAccessControl, IHaveS3BucketTypesMetadataTableConfigurationMetadataTableConfiguration, IHaveListOfS3BucketTypesAnalyticsConfigurationAnalyticsConfigurations, IHaveAbacStatus, IHaveS3BucketTypesAccelerateConfigurationAccelerateConfiguration, IHaveS3BucketTypesPublicAccessBlockConfigurationPublicAccessBlockConfiguration, IHaveBucketName, IHaveS3BucketTypesOwnershipControlsOwnershipControls, IHaveS3BucketTypesObjectLockConfigurationObjectLockConfiguration, IHaveObjectLockEnabled_Boolean, IHaveS3BucketTypesLoggingConfigurationLoggingConfiguration, IHaveS3BucketTypesMetadataConfigurationMetadataConfiguration, IHaveS3BucketTypesReplicationConfigurationReplicationConfiguration, IHaveS3BucketTypesBucketEncryptionBucketEncryption, IHaveS3BucketTypesNotificationConfigurationNotificationConfiguration, IHaveS3BucketTypesLifecycleConfigurationLifecycleConfiguration, IHaveS3BucketTypesVersioningConfigurationVersioningConfiguration, IHaveListOfS3BucketTypesMetricsConfigurationMetricsConfigurations, IHaveListOfS3BucketTypesIntelligentTieringConfigurationIntelligentTieringConfigurations, IHaveS3BucketTypesCorsConfigurationCorsConfiguration
     {
         public class Attributes
         {
@@ -40,6 +40,14 @@ namespace Humidifier.S3
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? BucketNamePrefix { get; set; }
+        /// <summary>
+        /// DefaultStorageClass
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html#cfn-s3-bucket-defaultstorageclass
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? DefaultStorageClass { get; set; }
         /// <summary>
         /// WebsiteConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html#cfn-s3-bucket-websiteconfiguration

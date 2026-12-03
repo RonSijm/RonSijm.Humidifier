@@ -16,6 +16,14 @@ namespace Humidifier.EventsV2
 
         public override string AWSTypeName { get => AWS.EventsV2.EventSource; }
         /// <summary>
+        /// Details
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eventsv2-eventsource.html#cfn-eventsv2-eventsource-details
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: EventSourceDetails
+        /// </summary>
+        public Humidifier.EventsV2.EventSourceTypes.EventSourceDetails Details { get; set; }
+        /// <summary>
         /// Description
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eventsv2-eventsource.html#cfn-eventsv2-eventsource-description
         /// Required: False
@@ -103,6 +111,46 @@ namespace Humidifier.EventsV2
             /// Type: PartnerEventsConfiguration
             /// </summary>
             public Humidifier.EventsV2.EventSourceTypes.PartnerEventsConfiguration PartnerEventsConfiguration { get; set; }
+            /// <summary>
+            /// WebhookEventsConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-eventsourceconfiguration.html#cfn-eventsv2-eventsource-eventsourceconfiguration-webhookeventsconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookEventsConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookEventsConfiguration WebhookEventsConfiguration { get; set; }
+        }
+
+        public class EventSourceDetails : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// WebhookDetails
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-eventsourcedetails.html#cfn-eventsv2-eventsource-eventsourcedetails-webhookdetails
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookDetails
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookDetails WebhookDetails { get; set; }
+        }
+
+        public class LogConfiguration : Humidifier.Base.BaseSubResource, IHaveLevel
+        {
+            /// <summary>
+            /// IncludePayload
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-logconfiguration.html#cfn-eventsv2-eventsource-logconfiguration-includepayload
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic IncludePayload { get; set; }
+            /// <summary>
+            /// Level
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-logconfiguration.html#cfn-eventsv2-eventsource-logconfiguration-level
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Level { get; set; }
         }
 
         public class OnFailureConfiguration : Humidifier.Base.BaseSubResource, IHaveArn
@@ -151,6 +199,259 @@ namespace Humidifier.EventsV2
             /// PrimitiveType: String
             /// </summary>
             public dynamic PartnerBusKmsKeyIdentifier { get; set; }
+        }
+
+        public class WebhookAuthConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// StaticTokenAuthConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookauthconfiguration.html#cfn-eventsv2-eventsource-webhookauthconfiguration-statictokenauthconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookStaticTokenAuthConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookStaticTokenAuthConfiguration StaticTokenAuthConfiguration { get; set; }
+            /// <summary>
+            /// BasicHttpAuthConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookauthconfiguration.html#cfn-eventsv2-eventsource-webhookauthconfiguration-basichttpauthconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookBasicHttpAuthConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookBasicHttpAuthConfiguration BasicHttpAuthConfiguration { get; set; }
+            /// <summary>
+            /// HmacAuthConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookauthconfiguration.html#cfn-eventsv2-eventsource-webhookauthconfiguration-hmacauthconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookHmacAuthConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookHmacAuthConfiguration HmacAuthConfiguration { get; set; }
+        }
+
+        public class WebhookBasicHttpAuthConfiguration : Humidifier.Base.BaseSubResource, IHaveUsername, IHavePassword
+        {
+            /// <summary>
+            /// Username
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookbasichttpauthconfiguration.html#cfn-eventsv2-eventsource-webhookbasichttpauthconfiguration-username
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Username { get; set; }
+            /// <summary>
+            /// Password
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookbasichttpauthconfiguration.html#cfn-eventsv2-eventsource-webhookbasichttpauthconfiguration-password
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Password { get; set; }
+        }
+
+        public class WebhookDeduplicationConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// DeduplicationType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookdeduplicationconfiguration.html#cfn-eventsv2-eventsource-webhookdeduplicationconfiguration-deduplicationtype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic DeduplicationType { get; set; }
+        }
+
+        public class WebhookDetails : Humidifier.Base.BaseSubResource, IHaveSecretArn
+        {
+            /// <summary>
+            /// WebhookUrl
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookdetails.html#cfn-eventsv2-eventsource-webhookdetails-webhookurl
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic WebhookUrl { get; set; }
+            /// <summary>
+            /// SecretArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookdetails.html#cfn-eventsv2-eventsource-webhookdetails-secretarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SecretArn { get; set; }
+        }
+
+        public class WebhookEventsConfiguration : Humidifier.Base.BaseSubResource, IHaveRoleArn, IHaveKmsKeyIdentifier
+        {
+            /// <summary>
+            /// KmsKeyIdentifier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-kmskeyidentifier
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic KmsKeyIdentifier { get; set; }
+            /// <summary>
+            /// MetadataHttpHeaders
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-metadatahttpheaders
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic MetadataHttpHeaders { get; set; }
+            /// <summary>
+            /// AuthConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-authconfiguration
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: WebhookAuthConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookAuthConfiguration AuthConfiguration { get; set; }
+            /// <summary>
+            /// DeduplicationConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-deduplicationconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebhookDeduplicationConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.WebhookDeduplicationConfiguration DeduplicationConfiguration { get; set; }
+            /// <summary>
+            /// LogConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-logconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: LogConfiguration
+            /// </summary>
+            public Humidifier.EventsV2.EventSourceTypes.LogConfiguration LogConfiguration { get; set; }
+            /// <summary>
+            /// RoleArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookeventsconfiguration.html#cfn-eventsv2-eventsource-webhookeventsconfiguration-rolearn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic RoleArn { get; set; }
+        }
+
+        public class WebhookHmacAuthConfiguration : Humidifier.Base.BaseSubResource, IHaveDelimiter, IHaveAlgorithm, IHaveEncoding
+        {
+            /// <summary>
+            /// TimestampHttpHeader
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-timestamphttpheader
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic TimestampHttpHeader { get; set; }
+            /// <summary>
+            /// TimestampPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-timestampprefix
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic TimestampPrefix { get; set; }
+            /// <summary>
+            /// Delimiter
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-delimiter
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Delimiter { get; set; }
+            /// <summary>
+            /// TimestampToleranceInSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-timestamptoleranceinseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic TimestampToleranceInSeconds { get; set; }
+            /// <summary>
+            /// SignatureHttpHeader
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-signaturehttpheader
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SignatureHttpHeader { get; set; }
+            /// <summary>
+            /// SignaturePrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-signatureprefix
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SignaturePrefix { get; set; }
+            /// <summary>
+            /// Encoding
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-encoding
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Encoding { get; set; }
+            /// <summary>
+            /// SignedMessageComposition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-signedmessagecomposition
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SignedMessageComposition { get; set; }
+            /// <summary>
+            /// SecretEncoding
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-secretencoding
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SecretEncoding { get; set; }
+            /// <summary>
+            /// SecretValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-secretvalue
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SecretValue { get; set; }
+            /// <summary>
+            /// Algorithm
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-algorithm
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Algorithm { get; set; }
+            /// <summary>
+            /// MessageIdHttpHeader
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookhmacauthconfiguration.html#cfn-eventsv2-eventsource-webhookhmacauthconfiguration-messageidhttpheader
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic MessageIdHttpHeader { get; set; }
+        }
+
+        public class WebhookStaticTokenAuthConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// TokenHttpHeader
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookstatictokenauthconfiguration.html#cfn-eventsv2-eventsource-webhookstatictokenauthconfiguration-tokenhttpheader
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic TokenHttpHeader { get; set; }
+            /// <summary>
+            /// SecretValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-eventsv2-eventsource-webhookstatictokenauthconfiguration.html#cfn-eventsv2-eventsource-webhookstatictokenauthconfiguration-secretvalue
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SecretValue { get; set; }
         }
     }
 }

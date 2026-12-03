@@ -3,7 +3,7 @@ namespace Humidifier.NetworkFirewall
     using global::System.Collections.Generic;
     using FirewallTypes;
 
-    public class Firewall : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveFirewallPolicyArn, IHaveDescription, IHaveListOfNetworkFirewallFirewallTypesNatGatewayMappingNatGatewayMappings, IHaveNetworkFirewallFirewallTypesProxySettingsProxySettings, IHaveNoSourcePreservation_Boolean, IHaveSubnetChangeProtection_Boolean, IHaveTransitGatewayId, IHaveAvailabilityZoneChangeProtection_Boolean, IHaveNetworkFirewallFirewallTypesVpcEndpointVpcEndpoint, IHaveFirewallName, IHaveVpcId, IHaveDeleteProtection_Boolean, IHaveFirewallPolicyChangeProtection_Boolean, IHaveListOfNetworkFirewallFirewallTypesAvailabilityZoneMappingAvailabilityZoneMappings, IHaveStringListOfEnabledAnalysisTypes, IHaveListOfNetworkFirewallFirewallTypesSubnetMappingSubnetMappings
+    public class Firewall : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDeleteAssociatedNatGateways_Boolean, IHaveFirewallPolicyArn, IHaveDescription, IHaveNetworkFirewallFirewallTypesProxySettingsProxySettings, IHaveListOfNetworkFirewallFirewallTypesNatGatewayCreateMappingNatGatewayCreateMappings, IHaveSubnetChangeProtection_Boolean, IHaveTransitGatewayId, IHaveAvailabilityZoneChangeProtection_Boolean, IHaveNetworkFirewallFirewallTypesVpcEndpointVpcEndpoint, IHaveFirewallName, IHaveVpcId, IHaveDeleteProtection_Boolean, IHaveFirewallPolicyChangeProtection_Boolean, IHaveListOfNetworkFirewallFirewallTypesAvailabilityZoneMappingAvailabilityZoneMappings, IHaveStringListOfEnabledAnalysisTypes, IHaveTransparentFilteringNatScope, IHaveListOfNetworkFirewallFirewallTypesSubnetMappingSubnetMappings
     {
         public class Attributes
         {
@@ -15,6 +15,14 @@ namespace Humidifier.NetworkFirewall
         }
 
         public override string AWSTypeName { get => AWS.NetworkFirewall.Firewall; }
+        /// <summary>
+        /// DeleteAssociatedNatGateways
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-deleteassociatednatgateways
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? DeleteAssociatedNatGateways { get; set; }
 
         /// <summary>
         /// FirewallPolicyArn
@@ -34,15 +42,6 @@ namespace Humidifier.NetworkFirewall
         /// </summary>
         public Union<string, BaseFunction>? Description { get; set; }
         /// <summary>
-        /// NatGatewayMappings
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-natgatewaymappings
-        /// Required: False
-        /// UpdateType: Immutable
-        /// Type: List
-        /// ItemType: NatGatewayMapping
-        /// </summary>
-        public Union<IReadOnlyList<Humidifier.NetworkFirewall.FirewallTypes.NatGatewayMapping>, IReadOnlyList<Union<Humidifier.NetworkFirewall.FirewallTypes.NatGatewayMapping, BaseFunction>>, BaseFunction>? NatGatewayMappings { get; set; }
-        /// <summary>
         /// ProxySettings
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-proxysettings
         /// Required: False
@@ -51,13 +50,14 @@ namespace Humidifier.NetworkFirewall
         /// </summary>
         public Union<Humidifier.NetworkFirewall.FirewallTypes.ProxySettings, BaseFunction>? ProxySettings { get; set; }
         /// <summary>
-        /// NoSourcePreservation
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-nosourcepreservation
+        /// NatGatewayCreateMappings
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-natgatewaycreatemappings
         /// Required: False
-        /// UpdateType: Immutable
-        /// PrimitiveType: Boolean
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: NatGatewayCreateMapping
         /// </summary>
-        public Union<bool, BaseFunction>? NoSourcePreservation { get; set; }
+        public Union<IReadOnlyList<Humidifier.NetworkFirewall.FirewallTypes.NatGatewayCreateMapping>, IReadOnlyList<Union<Humidifier.NetworkFirewall.FirewallTypes.NatGatewayCreateMapping, BaseFunction>>, BaseFunction>? NatGatewayCreateMappings { get; set; }
         /// <summary>
         /// SubnetChangeProtection
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-subnetchangeprotection
@@ -86,7 +86,7 @@ namespace Humidifier.NetworkFirewall
         /// VpcEndpoint
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-vpcendpoint
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Mutable
         /// Type: VpcEndpoint
         /// </summary>
         public Union<Humidifier.NetworkFirewall.FirewallTypes.VpcEndpoint, BaseFunction>? VpcEndpoint { get; set; }
@@ -133,6 +133,14 @@ namespace Humidifier.NetworkFirewall
         /// PrimitiveItemType: String
         /// </summary>
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? EnabledAnalysisTypes { get; set; }
+        /// <summary>
+        /// TransparentFilteringNatScope
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-transparentfilteringnatscope
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? TransparentFilteringNatScope { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-networkfirewall-firewall.html#cfn-networkfirewall-firewall-tags
@@ -187,16 +195,34 @@ namespace Humidifier.NetworkFirewall
             public Union<int, BaseFunction>? Port { get; set; }
         }
 
-        public class NatGatewayMapping : Humidifier.Base.BaseSubResource, IHaveNatGatewayId
+        public class NatGatewayCreateMapping : Humidifier.Base.BaseSubResource, IHaveStringListOfPrivateIps, IHaveStringListOfAllocationIds, IHaveSubnetId
         {
             /// <summary>
-            /// NatGatewayId
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaymapping.html#cfn-networkfirewall-firewall-natgatewaymapping-natgatewayid
+            /// PrivateIps
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaycreatemapping.html#cfn-networkfirewall-firewall-natgatewaycreatemapping-privateips
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PrivateIps { get; set; }
+            /// <summary>
+            /// AllocationIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaycreatemapping.html#cfn-networkfirewall-firewall-natgatewaycreatemapping-allocationids
             /// Required: True
-            /// UpdateType: Immutable
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllocationIds { get; set; }
+            /// <summary>
+            /// SubnetId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-natgatewaycreatemapping.html#cfn-networkfirewall-firewall-natgatewaycreatemapping-subnetid
+            /// Required: True
+            /// UpdateType: Mutable
             /// PrimitiveType: String
             /// </summary>
-            public Union<string, BaseFunction>? NatGatewayId { get; set; }
+            public Union<string, BaseFunction>? SubnetId { get; set; }
         }
 
         public class ProxySettings : Humidifier.Base.BaseSubResource, IHaveListOfNetworkFirewallFirewallTypesListenerPropertyListenerProperties
@@ -218,7 +244,7 @@ namespace Humidifier.NetworkFirewall
             /// IPAddressType
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-subnetmapping.html#cfn-networkfirewall-firewall-subnetmapping-ipaddresstype
             /// Required: False
-            /// UpdateType: Conditional
+            /// UpdateType: Mutable
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? IPAddressType { get; set; }
@@ -226,7 +252,7 @@ namespace Humidifier.NetworkFirewall
             /// SubnetId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-subnetmapping.html#cfn-networkfirewall-firewall-subnetmapping-subnetid
             /// Required: True
-            /// UpdateType: Conditional
+            /// UpdateType: Mutable
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? SubnetId { get; set; }
@@ -238,7 +264,7 @@ namespace Humidifier.NetworkFirewall
             /// VpcId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-vpcendpoint.html#cfn-networkfirewall-firewall-vpcendpoint-vpcid
             /// Required: False
-            /// UpdateType: Immutable
+            /// UpdateType: Mutable
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? VpcId { get; set; }
@@ -246,7 +272,7 @@ namespace Humidifier.NetworkFirewall
             /// SubnetMappings
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-firewall-vpcendpoint.html#cfn-networkfirewall-firewall-vpcendpoint-subnetmappings
             /// Required: False
-            /// UpdateType: Immutable
+            /// UpdateType: Mutable
             /// Type: List
             /// ItemType: SubnetMapping
             /// </summary>

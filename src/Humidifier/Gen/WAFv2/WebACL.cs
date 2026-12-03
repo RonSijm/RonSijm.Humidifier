@@ -129,6 +129,14 @@ namespace Humidifier.WAFv2
         /// </summary>
         public Dictionary<string, Humidifier.WAFv2.WebACLTypes.CustomResponseBody> CustomResponseBodies { get; set; }
         /// <summary>
+        /// AnalyticsConfig
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wafv2-webacl.html#cfn-wafv2-webacl-analyticsconfig
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AnalyticsConfig
+        /// </summary>
+        public Humidifier.WAFv2.WebACLTypes.AnalyticsConfig AnalyticsConfig { get; set; }
+        /// <summary>
         /// CaptchaConfig
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wafv2-webacl.html#cfn-wafv2-webacl-captchaconfig
         /// Required: False
@@ -279,6 +287,18 @@ namespace Humidifier.WAFv2
             /// Type: CustomRequestHandling
             /// </summary>
             public Humidifier.WAFv2.WebACLTypes.CustomRequestHandling CustomRequestHandling { get; set; }
+        }
+
+        public class AnalyticsConfig : Humidifier.Base.BaseSubResource, IHaveMode
+        {
+            /// <summary>
+            /// Mode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-webacl-analyticsconfig.html#cfn-wafv2-webacl-analyticsconfig-mode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Mode { get; set; }
         }
 
         public class AndStatement : Humidifier.Base.BaseSubResource

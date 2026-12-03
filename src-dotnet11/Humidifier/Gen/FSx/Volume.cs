@@ -121,6 +121,26 @@ namespace Humidifier.FSx
             public Union<string, BaseFunction>? Clients { get; set; }
         }
 
+        public class CloneConfiguration : Humidifier.Base.BaseSubResource, IHaveSnapshotId, IHaveParentVolumeId
+        {
+            /// <summary>
+            /// SnapshotId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-cloneconfiguration.html#cfn-fsx-volume-cloneconfiguration-snapshotid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SnapshotId { get; set; }
+            /// <summary>
+            /// ParentVolumeId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-cloneconfiguration.html#cfn-fsx-volume-cloneconfiguration-parentvolumeid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ParentVolumeId { get; set; }
+        }
+
         public class NfsExports : Humidifier.Base.BaseSubResource, IHaveListOfFSxVolumeTypesClientConfigurationsClientConfigurations
         {
             /// <summary>
@@ -134,7 +154,7 @@ namespace Humidifier.FSx
             public Union<IReadOnlyList<Humidifier.FSx.VolumeTypes.ClientConfigurations>, IReadOnlyList<Union<Humidifier.FSx.VolumeTypes.ClientConfigurations, BaseFunction>>, BaseFunction>? ClientConfigurations { get; set; }
         }
 
-        public class OntapConfiguration : Humidifier.Base.BaseSubResource, IHaveJunctionPath, IHaveStorageVirtualMachineId, IHaveFSxVolumeTypesTieringPolicyTieringPolicy, IHaveSizeInMegabytes, IHaveVolumeStyle, IHaveSizeInBytes, IHaveSecurityStyle, IHaveFSxVolumeTypesSnaplockConfigurationSnaplockConfiguration, IHaveFSxVolumeTypesAggregateConfigurationAggregateConfiguration, IHaveSnapshotPolicy, IHaveStorageEfficiencyEnabled, IHaveCopyTagsToBackups, IHaveOntapVolumeType
+        public class OntapConfiguration : Humidifier.Base.BaseSubResource, IHaveJunctionPath, IHaveStorageVirtualMachineId, IHaveFSxVolumeTypesTieringPolicyTieringPolicy, IHaveFSxVolumeTypesCloneConfigurationCloneConfiguration, IHaveSizeInMegabytes, IHaveVolumeStyle, IHaveSizeInBytes, IHaveSecurityStyle, IHaveFSxVolumeTypesSnaplockConfigurationSnaplockConfiguration, IHaveFSxVolumeTypesAggregateConfigurationAggregateConfiguration, IHaveSnapshotPolicy, IHaveStorageEfficiencyEnabled, IHaveCopyTagsToBackups, IHaveOntapVolumeType
         {
             /// <summary>
             /// JunctionPath
@@ -160,6 +180,14 @@ namespace Humidifier.FSx
             /// Type: TieringPolicy
             /// </summary>
             public Union<Humidifier.FSx.VolumeTypes.TieringPolicy, BaseFunction>? TieringPolicy { get; set; }
+            /// <summary>
+            /// CloneConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-ontapconfiguration.html#cfn-fsx-volume-ontapconfiguration-cloneconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: CloneConfiguration
+            /// </summary>
+            public Union<Humidifier.FSx.VolumeTypes.CloneConfiguration, BaseFunction>? CloneConfiguration { get; set; }
             /// <summary>
             /// SizeInMegabytes
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-fsx-volume-ontapconfiguration.html#cfn-fsx-volume-ontapconfiguration-sizeinmegabytes

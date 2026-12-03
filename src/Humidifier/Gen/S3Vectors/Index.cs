@@ -61,7 +61,7 @@ namespace Humidifier.S3Vectors
         /// MetadataConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3vectors-index.html#cfn-s3vectors-index-metadataconfiguration
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Mutable
         /// Type: MetadataConfiguration
         /// </summary>
         public Humidifier.S3Vectors.IndexTypes.MetadataConfiguration MetadataConfiguration { get; set; }
@@ -119,6 +119,35 @@ namespace Humidifier.S3Vectors
             /// PrimitiveItemType: String
             /// </summary>
             public dynamic NonFilterableMetadataKeys { get; set; }
+            /// <summary>
+            /// TextSearchConfigurations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-metadataconfiguration.html#cfn-s3vectors-index-metadataconfiguration-textsearchconfigurations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: TextSearchConfiguration
+            /// </summary>
+            public List<Humidifier.S3Vectors.IndexTypes.TextSearchConfiguration> TextSearchConfigurations { get; set; }
+        }
+
+        public class TextSearchConfiguration : Humidifier.Base.BaseSubResource, IHaveLanguage
+        {
+            /// <summary>
+            /// Language
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-textsearchconfiguration.html#cfn-s3vectors-index-textsearchconfiguration-language
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Language { get; set; }
+            /// <summary>
+            /// MetadataKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-index-textsearchconfiguration.html#cfn-s3vectors-index-textsearchconfiguration-metadatakey
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic MetadataKey { get; set; }
         }
     }
 }

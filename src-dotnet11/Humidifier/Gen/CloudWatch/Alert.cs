@@ -208,16 +208,164 @@ namespace Humidifier.CloudWatch
             public Union<string, BaseFunction>? Expression { get; set; }
         }
 
-        public class Rule : Humidifier.Base.BaseSubResource, IHaveCloudWatchAlertTypesTelemetryRuleTelemetryRule
+        public class Rule : Humidifier.Base.BaseSubResource, IHaveCloudWatchAlertTypesSloRuleSloRule, IHaveCloudWatchAlertTypesTelemetryRuleTelemetryRule
         {
+            /// <summary>
+            /// SloRule
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-rule.html#cfn-cloudwatch-alert-rule-slorule
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SloRule
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.SloRule, BaseFunction>? SloRule { get; set; }
             /// <summary>
             /// TelemetryRule
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-rule.html#cfn-cloudwatch-alert-rule-telemetryrule
-            /// Required: True
+            /// Required: False
             /// UpdateType: Mutable
             /// Type: TelemetryRule
             /// </summary>
             public Union<Humidifier.CloudWatch.AlertTypes.TelemetryRule, BaseFunction>? TelemetryRule { get; set; }
+        }
+
+        public class SloAlertCondition : Humidifier.Base.BaseSubResource, IHaveCloudWatchAlertTypesSloErrorBudgetConditionErrorBudget, IHaveCloudWatchAlertTypesSloBurnRateConditionBurnRate
+        {
+            /// <summary>
+            /// ErrorBudget
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloalertcondition.html#cfn-cloudwatch-alert-sloalertcondition-errorbudget
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SloErrorBudgetCondition
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.SloErrorBudgetCondition, BaseFunction>? ErrorBudget { get; set; }
+            /// <summary>
+            /// BurnRate
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloalertcondition.html#cfn-cloudwatch-alert-sloalertcondition-burnrate
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SloBurnRateCondition
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.SloBurnRateCondition, BaseFunction>? BurnRate { get; set; }
+        }
+
+        public class SloBurnRateCondition : Humidifier.Base.BaseSubResource, IHaveCriticalThreshold_Double, IHaveShortWindowMinutes_Integer, IHaveWarningThreshold_Double, IHaveWindowMinutes_Integer
+        {
+            /// <summary>
+            /// CriticalThreshold
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html#cfn-cloudwatch-alert-sloburnratecondition-criticalthreshold
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? CriticalThreshold { get; set; }
+            /// <summary>
+            /// ShortWindowMinutes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html#cfn-cloudwatch-alert-sloburnratecondition-shortwindowminutes
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? ShortWindowMinutes { get; set; }
+            /// <summary>
+            /// WarningThreshold
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html#cfn-cloudwatch-alert-sloburnratecondition-warningthreshold
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? WarningThreshold { get; set; }
+            /// <summary>
+            /// WindowMinutes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloburnratecondition.html#cfn-cloudwatch-alert-sloburnratecondition-windowminutes
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? WindowMinutes { get; set; }
+        }
+
+        public class SloErrorBudgetCondition : Humidifier.Base.BaseSubResource, IHaveCriticalThreshold_Double, IHaveWarningThreshold_Double
+        {
+            /// <summary>
+            /// CriticalThreshold
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloerrorbudgetcondition.html#cfn-cloudwatch-alert-sloerrorbudgetcondition-criticalthreshold
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? CriticalThreshold { get; set; }
+            /// <summary>
+            /// WarningThreshold
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloerrorbudgetcondition.html#cfn-cloudwatch-alert-sloerrorbudgetcondition-warningthreshold
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? WarningThreshold { get; set; }
+        }
+
+        public class SloEvaluation : Humidifier.Base.BaseSubResource, IHavePendingDurationSeconds_Integer, IHaveIntervalSeconds_Integer, IHaveRecoveryDurationSeconds_Integer
+        {
+            /// <summary>
+            /// PendingDurationSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloevaluation.html#cfn-cloudwatch-alert-sloevaluation-pendingdurationseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? PendingDurationSeconds { get; set; }
+            /// <summary>
+            /// IntervalSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloevaluation.html#cfn-cloudwatch-alert-sloevaluation-intervalseconds
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? IntervalSeconds { get; set; }
+            /// <summary>
+            /// RecoveryDurationSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-sloevaluation.html#cfn-cloudwatch-alert-sloevaluation-recoverydurationseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? RecoveryDurationSeconds { get; set; }
+        }
+
+        public class SloRule : Humidifier.Base.BaseSubResource, IHaveCloudWatchAlertTypesSloAlertConditionCondition, IHaveCloudWatchAlertTypesSloEvaluationEvaluation, IHaveSloId, IHaveCloudWatchAlertTypesNoDataNoData
+        {
+            /// <summary>
+            /// Condition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html#cfn-cloudwatch-alert-slorule-condition
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SloAlertCondition
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.SloAlertCondition, BaseFunction>? Condition { get; set; }
+            /// <summary>
+            /// Evaluation
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html#cfn-cloudwatch-alert-slorule-evaluation
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SloEvaluation
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.SloEvaluation, BaseFunction>? Evaluation { get; set; }
+            /// <summary>
+            /// SloId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html#cfn-cloudwatch-alert-slorule-sloid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SloId { get; set; }
+            /// <summary>
+            /// NoData
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudwatch-alert-slorule.html#cfn-cloudwatch-alert-slorule-nodata
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: NoData
+            /// </summary>
+            public Union<Humidifier.CloudWatch.AlertTypes.NoData, BaseFunction>? NoData { get; set; }
         }
 
         public class Target : Humidifier.Base.BaseSubResource, IHaveType, IHaveStringDictionaryOfMetadata, IHaveArn

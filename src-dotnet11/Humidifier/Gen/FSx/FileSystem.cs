@@ -10,6 +10,7 @@ namespace Humidifier.FSx
             public static string ResourceARN =  "ResourceARN" ;
             public static string RootVolumeId =  "RootVolumeId" ;
             public static string DNSName =  "DNSName" ;
+            public static string OntapInterclusterIpAddresses =  "OntapInterclusterIpAddresses" ;
             public static string LustreMountName =  "LustreMountName" ;
         }
 

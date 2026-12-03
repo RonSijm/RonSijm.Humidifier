@@ -46,6 +46,126 @@ namespace Humidifier.BedrockAgentCore
 
     namespace PaymentCredentialProviderTypes
     {
+        public class AmazonPayConfigurationInput : Humidifier.Base.BaseSubResource, IHaveStoreId, IHaveAuthorizationToken, IHaveAmazonPayRegion, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceAuthorizationTokenConfig, IHaveEnvironment, IHaveMerchantId, IHaveAuthorizationTokenSource
+        {
+            /// <summary>
+            /// StoreId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-storeid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? StoreId { get; set; }
+            /// <summary>
+            /// AuthorizationToken
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-authorizationtoken
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AuthorizationToken { get; set; }
+            /// <summary>
+            /// AmazonPayRegion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-amazonpayregion
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AmazonPayRegion { get; set; }
+            /// <summary>
+            /// AuthorizationTokenConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-authorizationtokenconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SecretReference
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretReference, BaseFunction>? AuthorizationTokenConfig { get; set; }
+            /// <summary>
+            /// Environment
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-environment
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Environment { get; set; }
+            /// <summary>
+            /// MerchantId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-merchantid
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? MerchantId { get; set; }
+            /// <summary>
+            /// AuthorizationTokenSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationinput-authorizationtokensource
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AuthorizationTokenSource { get; set; }
+        }
+
+        public class AmazonPayConfigurationOutput : Humidifier.Base.BaseSubResource, IHaveStoreId, IHaveAmazonPayRegion, IHaveAuthorizationTokenJsonKey, IHaveEnvironment, IHaveMerchantId, IHaveAuthorizationTokenSource, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretInfoAuthorizationTokenArn
+        {
+            /// <summary>
+            /// StoreId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-storeid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? StoreId { get; set; }
+            /// <summary>
+            /// AmazonPayRegion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-amazonpayregion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AmazonPayRegion { get; set; }
+            /// <summary>
+            /// AuthorizationTokenJsonKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-authorizationtokenjsonkey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AuthorizationTokenJsonKey { get; set; }
+            /// <summary>
+            /// Environment
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-environment
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Environment { get; set; }
+            /// <summary>
+            /// MerchantId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-merchantid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? MerchantId { get; set; }
+            /// <summary>
+            /// AuthorizationTokenSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-authorizationtokensource
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AuthorizationTokenSource { get; set; }
+            /// <summary>
+            /// AuthorizationTokenArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-amazonpayconfigurationoutput-authorizationtokenarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SecretInfo
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretInfo, BaseFunction>? AuthorizationTokenArn { get; set; }
+        }
+
         public class CoinbaseCdpConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceApiKeySecretConfig, IHaveWalletSecret, IHaveApiKeyId, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceWalletSecretConfig, IHaveApiKeySecretSource, IHaveWalletSecretSource, IHaveApiKeySecret
         {
             /// <summary>
@@ -166,7 +286,95 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretInfo, BaseFunction>? ApiKeySecretArn { get; set; }
         }
 
-        public class PaymentProviderConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesCoinbaseCdpConfigurationInputCoinbaseCdpConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripePrivyConfigurationInputStripePrivyConfiguration
+        public class PayPalConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceClientSecretConfig, IHaveClientSecret, IHaveClientId, IHaveEnvironment, IHaveClientSecretSource
+        {
+            /// <summary>
+            /// ClientSecretConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput-clientsecretconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SecretReference
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretReference, BaseFunction>? ClientSecretConfig { get; set; }
+            /// <summary>
+            /// ClientSecret
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput-clientsecret
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientSecret { get; set; }
+            /// <summary>
+            /// ClientId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput-clientid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientId { get; set; }
+            /// <summary>
+            /// Environment
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput-environment
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Environment { get; set; }
+            /// <summary>
+            /// ClientSecretSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationinput-clientsecretsource
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientSecretSource { get; set; }
+        }
+
+        public class PayPalConfigurationOutput : Humidifier.Base.BaseSubResource, IHaveClientSecretJsonKey, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretInfoClientSecretArn, IHaveClientId, IHaveEnvironment, IHaveClientSecretSource
+        {
+            /// <summary>
+            /// ClientSecretJsonKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput-clientsecretjsonkey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientSecretJsonKey { get; set; }
+            /// <summary>
+            /// ClientSecretArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput-clientsecretarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SecretInfo
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretInfo, BaseFunction>? ClientSecretArn { get; set; }
+            /// <summary>
+            /// ClientId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput-clientid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientId { get; set; }
+            /// <summary>
+            /// Environment
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput-environment
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Environment { get; set; }
+            /// <summary>
+            /// ClientSecretSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paypalconfigurationoutput-clientsecretsource
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientSecretSource { get; set; }
+        }
+
+        public class PaymentProviderConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesCoinbaseCdpConfigurationInputCoinbaseCdpConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesAmazonPayConfigurationInputAmazonPayConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesPayPalConfigurationInputPayPalConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripeConfigurationInputStripeConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripePrivyConfigurationInputStripePrivyConfiguration
         {
             /// <summary>
             /// CoinbaseCdpConfiguration
@@ -177,6 +385,30 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.CoinbaseCdpConfigurationInput, BaseFunction>? CoinbaseCdpConfiguration { get; set; }
             /// <summary>
+            /// AmazonPayConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput-amazonpayconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AmazonPayConfigurationInput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.AmazonPayConfigurationInput, BaseFunction>? AmazonPayConfiguration { get; set; }
+            /// <summary>
+            /// PayPalConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput-paypalconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PayPalConfigurationInput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.PayPalConfigurationInput, BaseFunction>? PayPalConfiguration { get; set; }
+            /// <summary>
+            /// StripeConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput-stripeconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: StripeConfigurationInput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.StripeConfigurationInput, BaseFunction>? StripeConfiguration { get; set; }
+            /// <summary>
             /// StripePrivyConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationinput-stripeprivyconfiguration
             /// Required: False
@@ -186,7 +418,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.StripePrivyConfigurationInput, BaseFunction>? StripePrivyConfiguration { get; set; }
         }
 
-        public class PaymentProviderConfigurationOutput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesCoinbaseCdpConfigurationOutputCoinbaseCdpConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripePrivyConfigurationOutputStripePrivyConfiguration
+        public class PaymentProviderConfigurationOutput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesCoinbaseCdpConfigurationOutputCoinbaseCdpConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesAmazonPayConfigurationOutputAmazonPayConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesPayPalConfigurationOutputPayPalConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripeConfigurationOutputStripeConfiguration, IHaveBedrockAgentCorePaymentCredentialProviderTypesStripePrivyConfigurationOutputStripePrivyConfiguration
         {
             /// <summary>
             /// CoinbaseCdpConfiguration
@@ -196,6 +428,30 @@ namespace Humidifier.BedrockAgentCore
             /// Type: CoinbaseCdpConfigurationOutput
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.CoinbaseCdpConfigurationOutput, BaseFunction>? CoinbaseCdpConfiguration { get; set; }
+            /// <summary>
+            /// AmazonPayConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput-amazonpayconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AmazonPayConfigurationOutput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.AmazonPayConfigurationOutput, BaseFunction>? AmazonPayConfiguration { get; set; }
+            /// <summary>
+            /// PayPalConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput-paypalconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PayPalConfigurationOutput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.PayPalConfigurationOutput, BaseFunction>? PayPalConfiguration { get; set; }
+            /// <summary>
+            /// StripeConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput-stripeconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: StripeConfigurationOutput
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.StripeConfigurationOutput, BaseFunction>? StripeConfiguration { get; set; }
             /// <summary>
             /// StripePrivyConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-paymentproviderconfigurationoutput-stripeprivyconfiguration
@@ -236,6 +492,78 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? SecretId { get; set; }
+        }
+
+        public class StripeConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceRestrictedKeyConfig, IHaveRestrictedKeySource, IHaveRestrictedKey, IHavePublishableKey
+        {
+            /// <summary>
+            /// RestrictedKeyConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput-restrictedkeyconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SecretReference
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretReference, BaseFunction>? RestrictedKeyConfig { get; set; }
+            /// <summary>
+            /// RestrictedKeySource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput-restrictedkeysource
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RestrictedKeySource { get; set; }
+            /// <summary>
+            /// RestrictedKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput-restrictedkey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RestrictedKey { get; set; }
+            /// <summary>
+            /// PublishableKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationinput-publishablekey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? PublishableKey { get; set; }
+        }
+
+        public class StripeConfigurationOutput : Humidifier.Base.BaseSubResource, IHaveRestrictedKeySource, IHavePublishableKey, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretInfoRestrictedKeyArn, IHaveRestrictedKeyJsonKey
+        {
+            /// <summary>
+            /// RestrictedKeySource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput-restrictedkeysource
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RestrictedKeySource { get; set; }
+            /// <summary>
+            /// PublishableKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput-publishablekey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? PublishableKey { get; set; }
+            /// <summary>
+            /// RestrictedKeyArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput-restrictedkeyarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SecretInfo
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.PaymentCredentialProviderTypes.SecretInfo, BaseFunction>? RestrictedKeyArn { get; set; }
+            /// <summary>
+            /// RestrictedKeyJsonKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput.html#cfn-bedrockagentcore-paymentcredentialprovider-stripeconfigurationoutput-restrictedkeyjsonkey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RestrictedKeyJsonKey { get; set; }
         }
 
         public class StripePrivyConfigurationInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceAppSecretConfig, IHaveAuthorizationId, IHaveAuthorizationPrivateKey, IHaveAuthorizationPrivateKeySource, IHaveAppId, IHaveBedrockAgentCorePaymentCredentialProviderTypesSecretReferenceAuthorizationPrivateKeyConfig, IHaveAppSecret, IHaveAppSecretSource

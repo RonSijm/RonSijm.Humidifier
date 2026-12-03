@@ -11,9 +11,11 @@ namespace Humidifier.AgentRegistry
             public static string CreatedBy =  "CreatedBy" ;
             public static string RecordArn =  "RecordArn" ;
             public static string CreatedAt =  "CreatedAt" ;
+            public static string UpdatedAt =  "UpdatedAt" ;
+            public static string Artifact =  "Artifact" ;
             public static string RecordId =  "RecordId" ;
             public static string RegistryArn =  "RegistryArn" ;
-            public static string UpdatedAt =  "UpdatedAt" ;
+            public static string SynchronizedSource =  "SynchronizedSource" ;
         }
 
         public override string AWSTypeName { get => AWS.AgentRegistry.RegistryRecord; }
@@ -131,8 +133,16 @@ namespace Humidifier.AgentRegistry
             public Union<Humidifier.AgentRegistry.RegistryRecordTypes.SourceOnlyDescriptorSource, BaseFunction>? Source { get; set; }
         }
 
-        public class AgentSkillsAdditionalData : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesAgentSkillsMdDescriptorSkillMd
+        public class AgentSkillsAdditionalData : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesAgentSkillsSourceConfigurationSourceConfiguration, IHaveAgentRegistryRegistryRecordTypesAgentSkillsMdDescriptorSkillMd, IHaveAgentRegistryRegistryRecordTypesAgentSkillsPackageDescriptorSkillPackage
         {
+            /// <summary>
+            /// SourceConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillsadditionaldata.html#cfn-agentregistry-registryrecord-agentskillsadditionaldata-sourceconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AgentSkillsSourceConfiguration
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.AgentSkillsSourceConfiguration, BaseFunction>? SourceConfiguration { get; set; }
             /// <summary>
             /// SkillMd
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillsadditionaldata.html#cfn-agentregistry-registryrecord-agentskillsadditionaldata-skillmd
@@ -141,6 +151,14 @@ namespace Humidifier.AgentRegistry
             /// Type: AgentSkillsMdDescriptor
             /// </summary>
             public Union<Humidifier.AgentRegistry.RegistryRecordTypes.AgentSkillsMdDescriptor, BaseFunction>? SkillMd { get; set; }
+            /// <summary>
+            /// SkillPackage
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillsadditionaldata.html#cfn-agentregistry-registryrecord-agentskillsadditionaldata-skillpackage
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AgentSkillsPackageDescriptor
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.AgentSkillsPackageDescriptor, BaseFunction>? SkillPackage { get; set; }
         }
 
         public class AgentSkillsDefinitionDescriptor : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesAgentSkillsAdditionalDataAdditionalData, IHaveDataSchemaVersion, IHaveData
@@ -197,6 +215,30 @@ namespace Humidifier.AgentRegistry
             /// Type: SkillMdSource
             /// </summary>
             public Union<Humidifier.AgentRegistry.RegistryRecordTypes.SkillMdSource, BaseFunction>? Source { get; set; }
+        }
+
+        public class AgentSkillsPackageDescriptor : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesSkillMdSourceSource
+        {
+            /// <summary>
+            /// Source
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillspackagedescriptor.html#cfn-agentregistry-registryrecord-agentskillspackagedescriptor-source
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SkillMdSource
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.SkillMdSource, BaseFunction>? Source { get; set; }
+        }
+
+        public class AgentSkillsSourceConfiguration : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesS3SourceConfigurationS3
+        {
+            /// <summary>
+            /// S3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-agentskillssourceconfiguration.html#cfn-agentregistry-registryrecord-agentskillssourceconfiguration-s3
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: S3SourceConfiguration
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.S3SourceConfiguration, BaseFunction>? S3 { get; set; }
         }
 
         public class CustomDescriptor : Humidifier.Base.BaseSubResource, IHaveData
@@ -376,6 +418,18 @@ namespace Humidifier.AgentRegistry
             public Union<string, BaseFunction>? Data { get; set; }
         }
 
+        public class RegistryRecordArtifact : Humidifier.Base.BaseSubResource, IHaveSha256
+        {
+            /// <summary>
+            /// Sha256
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-registryrecordartifact.html#cfn-agentregistry-registryrecord-registryrecordartifact-sha256
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Sha256 { get; set; }
+        }
+
         public class RegistryRecordCredentialProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesRegistryRecordCredentialProviderUnionCredentialProvider, IHaveCredentialProviderType
         {
             /// <summary>
@@ -482,6 +536,58 @@ namespace Humidifier.AgentRegistry
             public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? CustomParameters { get; set; }
         }
 
+        public class RegistryRecordSynchronizedSource : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesS3SynchronizedSourceS3
+        {
+            /// <summary>
+            /// S3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-registryrecordsynchronizedsource.html#cfn-agentregistry-registryrecord-registryrecordsynchronizedsource-s3
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: S3SynchronizedSource
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.S3SynchronizedSource, BaseFunction>? S3 { get; set; }
+        }
+
+        public class S3SourceConfiguration : Humidifier.Base.BaseSubResource, IHaveBucketOwnerAccountId
+        {
+            /// <summary>
+            /// BucketOwnerAccountId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3sourceconfiguration.html#cfn-agentregistry-registryrecord-s3sourceconfiguration-bucketowneraccountid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? BucketOwnerAccountId { get; set; }
+        }
+
+        public class S3SynchronizedSource : Humidifier.Base.BaseSubResource, IHaveVersionId, IHaveETag, IHaveSynchronizedAt
+        {
+            /// <summary>
+            /// VersionId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3synchronizedsource.html#cfn-agentregistry-registryrecord-s3synchronizedsource-versionid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? VersionId { get; set; }
+            /// <summary>
+            /// ETag
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3synchronizedsource.html#cfn-agentregistry-registryrecord-s3synchronizedsource-etag
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ETag { get; set; }
+            /// <summary>
+            /// SynchronizedAt
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-s3synchronizedsource.html#cfn-agentregistry-registryrecord-s3synchronizedsource-synchronizedat
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SynchronizedAt { get; set; }
+        }
+
         public class SkillMdSource : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesSkillMdSourceFromUrlFromUrl
         {
             /// <summary>
@@ -494,8 +600,17 @@ namespace Humidifier.AgentRegistry
             public Union<Humidifier.AgentRegistry.RegistryRecordTypes.SkillMdSourceFromUrl, BaseFunction>? FromUrl { get; set; }
         }
 
-        public class SkillMdSourceFromUrl : Humidifier.Base.BaseSubResource, IHaveUrl
+        public class SkillMdSourceFromUrl : Humidifier.Base.BaseSubResource, IHaveListOfAgentRegistryRegistryRecordTypesSkillSourceCredentialProviderConfigurationCredentialProviderConfigurations, IHaveUrl
         {
+            /// <summary>
+            /// CredentialProviderConfigurations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillmdsourcefromurl.html#cfn-agentregistry-registryrecord-skillmdsourcefromurl-credentialproviderconfigurations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: SkillSourceCredentialProviderConfiguration
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.AgentRegistry.RegistryRecordTypes.SkillSourceCredentialProviderConfiguration>, IReadOnlyList<Union<Humidifier.AgentRegistry.RegistryRecordTypes.SkillSourceCredentialProviderConfiguration, BaseFunction>>, BaseFunction>? CredentialProviderConfigurations { get; set; }
             /// <summary>
             /// Url
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillmdsourcefromurl.html#cfn-agentregistry-registryrecord-skillmdsourcefromurl-url
@@ -504,6 +619,38 @@ namespace Humidifier.AgentRegistry
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Url { get; set; }
+        }
+
+        public class SkillSourceCredentialProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesSkillSourceCredentialProviderUnionCredentialProvider, IHaveCredentialProviderType
+        {
+            /// <summary>
+            /// CredentialProvider
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillsourcecredentialproviderconfiguration.html#cfn-agentregistry-registryrecord-skillsourcecredentialproviderconfiguration-credentialprovider
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: SkillSourceCredentialProviderUnion
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.SkillSourceCredentialProviderUnion, BaseFunction>? CredentialProvider { get; set; }
+            /// <summary>
+            /// CredentialProviderType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillsourcecredentialproviderconfiguration.html#cfn-agentregistry-registryrecord-skillsourcecredentialproviderconfiguration-credentialprovidertype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? CredentialProviderType { get; set; }
+        }
+
+        public class SkillSourceCredentialProviderUnion : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesRegistryRecordIamCredentialProviderIamCredentialProvider
+        {
+            /// <summary>
+            /// IamCredentialProvider
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-agentregistry-registryrecord-skillsourcecredentialproviderunion.html#cfn-agentregistry-registryrecord-skillsourcecredentialproviderunion-iamcredentialprovider
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: RegistryRecordIamCredentialProvider
+            /// </summary>
+            public Union<Humidifier.AgentRegistry.RegistryRecordTypes.RegistryRecordIamCredentialProvider, BaseFunction>? IamCredentialProvider { get; set; }
         }
 
         public class SourceOnlyDescriptorSource : Humidifier.Base.BaseSubResource, IHaveAgentRegistryRegistryRecordTypesSourceOnlyDescriptorSourceFromUrlFromUrl

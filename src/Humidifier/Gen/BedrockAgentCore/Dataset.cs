@@ -33,16 +33,6 @@ namespace Humidifier.BedrockAgentCore
         /// </summary>
         public dynamic KmsKeyArn { get; set; }
         public dynamic DatasetName { get => GivenName; set => GivenName = value; }
-
-        /// <summary>
-        /// SchemaType
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-dataset.html#cfn-bedrockagentcore-dataset-schematype
-        /// Required: True
-        /// UpdateType: Immutable
-        /// PrimitiveType: String
-        /// </summary>
-        [Required]
-        public dynamic SchemaType { get; set; }
         /// <summary>
         /// Source
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-dataset.html#cfn-bedrockagentcore-dataset-source

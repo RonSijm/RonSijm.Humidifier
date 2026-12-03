@@ -3,7 +3,7 @@ namespace Humidifier.WellArchitected
     using global::System.Collections.Generic;
     using WorkloadTypes;
 
-    public class Workload : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveArchitecturalDesign, IHaveDescription, IHaveReviewOwner, IHaveStringListOfAccountIds, IHaveStringListOfNonAwsRegions, IHaveIndustryType, IHaveIndustry, IHaveStringListOfAwsRegions, IHaveWorkloadName, IHaveEnvironment, IHaveWellArchitectedWorkloadTypesDiscoveryConfigDiscoveryConfig, IHaveNotes, IHaveListOfWellArchitectedWorkloadTypesTagsItemsTags, IHaveStringListOfLenses
+    public class Workload : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveArchitecturalDesign, IHaveDescription, IHaveReviewOwner, IHaveStringListOfAccountIds, IHaveStringListOfNonAwsRegions, IHaveStringListOfProfileArns, IHaveIndustryType, IHaveIndustry, IHaveStringListOfAwsRegions, IHaveWorkloadName, IHaveEnvironment, IHaveStringListOfPillarPriorities, IHaveWellArchitectedWorkloadTypesDiscoveryConfigDiscoveryConfig, IHaveNotes, IHaveListOfWellArchitectedWorkloadTypesTagsItemsTags, IHaveStringListOfLenses
     {
         public class Attributes
         {
@@ -58,6 +58,15 @@ namespace Humidifier.WellArchitected
         /// </summary>
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NonAwsRegions { get; set; }
         /// <summary>
+        /// ProfileArns
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-profilearns
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ProfileArns { get; set; }
+        /// <summary>
         /// IndustryType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-industrytype
         /// Required: False
@@ -93,6 +102,15 @@ namespace Humidifier.WellArchitected
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? Environment { get; set; }
+        /// <summary>
+        /// PillarPriorities
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-pillarpriorities
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PillarPriorities { get; set; }
         /// <summary>
         /// DiscoveryConfig
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-wellarchitected-workload.html#cfn-wellarchitected-workload-discoveryconfig

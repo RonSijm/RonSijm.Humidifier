@@ -110,6 +110,18 @@ namespace Humidifier.BedrockAgentCore
             public Humidifier.BedrockAgentCore.CapacityProviderTypes.Ec2Configuration Ec2Configuration { get; set; }
         }
 
+        public class CpuOptions : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// NestedVirtualization
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-cpuoptions.html#cfn-bedrockagentcore-capacityprovider-cpuoptions-nestedvirtualization
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic NestedVirtualization { get; set; }
+        }
+
         public class EbsVolumeConfiguration : Humidifier.Base.BaseSubResource, IHaveName, IHaveKmsKeyId, IHaveIops, IHaveVolumeType, IHaveEncrypted, IHaveThroughput, IHaveSnapshotId, IHaveSizeGiB
         {
             /// <summary>
@@ -396,6 +408,14 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public Dictionary<string, dynamic> PropagatedTags { get; set; }
+            /// <summary>
+            /// CpuOptions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-launchparameters.html#cfn-bedrockagentcore-capacityprovider-launchparameters-cpuoptions
+            /// Required: False
+            /// UpdateType: Immutable
+            /// Type: CpuOptions
+            /// </summary>
+            public Humidifier.BedrockAgentCore.CapacityProviderTypes.CpuOptions CpuOptions { get; set; }
             /// <summary>
             /// EphemeralVolumes
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-capacityprovider-launchparameters.html#cfn-bedrockagentcore-capacityprovider-launchparameters-ephemeralvolumes

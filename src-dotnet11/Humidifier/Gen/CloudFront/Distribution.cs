@@ -294,7 +294,7 @@ namespace Humidifier.CloudFront
             public Union<string, BaseFunction>? ResponsePagePath { get; set; }
         }
 
-        public class CustomOriginConfig : Humidifier.Base.BaseSubResource, IHaveIpAddressType, IHaveOriginReadTimeout_Integer, IHaveHTTPSPort_Integer, IHaveCloudFrontDistributionTypesOriginMtlsConfigOriginMtlsConfig, IHaveOriginKeepaliveTimeout_Integer, IHaveStringListOfOriginSSLProtocols, IHaveHTTPPort_Integer, IHaveOriginProtocolPolicy
+        public class CustomOriginConfig : Humidifier.Base.BaseSubResource, IHaveIpAddressType, IHaveOriginHttpVersion, IHaveOriginReadTimeout_Integer, IHaveHTTPSPort_Integer, IHaveCloudFrontDistributionTypesOriginMtlsConfigOriginMtlsConfig, IHaveOriginKeepaliveTimeout_Integer, IHaveStringListOfOriginSSLProtocols, IHaveHTTPPort_Integer, IHaveOriginProtocolPolicy
         {
             /// <summary>
             /// IpAddressType
@@ -304,6 +304,14 @@ namespace Humidifier.CloudFront
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? IpAddressType { get; set; }
+            /// <summary>
+            /// OriginHttpVersion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html#cfn-cloudfront-distribution-customoriginconfig-originhttpversion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? OriginHttpVersion { get; set; }
             /// <summary>
             /// OriginReadTimeout
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html#cfn-cloudfront-distribution-customoriginconfig-originreadtimeout
@@ -1443,8 +1451,16 @@ namespace Humidifier.CloudFront
             public Union<Humidifier.CloudFront.DistributionTypes.TrustStoreConfig, BaseFunction>? TrustStoreConfig { get; set; }
         }
 
-        public class VpcOriginConfig : Humidifier.Base.BaseSubResource, IHaveOriginReadTimeout_Integer, IHaveVpcOriginId, IHaveOriginKeepaliveTimeout_Integer, IHaveOwnerAccountId
+        public class VpcOriginConfig : Humidifier.Base.BaseSubResource, IHaveOriginHttpVersion, IHaveOriginReadTimeout_Integer, IHaveVpcOriginId, IHaveOriginKeepaliveTimeout_Integer, IHaveOwnerAccountId
         {
+            /// <summary>
+            /// OriginHttpVersion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-vpcoriginconfig.html#cfn-cloudfront-distribution-vpcoriginconfig-originhttpversion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? OriginHttpVersion { get; set; }
             /// <summary>
             /// OriginReadTimeout
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-vpcoriginconfig.html#cfn-cloudfront-distribution-vpcoriginconfig-originreadtimeout

@@ -274,7 +274,7 @@ namespace Humidifier.MediaPackageV2
             public Union<IReadOnlyList<Humidifier.MediaPackageV2.OriginEndpointTypes.DashDvbMetricsReporting>, IReadOnlyList<Union<Humidifier.MediaPackageV2.OriginEndpointTypes.DashDvbMetricsReporting, BaseFunction>>, BaseFunction>? ErrorMetrics { get; set; }
         }
 
-        public class DashManifestConfiguration : Humidifier.Base.BaseSubResource, IHaveManifestWindowSeconds_Integer, IHaveDrmSignaling, IHaveCompactness, IHaveMediaPackageV2OriginEndpointTypesDashProgramInformationProgramInformation, IHaveAudioTimelinePattern, IHaveMediaPackageV2OriginEndpointTypesFilterConfigurationFilterConfiguration, IHaveUriPathType, IHaveSegmentTemplateFormat, IHaveListOfMediaPackageV2OriginEndpointTypesDashBaseUrlBaseUrls, IHaveMediaPackageV2OriginEndpointTypesDashAvailabilityStartTimeConfigurationAvailabilityStartTimeConfiguration, IHaveManifestName, IHaveStringListOfPeriodTriggers, IHaveSuggestedPresentationDelaySeconds_Integer, IHaveMediaPackageV2OriginEndpointTypesDashUtcTimingUtcTiming, IHaveMediaPackageV2OriginEndpointTypesDashSubtitleConfigurationSubtitleConfiguration, IHaveMinBufferTimeSeconds_Integer, IHaveStringListOfProfiles, IHaveMediaPackageV2OriginEndpointTypesDashDvbSettingsDvbSettings, IHaveMinUpdatePeriodSeconds_Integer, IHaveMediaPackageV2OriginEndpointTypesScteDashScteDash
+        public class DashManifestConfiguration : Humidifier.Base.BaseSubResource, IHaveManifestWindowSeconds_Integer, IHaveDrmSignaling, IHaveCompactness, IHaveMediaPackageV2OriginEndpointTypesDashProgramInformationProgramInformation, IHaveAudioTimelinePattern, IHaveMediaPackageV2OriginEndpointTypesFilterConfigurationFilterConfiguration, IHaveUriPathType, IHaveSegmentTemplateFormat, IHaveListOfMediaPackageV2OriginEndpointTypesDashBaseUrlBaseUrls, IHaveBandwidthReportingMode, IHaveMediaPackageV2OriginEndpointTypesDashAvailabilityStartTimeConfigurationAvailabilityStartTimeConfiguration, IHaveManifestName, IHaveStringListOfPeriodTriggers, IHaveSuggestedPresentationDelaySeconds_Integer, IHaveMediaPackageV2OriginEndpointTypesDashUtcTimingUtcTiming, IHaveMediaPackageV2OriginEndpointTypesDashSubtitleConfigurationSubtitleConfiguration, IHaveMinBufferTimeSeconds_Integer, IHaveStringListOfProfiles, IHaveMediaPackageV2OriginEndpointTypesDashDvbSettingsDvbSettings, IHaveMinUpdatePeriodSeconds_Integer, IHaveMediaPackageV2OriginEndpointTypesScteDashScteDash
         {
             /// <summary>
             /// ManifestWindowSeconds
@@ -349,6 +349,14 @@ namespace Humidifier.MediaPackageV2
             /// ItemType: DashBaseUrl
             /// </summary>
             public Union<IReadOnlyList<Humidifier.MediaPackageV2.OriginEndpointTypes.DashBaseUrl>, IReadOnlyList<Union<Humidifier.MediaPackageV2.OriginEndpointTypes.DashBaseUrl, BaseFunction>>, BaseFunction>? BaseUrls { get; set; }
+            /// <summary>
+            /// BandwidthReportingMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediapackagev2-originendpoint-dashmanifestconfiguration.html#cfn-mediapackagev2-originendpoint-dashmanifestconfiguration-bandwidthreportingmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? BandwidthReportingMode { get; set; }
             /// <summary>
             /// AvailabilityStartTimeConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediapackagev2-originendpoint-dashmanifestconfiguration.html#cfn-mediapackagev2-originendpoint-dashmanifestconfiguration-availabilitystarttimeconfiguration

@@ -500,6 +500,14 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public Humidifier.BedrockAgentCore.RuntimeTypes.SessionStorageConfiguration SessionStorage { get; set; }
             /// <summary>
+            /// S3BucketMount
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-filesystemconfiguration.html#cfn-bedrockagentcore-runtime-filesystemconfiguration-s3bucketmount
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: S3BucketMountConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.RuntimeTypes.S3BucketMountConfiguration S3BucketMount { get; set; }
+            /// <summary>
             /// EfsAccessPoint
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-filesystemconfiguration.html#cfn-bedrockagentcore-runtime-filesystemconfiguration-efsaccesspoint
             /// Required: False
@@ -735,6 +743,50 @@ namespace Humidifier.BedrockAgentCore
             /// Type: BuildLifecycleHooks
             /// </summary>
             public Humidifier.BedrockAgentCore.RuntimeTypes.BuildLifecycleHooks Build { get; set; }
+        }
+
+        public class S3BucketMountConfiguration : Humidifier.Base.BaseSubResource, IHavePrefix, IHaveBucket, IHaveMountPath
+        {
+            /// <summary>
+            /// MountPath
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html#cfn-bedrockagentcore-runtime-s3bucketmountconfiguration-mountpath
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic MountPath { get; set; }
+            /// <summary>
+            /// S3BucketRegion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html#cfn-bedrockagentcore-runtime-s3bucketmountconfiguration-s3bucketregion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic S3BucketRegion { get; set; }
+            /// <summary>
+            /// Bucket
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html#cfn-bedrockagentcore-runtime-s3bucketmountconfiguration-bucket
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Bucket { get; set; }
+            /// <summary>
+            /// S3BucketOwner
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html#cfn-bedrockagentcore-runtime-s3bucketmountconfiguration-s3bucketowner
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic S3BucketOwner { get; set; }
+            /// <summary>
+            /// Prefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3bucketmountconfiguration.html#cfn-bedrockagentcore-runtime-s3bucketmountconfiguration-prefix
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Prefix { get; set; }
         }
 
         public class S3FilesAccessPointConfiguration : Humidifier.Base.BaseSubResource, IHaveAccessPointArn, IHaveMountPath

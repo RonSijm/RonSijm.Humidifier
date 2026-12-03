@@ -110,6 +110,56 @@ namespace Humidifier.SecurityHub
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ScopeValues { get; set; }
         }
 
+        public class GcpProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveStringListOfGCPRegions, IHaveAWSConfigConnectorArn, IHaveSecurityHubConnectorV2TypesGcpScopeConfigurationScopeConfiguration
+        {
+            /// <summary>
+            /// GCPRegions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpproviderconfiguration.html#cfn-securityhub-connectorv2-gcpproviderconfiguration-gcpregions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? GCPRegions { get; set; }
+            /// <summary>
+            /// AWSConfigConnectorArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpproviderconfiguration.html#cfn-securityhub-connectorv2-gcpproviderconfiguration-awsconfigconnectorarn
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AWSConfigConnectorArn { get; set; }
+            /// <summary>
+            /// ScopeConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpproviderconfiguration.html#cfn-securityhub-connectorv2-gcpproviderconfiguration-scopeconfiguration
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: GcpScopeConfiguration
+            /// </summary>
+            public Union<Humidifier.SecurityHub.ConnectorV2Types.GcpScopeConfiguration, BaseFunction>? ScopeConfiguration { get; set; }
+        }
+
+        public class GcpScopeConfiguration : Humidifier.Base.BaseSubResource, IHaveScopeType, IHaveStringListOfScopeValues
+        {
+            /// <summary>
+            /// ScopeType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpscopeconfiguration.html#cfn-securityhub-connectorv2-gcpscopeconfiguration-scopetype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ScopeType { get; set; }
+            /// <summary>
+            /// ScopeValues
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-gcpscopeconfiguration.html#cfn-securityhub-connectorv2-gcpscopeconfiguration-scopevalues
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ScopeValues { get; set; }
+        }
+
         public class HealthIssue : Humidifier.Base.BaseSubResource, IHaveMessage, IHaveCode
         {
             /// <summary>
@@ -142,7 +192,7 @@ namespace Humidifier.SecurityHub
             public Union<string, BaseFunction>? ProjectKey { get; set; }
         }
 
-        public class Provider : Humidifier.Base.BaseSubResource, IHaveSecurityHubConnectorV2TypesServiceNowProviderConfigurationServiceNow, IHaveSecurityHubConnectorV2TypesAzureProviderConfigurationAzure, IHaveSecurityHubConnectorV2TypesJiraCloudProviderConfigurationJiraCloud
+        public class Provider : Humidifier.Base.BaseSubResource, IHaveSecurityHubConnectorV2TypesServiceNowProviderConfigurationServiceNow, IHaveSecurityHubConnectorV2TypesAzureProviderConfigurationAzure, IHaveSecurityHubConnectorV2TypesJiraCloudProviderConfigurationJiraCloud, IHaveSecurityHubConnectorV2TypesGcpProviderConfigurationGCP
         {
             /// <summary>
             /// ServiceNow
@@ -168,6 +218,14 @@ namespace Humidifier.SecurityHub
             /// Type: JiraCloudProviderConfiguration
             /// </summary>
             public Union<Humidifier.SecurityHub.ConnectorV2Types.JiraCloudProviderConfiguration, BaseFunction>? JiraCloud { get; set; }
+            /// <summary>
+            /// GCP
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-securityhub-connectorv2-provider.html#cfn-securityhub-connectorv2-provider-gcp
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: GcpProviderConfiguration
+            /// </summary>
+            public Union<Humidifier.SecurityHub.ConnectorV2Types.GcpProviderConfiguration, BaseFunction>? GCP { get; set; }
         }
 
         public class ServiceNowProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveInstanceName, IHaveSecretArn

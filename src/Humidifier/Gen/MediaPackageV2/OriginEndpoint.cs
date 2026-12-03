@@ -350,6 +350,14 @@ namespace Humidifier.MediaPackageV2
             /// </summary>
             public List<Humidifier.MediaPackageV2.OriginEndpointTypes.DashBaseUrl> BaseUrls { get; set; }
             /// <summary>
+            /// BandwidthReportingMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediapackagev2-originendpoint-dashmanifestconfiguration.html#cfn-mediapackagev2-originendpoint-dashmanifestconfiguration-bandwidthreportingmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic BandwidthReportingMode { get; set; }
+            /// <summary>
             /// AvailabilityStartTimeConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediapackagev2-originendpoint-dashmanifestconfiguration.html#cfn-mediapackagev2-originendpoint-dashmanifestconfiguration-availabilitystarttimeconfiguration
             /// Required: False

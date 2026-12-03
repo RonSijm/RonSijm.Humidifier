@@ -3,7 +3,7 @@ namespace Humidifier.MGN
     using global::System.Collections.Generic;
     using NetworkMigrationDefinitionTypes;
 
-    public class NetworkMigrationDefinition : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStringDictionaryOfScopeTags, IHaveDescription, IHaveMGNNetworkMigrationDefinitionTypesTargetS3ConfigurationTargetS3Configuration, IHaveTargetDeployment, IHaveListOfMGNNetworkMigrationDefinitionTypesSourceConfigurationSourceConfigurations, IHaveMGNNetworkMigrationDefinitionTypesTargetNetworkTargetNetwork, IHaveName
+    public class NetworkMigrationDefinition : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStringDictionaryOfScopeTags, IHaveDescription, IHaveMGNNetworkMigrationDefinitionTypesTargetS3ConfigurationTargetS3Configuration, IHaveVpcProvisioningStrategy, IHaveTargetDeployment, IHaveListOfMGNNetworkMigrationDefinitionTypesSourceConfigurationSourceConfigurations, IHaveMGNNetworkMigrationDefinitionTypesTargetNetworkTargetNetwork, IHaveName, IHaveListOfMGNNetworkMigrationDefinitionTypesCidrMappingCidrMappings
     {
         public class Attributes
         {
@@ -41,6 +41,14 @@ namespace Humidifier.MGN
         /// </summary>
         [Required]
         public Union<Humidifier.MGN.NetworkMigrationDefinitionTypes.TargetS3Configuration, BaseFunction>? TargetS3Configuration { get; set; }
+        /// <summary>
+        /// VpcProvisioningStrategy
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-vpcprovisioningstrategy
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? VpcProvisioningStrategy { get; set; }
         /// <summary>
         /// TargetDeployment
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-targetdeployment
@@ -80,10 +88,39 @@ namespace Humidifier.MGN
         /// </summary>
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
+        /// <summary>
+        /// CidrMappings
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mgn-networkmigrationdefinition.html#cfn-mgn-networkmigrationdefinition-cidrmappings
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: CidrMapping
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.MGN.NetworkMigrationDefinitionTypes.CidrMapping>, IReadOnlyList<Union<Humidifier.MGN.NetworkMigrationDefinitionTypes.CidrMapping, BaseFunction>>, BaseFunction>? CidrMappings { get; set; }
     }
 
     namespace NetworkMigrationDefinitionTypes
     {
+        public class CidrMapping : Humidifier.Base.BaseSubResource, IHaveUpdatedCidr, IHaveOriginalCidr
+        {
+            /// <summary>
+            /// UpdatedCidr
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html#cfn-mgn-networkmigrationdefinition-cidrmapping-updatedcidr
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? UpdatedCidr { get; set; }
+            /// <summary>
+            /// OriginalCidr
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mgn-networkmigrationdefinition-cidrmapping.html#cfn-mgn-networkmigrationdefinition-cidrmapping-originalcidr
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? OriginalCidr { get; set; }
+        }
+
         public class SourceConfiguration : Humidifier.Base.BaseSubResource, IHaveMGNNetworkMigrationDefinitionTypesSourceS3ConfigurationSourceS3Configuration, IHaveSourceEnvironment
         {
             /// <summary>

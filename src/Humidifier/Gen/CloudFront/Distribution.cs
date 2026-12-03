@@ -305,6 +305,14 @@ namespace Humidifier.CloudFront
             /// </summary>
             public dynamic IpAddressType { get; set; }
             /// <summary>
+            /// OriginHttpVersion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html#cfn-cloudfront-distribution-customoriginconfig-originhttpversion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic OriginHttpVersion { get; set; }
+            /// <summary>
             /// OriginReadTimeout
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html#cfn-cloudfront-distribution-customoriginconfig-originreadtimeout
             /// Required: False
@@ -1445,6 +1453,14 @@ namespace Humidifier.CloudFront
 
         public class VpcOriginConfig : Humidifier.Base.BaseSubResource
         {
+            /// <summary>
+            /// OriginHttpVersion
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-vpcoriginconfig.html#cfn-cloudfront-distribution-vpcoriginconfig-originhttpversion
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic OriginHttpVersion { get; set; }
             /// <summary>
             /// OriginReadTimeout
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-vpcoriginconfig.html#cfn-cloudfront-distribution-vpcoriginconfig-originreadtimeout

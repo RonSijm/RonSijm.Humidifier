@@ -2,11 +2,12 @@ namespace Humidifier.EventSchemas
 {
     using global::System.Collections.Generic;
 
-    public class RegistryPolicy : Humidifier.Base.BaseResource, IHavePolicy_Json, IHaveRegistryName, IHaveRevisionId
+    public class RegistryPolicy : Humidifier.Base.BaseResource, IHavePolicy_Json, IHaveRegistryName
     {
         public class Attributes
         {
             public static string Id =  "Id" ;
+            public static string RevisionId =  "RevisionId" ;
         }
 
         public override string AWSTypeName { get => AWS.EventSchemas.RegistryPolicy; }
@@ -30,13 +31,5 @@ namespace Humidifier.EventSchemas
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? RegistryName { get; set; }
-        /// <summary>
-        /// RevisionId
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eventschemas-registrypolicy.html#cfn-eventschemas-registrypolicy-revisionid
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? RevisionId { get; set; }
     }
 }

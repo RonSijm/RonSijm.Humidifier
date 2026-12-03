@@ -3,7 +3,7 @@ namespace Humidifier.CertificateManager
     using global::System.Collections.Generic;
     using CertificateTypes;
 
-    public class Certificate : Humidifier.Base.BaseResource, IHaveTags, IHaveCertificateAuthorityArn, IHaveCertificateExport, IHaveListOfCertificateManagerCertificateTypesDomainValidationOptionDomainValidationOptions, IHaveCertificateTransparencyLoggingPreference, IHaveDomainName, IHaveValidationMethod, IHaveStringListOfSubjectAlternativeNames, IHaveKeyAlgorithm
+    public class Certificate : Humidifier.Base.BaseResource, IHaveTags, IHaveCertificateAuthorityArn, IHaveCertificateExport, IHaveListOfCertificateManagerCertificateTypesDomainValidationOptionDomainValidationOptions, IHaveCertificateTransparencyLoggingPreference, IHaveDomainName, IHaveValidationMethod, IHaveStringListOfSubjectAlternativeNames, IHaveRootHierarchyType, IHaveCertificateUsage, IHaveKeyAlgorithm
     {
         public class Attributes
         {
@@ -72,6 +72,14 @@ namespace Humidifier.CertificateManager
         /// </summary>
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SubjectAlternativeNames { get; set; }
         /// <summary>
+        /// RootHierarchyType
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-certificatemanager-certificate.html#cfn-certificatemanager-certificate-roothierarchytype
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? RootHierarchyType { get; set; }
+        /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-certificatemanager-certificate.html#cfn-certificatemanager-certificate-tags
         /// Required: False
@@ -80,6 +88,14 @@ namespace Humidifier.CertificateManager
         /// ItemType: Tag
         /// </summary>
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
+        /// <summary>
+        /// CertificateUsage
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-certificatemanager-certificate.html#cfn-certificatemanager-certificate-certificateusage
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? CertificateUsage { get; set; }
         /// <summary>
         /// KeyAlgorithm
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-certificatemanager-certificate.html#cfn-certificatemanager-certificate-keyalgorithm

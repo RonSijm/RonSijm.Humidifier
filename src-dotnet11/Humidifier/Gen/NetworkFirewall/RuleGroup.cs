@@ -94,6 +94,19 @@ namespace Humidifier.NetworkFirewall
             public Union<string, BaseFunction>? AddressDefinition { get; set; }
         }
 
+        public class ContextSet : Humidifier.Base.BaseSubResource, IHaveStringListOfDefinition
+        {
+            /// <summary>
+            /// Definition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-contextset.html#cfn-networkfirewall-rulegroup-contextset-definition
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Definition { get; set; }
+        }
+
         public class CustomAction : Humidifier.Base.BaseSubResource, IHaveActionName, IHaveNetworkFirewallRuleGroupTypesActionDefinitionActionDefinition
         {
             /// <summary>
@@ -398,7 +411,7 @@ namespace Humidifier.NetworkFirewall
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Settings { get; set; }
         }
 
-        public class RuleVariables : Humidifier.Base.BaseSubResource, IHaveMapOfNetworkFirewallRuleGroupTypesPortSetPortSets, IHaveMapOfNetworkFirewallRuleGroupTypesIPSetIPSets
+        public class RuleVariables : Humidifier.Base.BaseSubResource, IHaveMapOfNetworkFirewallRuleGroupTypesPortSetPortSets, IHaveMapOfNetworkFirewallRuleGroupTypesContextSetContextSets, IHaveMapOfNetworkFirewallRuleGroupTypesIPSetIPSets
         {
             /// <summary>
             /// PortSets
@@ -409,6 +422,15 @@ namespace Humidifier.NetworkFirewall
             /// ItemType: PortSet
             /// </summary>
             public Union<IReadOnlyDictionary<string, Humidifier.NetworkFirewall.RuleGroupTypes.PortSet>, IReadOnlyDictionary<string, Union<Humidifier.NetworkFirewall.RuleGroupTypes.PortSet, BaseFunction>>, BaseFunction>? PortSets { get; set; }
+            /// <summary>
+            /// ContextSets
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-rulevariables.html#cfn-networkfirewall-rulegroup-rulevariables-contextsets
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: Map
+            /// ItemType: ContextSet
+            /// </summary>
+            public Union<IReadOnlyDictionary<string, Humidifier.NetworkFirewall.RuleGroupTypes.ContextSet>, IReadOnlyDictionary<string, Union<Humidifier.NetworkFirewall.RuleGroupTypes.ContextSet, BaseFunction>>, BaseFunction>? ContextSets { get; set; }
             /// <summary>
             /// IPSets
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-rulegroup-rulevariables.html#cfn-networkfirewall-rulegroup-rulevariables-ipsets
