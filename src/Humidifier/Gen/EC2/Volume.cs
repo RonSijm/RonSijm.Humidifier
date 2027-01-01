@@ -1,6 +1,7 @@
 namespace Humidifier.EC2
 {
     using global::System.Collections.Generic;
+    using VolumeTypes;
 
     public class Volume : Humidifier.Base.BaseResource, IHaveTags, IHaveKmsKeyId, IHaveAvailabilityZone, IHaveIops, IHaveSize, IHaveVolumeType, IHaveEncrypted, IHaveThroughput, IHaveSnapshotId, IHaveOutpostArn, IHaveAvailabilityZoneId
     {
@@ -83,6 +84,14 @@ namespace Humidifier.EC2
         /// </summary>
         public dynamic Throughput { get; set; }
         /// <summary>
+        /// MultiAvailabilityZoneConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-volume.html#cfn-ec2-volume-multiavailabilityzoneconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: MultiAvailabilityZoneConfiguration
+        /// </summary>
+        public Humidifier.EC2.VolumeTypes.MultiAvailabilityZoneConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+        /// <summary>
         /// Iops
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-volume.html#cfn-ec2-volume-iops
         /// Required: False
@@ -115,6 +124,14 @@ namespace Humidifier.EC2
         /// </summary>
         public dynamic VolumeType { get; set; }
         /// <summary>
+        /// TrimOnAttach
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-volume.html#cfn-ec2-volume-trimonattach
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic TrimOnAttach { get; set; }
+        /// <summary>
         /// SourceVolumeId
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-volume.html#cfn-ec2-volume-sourcevolumeid
         /// Required: False
@@ -131,5 +148,57 @@ namespace Humidifier.EC2
         /// ItemType: Tag
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
+    }
+
+    namespace VolumeTypes
+    {
+        public class MultiAvailabilityZoneConfiguration : Humidifier.Base.BaseSubResource, IHaveConfigurationType
+        {
+            /// <summary>
+            /// ConfigurationType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-multiavailabilityzoneconfiguration.html#cfn-ec2-volume-multiavailabilityzoneconfiguration-configurationtype
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ConfigurationType { get; set; }
+            /// <summary>
+            /// StandbyAvailabilityZones
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-multiavailabilityzoneconfiguration.html#cfn-ec2-volume-multiavailabilityzoneconfiguration-standbyavailabilityzones
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: StandbyAvailabilityZone
+            /// </summary>
+            public List<Humidifier.EC2.VolumeTypes.StandbyAvailabilityZone> StandbyAvailabilityZones { get; set; }
+            /// <summary>
+            /// ForceDetachStandby
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-multiavailabilityzoneconfiguration.html#cfn-ec2-volume-multiavailabilityzoneconfiguration-forcedetachstandby
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public dynamic ForceDetachStandby { get; set; }
+        }
+
+        public class StandbyAvailabilityZone : Humidifier.Base.BaseSubResource, IHaveAvailabilityZone, IHaveAvailabilityZoneId
+        {
+            /// <summary>
+            /// AvailabilityZoneId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-standbyavailabilityzone.html#cfn-ec2-volume-standbyavailabilityzone-availabilityzoneid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic AvailabilityZoneId { get; set; }
+            /// <summary>
+            /// AvailabilityZone
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-volume-standbyavailabilityzone.html#cfn-ec2-volume-standbyavailabilityzone-availabilityzone
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic AvailabilityZone { get; set; }
+        }
     }
 }

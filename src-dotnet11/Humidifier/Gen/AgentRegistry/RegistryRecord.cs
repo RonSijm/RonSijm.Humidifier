@@ -9,8 +9,11 @@ namespace Humidifier.AgentRegistry
         {
             public static string Status =  "Status" ;
             public static string CreatedBy =  "CreatedBy" ;
+            public static string QuarantinedBy =  "QuarantinedBy" ;
             public static string RecordArn =  "RecordArn" ;
             public static string CreatedAt =  "CreatedAt" ;
+            public static string QuarantineStatus =  "QuarantineStatus" ;
+            public static string QuarantinedAt =  "QuarantinedAt" ;
             public static string UpdatedAt =  "UpdatedAt" ;
             public static string Artifact =  "Artifact" ;
             public static string RecordId =  "RecordId" ;

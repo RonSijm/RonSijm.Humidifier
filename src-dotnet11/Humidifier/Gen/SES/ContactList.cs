@@ -3,7 +3,7 @@ namespace Humidifier.SES
     using global::System.Collections.Generic;
     using ContactListTypes;
 
-    public class ContactList : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveListOfSESContactListTypesTopicTopics, IHaveContactListName
+    public class ContactList : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveListOfSESContactListTypesTopicTopics, IHaveContactListName, IHaveStringDictionaryOfAttributesSchema
     {
         public override string AWSTypeName { get => AWS.SES.ContactList; }
         /// <summary>
@@ -25,6 +25,15 @@ namespace Humidifier.SES
         public Union<IReadOnlyList<Humidifier.SES.ContactListTypes.Topic>, IReadOnlyList<Union<Humidifier.SES.ContactListTypes.Topic, BaseFunction>>, BaseFunction>? Topics { get; set; }
         public Union<string, BaseFunction>? ContactListName { get => GivenName; set => GivenName = value; }
         /// <summary>
+        /// AttributesSchema
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-contactlist.html#cfn-ses-contactlist-attributesschema
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: Map
+        /// PrimitiveItemType: String
+        /// </summary>
+        public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? AttributesSchema { get; set; }
+        /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-contactlist.html#cfn-ses-contactlist-tags
         /// Required: False
@@ -37,7 +46,7 @@ namespace Humidifier.SES
 
     namespace ContactListTypes
     {
-        public class Topic : Humidifier.Base.BaseSubResource, IHaveDescription, IHaveDisplayName, IHaveDefaultSubscriptionStatus, IHaveTopicName
+        public class Topic : Humidifier.Base.BaseSubResource, IHaveDescription, IHaveSubscriptionManagement, IHaveDisplayName, IHaveDefaultSubscriptionStatus, IHaveTopicName
         {
             /// <summary>
             /// Description
@@ -47,6 +56,14 @@ namespace Humidifier.SES
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Description { get; set; }
+            /// <summary>
+            /// SubscriptionManagement
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-contactlist-topic.html#cfn-ses-contactlist-topic-subscriptionmanagement
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SubscriptionManagement { get; set; }
             /// <summary>
             /// DisplayName
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-contactlist-topic.html#cfn-ses-contactlist-topic-displayname

@@ -3,7 +3,7 @@ namespace Humidifier.SecurityHub
     using global::System.Collections.Generic;
     using HubV2Types;
 
-    public class HubV2 : Humidifier.Base.BaseResource, IHaveSecurityHubHubV2TypesNetworkScanningNetworkScanning, IHaveStringDictionaryOfTags
+    public class HubV2 : Humidifier.Base.BaseResource, IHaveSecurityHubPlan, IHaveSecurityHubHubV2TypesNetworkScanningNetworkScanning, IHaveStringDictionaryOfTags
     {
         public class Attributes
         {
@@ -12,6 +12,14 @@ namespace Humidifier.SecurityHub
         }
 
         public override string AWSTypeName { get => AWS.SecurityHub.HubV2; }
+        /// <summary>
+        /// SecurityHubPlan
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-hubv2.html#cfn-securityhub-hubv2-securityhubplan
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? SecurityHubPlan { get; set; }
         /// <summary>
         /// NetworkScanning
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-hubv2.html#cfn-securityhub-hubv2-networkscanning

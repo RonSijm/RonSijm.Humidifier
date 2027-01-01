@@ -406,6 +406,14 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public Humidifier.BedrockAgentCore.GatewayTargetTypes.IamCredentialProvider IamCredentialProvider { get; set; }
             /// <summary>
+            /// SvidCredentialProvider
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-credentialprovider.html#cfn-bedrockagentcore-gatewaytarget-credentialprovider-svidcredentialprovider
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SvidCredentialProvider
+            /// </summary>
+            public Humidifier.BedrockAgentCore.GatewayTargetTypes.SvidCredentialProvider SvidCredentialProvider { get; set; }
+            /// <summary>
             /// ApiKeyCredentialProvider
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-credentialprovider.html#cfn-bedrockagentcore-gatewaytarget-credentialprovider-apikeycredentialprovider
             /// Required: False
@@ -1194,6 +1202,27 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: Double
             /// </summary>
             public dynamic Timeout { get; set; }
+        }
+
+        public class SvidCredentialProvider : Humidifier.Base.BaseSubResource, IHaveSigningAlgorithm, IHaveAudiences
+        {
+            /// <summary>
+            /// Audiences
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.html#cfn-bedrockagentcore-gatewaytarget-svidcredentialprovider-audiences
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic Audiences { get; set; }
+            /// <summary>
+            /// SigningAlgorithm
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.html#cfn-bedrockagentcore-gatewaytarget-svidcredentialprovider-signingalgorithm
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SigningAlgorithm { get; set; }
         }
 
         public class TargetConfiguration : Humidifier.Base.BaseSubResource

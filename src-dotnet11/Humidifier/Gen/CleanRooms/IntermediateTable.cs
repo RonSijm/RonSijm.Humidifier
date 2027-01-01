@@ -305,7 +305,7 @@ namespace Humidifier.CleanRooms
             public Union<string, BaseFunction>? OutputColumnName { get; set; }
         }
 
-        public class PopulationAnalysisConfiguration : Humidifier.Base.BaseSubResource, IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisSqlParametersSqlParameters
+        public class PopulationAnalysisConfiguration : Humidifier.Base.BaseSubResource, IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisSqlParametersSqlParameters, IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisJobParametersJobParameters
         {
             /// <summary>
             /// SqlParameters
@@ -315,6 +315,26 @@ namespace Humidifier.CleanRooms
             /// Type: PopulationAnalysisSqlParameters
             /// </summary>
             public Union<Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisSqlParameters, BaseFunction>? SqlParameters { get; set; }
+            /// <summary>
+            /// JobParameters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-intermediatetable-populationanalysisconfiguration.html#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-jobparameters
+            /// Required: False
+            /// UpdateType: Immutable
+            /// Type: PopulationAnalysisJobParameters
+            /// </summary>
+            public Union<Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisJobParameters, BaseFunction>? JobParameters { get; set; }
+        }
+
+        public class PopulationAnalysisJobParameters : Humidifier.Base.BaseSubResource, IHaveAnalysisTemplateArn
+        {
+            /// <summary>
+            /// AnalysisTemplateArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-intermediatetable-populationanalysisjobparameters.html#cfn-cleanrooms-intermediatetable-populationanalysisjobparameters-analysistemplatearn
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AnalysisTemplateArn { get; set; }
         }
 
         public class PopulationAnalysisSqlParameters : Humidifier.Base.BaseSubResource, IHaveQueryString, IHaveAnalysisTemplateArn

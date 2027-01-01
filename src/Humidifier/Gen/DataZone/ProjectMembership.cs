@@ -32,6 +32,14 @@ namespace Humidifier.DataZone
         /// </summary>
         [Required]
         public dynamic Designation { get; set; }
+        /// <summary>
+        /// UserCreatedDesignationId
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-datazone-projectmembership.html#cfn-datazone-projectmembership-usercreateddesignationid
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic UserCreatedDesignationId { get; set; }
 
         /// <summary>
         /// Member

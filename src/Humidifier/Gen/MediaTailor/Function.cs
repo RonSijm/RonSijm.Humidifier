@@ -64,6 +64,22 @@ namespace Humidifier.MediaTailor
         /// </summary>
         public Humidifier.MediaTailor.FunctionTypes.SequentialExecutorConfiguration SequentialExecutorConfiguration { get; set; }
         /// <summary>
+        /// HlsTagProcessorConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-hlstagprocessorconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: HlsTagProcessorConfiguration
+        /// </summary>
+        public Humidifier.MediaTailor.FunctionTypes.HlsTagProcessorConfiguration HlsTagProcessorConfiguration { get; set; }
+        /// <summary>
+        /// DashNodeProcessorConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-dashnodeprocessorconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DashNodeProcessorConfiguration
+        /// </summary>
+        public Humidifier.MediaTailor.FunctionTypes.DashNodeProcessorConfiguration DashNodeProcessorConfiguration { get; set; }
+        /// <summary>
         /// VastRequestConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-vastrequestconfiguration
         /// Required: False
@@ -253,6 +269,44 @@ namespace Humidifier.MediaTailor
             public Dictionary<string, dynamic> Output { get; set; }
         }
 
+        public class DashNodeProcessorConfiguration : Humidifier.Base.BaseSubResource, IHaveRuntime
+        {
+            /// <summary>
+            /// Runtime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-runtime
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Runtime { get; set; }
+            /// <summary>
+            /// RunCondition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-runcondition
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic RunCondition { get; set; }
+            /// <summary>
+            /// Output
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-output
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: Map
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Dictionary<string, dynamic> Output { get; set; }
+            /// <summary>
+            /// NodeFilter
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-nodefilter
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic NodeFilter { get; set; }
+        }
+
         public class FunctionRef : Humidifier.Base.BaseSubResource, IHaveAlias
         {
             /// <summary>
@@ -279,6 +333,44 @@ namespace Humidifier.MediaTailor
             /// PrimitiveType: String
             /// </summary>
             public dynamic Alias { get; set; }
+        }
+
+        public class HlsTagProcessorConfiguration : Humidifier.Base.BaseSubResource, IHaveRuntime
+        {
+            /// <summary>
+            /// Runtime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-runtime
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Runtime { get; set; }
+            /// <summary>
+            /// RunCondition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-runcondition
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic RunCondition { get; set; }
+            /// <summary>
+            /// Output
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-output
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: Map
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Dictionary<string, dynamic> Output { get; set; }
+            /// <summary>
+            /// TagFilter
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-tagfilter
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic TagFilter { get; set; }
         }
 
         public class HttpRequestCacheConfiguration : Humidifier.Base.BaseSubResource, IHaveKey

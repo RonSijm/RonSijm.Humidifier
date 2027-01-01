@@ -3,7 +3,7 @@ namespace Humidifier.RDS
     using global::System.Collections.Generic;
     using DBClusterTypes;
 
-    public class DBCluster : Humidifier.Base.BaseResource, IHaveTags, IHaveDatabaseInsightsMode, IHaveStorageEncrypted_Boolean, IHaveDBSystemId, IHaveRestoreToTime, IHaveEngineMode, IHavePort_Integer, IHaveDBClusterIdentifier, IHaveMasterUserAuthenticationType, IHaveMonitoringInterval_Integer, IHaveReplicationSourceIdentifier, IHaveEngine, IHaveEngineVersion, IHaveStorageType, IHaveKmsKeyId, IHaveRDSDBClusterTypesServerlessV2ScalingConfigurationServerlessV2ScalingConfiguration, IHaveDeleteAutomatedBackups_Boolean, IHavePerformanceInsightsRetentionPeriod_Integer, IHaveDatabaseName, IHaveEnableLocalWriteForwarding_Boolean, IHaveAutoMinorVersionUpgrade_Boolean, IHaveDBSubnetGroupName, IHaveDeletionProtection_Boolean, IHaveAllocatedStorage_Integer, IHaveSourceDbClusterResourceId, IHaveMasterUserPassword, IHaveRDSDBClusterTypesMasterUserSecretMasterUserSecret, IHaveSourceDBClusterIdentifier, IHaveMasterUsername, IHaveRDSDBClusterTypesScalingConfigurationScalingConfiguration, IHavePerformanceInsightsKmsKeyId, IHavePubliclyAccessible_Boolean, IHaveDomain, IHaveBacktrackWindow_Integer, IHaveDBInstanceParameterGroupName, IHaveEnableGlobalWriteForwarding_Boolean, IHaveMonitoringRoleArn, IHaveListOfRDSDBClusterTypesDBClusterRoleAssociatedRoles, IHaveEnableHttpEndpoint_Boolean, IHaveSnapshotIdentifier, IHaveClusterScalabilityType, IHaveWithExpressConfiguration_Boolean, IHavePreferredBackupWindow, IHaveNetworkType, IHaveStringListOfVpcSecurityGroupIds, IHaveCopyTagsToSnapshot_Boolean, IHaveGlobalClusterIdentifier, IHaveRestoreType, IHaveDomainIAMRoleName, IHaveEngineLifecycleSupport, IHaveDBClusterInstanceClass, IHaveStringListOfAvailabilityZones, IHavePreferredMaintenanceWindow, IHaveIops_Integer, IHaveSourceRegion, IHaveUseLatestRestorableTime_Boolean, IHaveManageMasterUserPassword_Boolean, IHaveEnableIAMDatabaseAuthentication_Boolean, IHaveDBClusterParameterGroupName, IHavePerformanceInsightsEnabled_Boolean, IHaveBackupRetentionPeriod_Integer, IHaveStringListOfEnableCloudwatchLogsExports
+    public class DBCluster : Humidifier.Base.BaseResource, IHaveTags, IHaveDatabaseInsightsMode, IHaveStorageEncrypted_Boolean, IHaveDBSystemId, IHaveRestoreToTime, IHaveEngineMode, IHavePort_Integer, IHaveDBClusterIdentifier, IHaveMasterUserAuthenticationType, IHaveMonitoringInterval_Integer, IHaveReplicationSourceIdentifier, IHaveEngine, IHaveEngineVersion, IHaveStorageType, IHaveKmsKeyId, IHaveRDSDBClusterTypesServerlessV2ScalingConfigurationServerlessV2ScalingConfiguration, IHaveDeleteAutomatedBackups_Boolean, IHavePerformanceInsightsRetentionPeriod_Integer, IHaveDatabaseName, IHaveEnableLocalWriteForwarding_Boolean, IHaveAutoMinorVersionUpgrade_Boolean, IHaveDBSubnetGroupName, IHaveDeletionProtection_Boolean, IHaveAllocatedStorage_Integer, IHaveSourceDbClusterResourceId, IHaveMasterUserPassword, IHaveRDSDBClusterTypesMasterUserSecretMasterUserSecret, IHaveSourceDBClusterIdentifier, IHaveMasterUsername, IHaveRDSDBClusterTypesScalingConfigurationScalingConfiguration, IHavePerformanceInsightsKmsKeyId, IHavePubliclyAccessible_Boolean, IHaveDomain, IHaveBacktrackWindow_Integer, IHaveDBInstanceParameterGroupName, IHaveEnableGlobalWriteForwarding_Boolean, IHaveMonitoringRoleArn, IHaveListOfRDSDBClusterTypesDBClusterRoleAssociatedRoles, IHaveEnableHttpEndpoint_Boolean, IHaveSnapshotIdentifier, IHaveEnableInternetAccessGateway_Boolean, IHaveClusterScalabilityType, IHaveWithExpressConfiguration_Boolean, IHavePreferredBackupWindow, IHaveEnableVPCNetworking_Boolean, IHaveNetworkType, IHaveStringListOfVpcSecurityGroupIds, IHaveCopyTagsToSnapshot_Boolean, IHaveGlobalClusterIdentifier, IHaveRestoreType, IHaveDomainIAMRoleName, IHaveEngineLifecycleSupport, IHaveDBClusterInstanceClass, IHaveStringListOfAvailabilityZones, IHavePreferredMaintenanceWindow, IHaveIops_Integer, IHaveSourceRegion, IHaveUseLatestRestorableTime_Boolean, IHaveManageMasterUserPassword_Boolean, IHaveEnableIAMDatabaseAuthentication_Boolean, IHaveDBClusterParameterGroupName, IHavePerformanceInsightsEnabled_Boolean, IHaveBackupRetentionPeriod_Integer, IHaveStringListOfEnableCloudwatchLogsExports
     {
         public class Attributes
         {
@@ -339,6 +339,14 @@ namespace Humidifier.RDS
         /// </summary>
         public Union<string, BaseFunction>? SnapshotIdentifier { get; set; }
         /// <summary>
+        /// EnableInternetAccessGateway
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-enableinternetaccessgateway
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? EnableInternetAccessGateway { get; set; }
+        /// <summary>
         /// ClusterScalabilityType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-clusterscalabilitytype
         /// Required: False
@@ -362,6 +370,14 @@ namespace Humidifier.RDS
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? PreferredBackupWindow { get; set; }
+        /// <summary>
+        /// EnableVPCNetworking
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-enablevpcnetworking
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? EnableVPCNetworking { get; set; }
         /// <summary>
         /// NetworkType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-networktype

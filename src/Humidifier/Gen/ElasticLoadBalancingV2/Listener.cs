@@ -362,6 +362,42 @@ namespace Humidifier.ElasticLoadBalancingV2
             public dynamic CertificateArn { get; set; }
         }
 
+        public class ClientCertificateIdentityFilter : Humidifier.Base.BaseSubResource, IHaveValue, IHaveAction, IHaveField
+        {
+            /// <summary>
+            /// Field
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-field
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Field { get; set; }
+            /// <summary>
+            /// Action
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-action
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Action { get; set; }
+            /// <summary>
+            /// MatchType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-matchtype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic MatchType { get; set; }
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Value { get; set; }
+        }
+
         public class FixedResponseConfig : Humidifier.Base.BaseSubResource, IHaveContentType, IHaveStatusCode, IHaveMessageBody
         {
             /// <summary>
@@ -499,6 +535,15 @@ namespace Humidifier.ElasticLoadBalancingV2
             /// PrimitiveType: Boolean
             /// </summary>
             public dynamic IgnoreClientCertificateExpiry { get; set; }
+            /// <summary>
+            /// ClientCertificateIdentityFilters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-mutualauthentication.html#cfn-elasticloadbalancingv2-listener-mutualauthentication-clientcertificateidentityfilters
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ClientCertificateIdentityFilter
+            /// </summary>
+            public List<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter> ClientCertificateIdentityFilters { get; set; }
             /// <summary>
             /// Mode
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-mutualauthentication.html#cfn-elasticloadbalancingv2-listener-mutualauthentication-mode

@@ -3,7 +3,7 @@ namespace Humidifier.BedrockAgentCore
     using global::System.Collections.Generic;
     using GatewayTypes;
 
-    public class Gateway : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAuthorizerType, IHaveBedrockAgentCoreGatewayTypesDomainOverrideDomainOverride, IHaveRoleArn, IHaveName, IHaveBedrockAgentCoreGatewayTypesGatewayPolicyEngineConfigurationPolicyEngineConfiguration, IHaveBedrockAgentCoreGatewayTypesGatewayProtocolConfigurationProtocolConfiguration, IHaveExceptionLevel, IHaveKmsKeyArn, IHaveProtocolType_Json, IHaveListOfBedrockAgentCoreGatewayTypesGatewayInterceptorConfigurationInterceptorConfigurations, IHaveBedrockAgentCoreGatewayTypesWafConfigurationWafConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreGatewayTypesAuthorizerConfigurationAuthorizerConfiguration
+    public class Gateway : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAuthorizerType, IHaveWorkloadIdentityTemplateArn, IHaveBedrockAgentCoreGatewayTypesDomainOverrideDomainOverride, IHaveRoleArn, IHaveName, IHaveBedrockAgentCoreGatewayTypesGatewayPolicyEngineConfigurationPolicyEngineConfiguration, IHaveBedrockAgentCoreGatewayTypesGatewayProtocolConfigurationProtocolConfiguration, IHaveExceptionLevel, IHaveKmsKeyArn, IHaveProtocolType, IHaveListOfBedrockAgentCoreGatewayTypesGatewayInterceptorConfigurationInterceptorConfigurations, IHaveBedrockAgentCoreGatewayTypesWafConfigurationWafConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreGatewayTypesAuthorizerConfigurationAuthorizerConfiguration
     {
         public class Attributes
         {
@@ -37,6 +37,14 @@ namespace Humidifier.BedrockAgentCore
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? AuthorizerType { get; set; }
+        /// <summary>
+        /// WorkloadIdentityTemplateArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-workloadidentitytemplatearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? WorkloadIdentityTemplateArn { get; set; }
         /// <summary>
         /// DomainOverride
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-domainoverride
@@ -93,9 +101,9 @@ namespace Humidifier.BedrockAgentCore
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-protocoltype
         /// Required: False
         /// UpdateType: Mutable
-        /// PrimitiveType: Json
+        /// PrimitiveType: String
         /// </summary>
-        public Union<object, BaseFunction>? ProtocolType { get; set; }
+        public Union<string, BaseFunction>? ProtocolType { get; set; }
         /// <summary>
         /// InterceptorConfigurations
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-interceptorconfigurations
@@ -476,7 +484,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? Arn { get; set; }
         }
 
-        public class MCPGatewayConfiguration : Humidifier.Base.BaseSubResource, IHaveDisableMcpListToolsPagination_Boolean, IHaveStringListOfSupportedVersions, IHaveInstructions, IHaveSearchType, IHaveBedrockAgentCoreGatewayTypesStreamingConfigurationStreamingConfiguration, IHaveBedrockAgentCoreGatewayTypesSessionConfigurationSessionConfiguration
+        public class MCPGatewayConfiguration : Humidifier.Base.BaseSubResource, IHaveDisableMcpListToolsPagination_Boolean, IHaveStringListOfSupportedVersions, IHaveListingFailureMode, IHaveInstructions, IHaveSearchType, IHaveBedrockAgentCoreGatewayTypesStreamingConfigurationStreamingConfiguration, IHaveBedrockAgentCoreGatewayTypesSessionConfigurationSessionConfiguration
         {
             /// <summary>
             /// DisableMcpListToolsPagination
@@ -495,6 +503,14 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SupportedVersions { get; set; }
+            /// <summary>
+            /// ListingFailureMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-mcpgatewayconfiguration.html#cfn-bedrockagentcore-gateway-mcpgatewayconfiguration-listingfailuremode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ListingFailureMode { get; set; }
             /// <summary>
             /// Instructions
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-mcpgatewayconfiguration.html#cfn-bedrockagentcore-gateway-mcpgatewayconfiguration-instructions

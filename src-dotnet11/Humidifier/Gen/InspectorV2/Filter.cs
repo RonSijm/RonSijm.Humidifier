@@ -512,7 +512,7 @@ namespace Humidifier.InspectorV2
             public Union<double, BaseFunction>? UpperInclusive { get; set; }
         }
 
-        public class PackageFilter : Humidifier.Base.BaseSubResource, IHaveInspectorV2FilterTypesStringFilterFilePath, IHaveInspectorV2FilterTypesStringFilterArchitecture, IHaveInspectorV2FilterTypesStringFilterVersion, IHaveInspectorV2FilterTypesNumberFilterEpoch, IHaveInspectorV2FilterTypesStringFilterSourceLayerHash, IHaveInspectorV2FilterTypesStringFilterSourceLambdaLayerArn, IHaveInspectorV2FilterTypesStringFilterRelease, IHaveInspectorV2FilterTypesStringFilterName
+        public class PackageFilter : Humidifier.Base.BaseSubResource, IHaveInspectorV2FilterTypesStringFilterFilePath, IHaveInspectorV2FilterTypesRuntimeReachabilityReasonFilterRuntimeReachabilityReason, IHaveInspectorV2FilterTypesRuntimeReachabilityFilterRuntimeReachability, IHaveInspectorV2FilterTypesStringFilterArchitecture, IHaveInspectorV2FilterTypesStringFilterVersion, IHaveInspectorV2FilterTypesNumberFilterEpoch, IHaveInspectorV2FilterTypesStringFilterSourceLayerHash, IHaveInspectorV2FilterTypesPurlQualifierFilterPurlQualifier, IHaveInspectorV2FilterTypesStringFilterSourceLambdaLayerArn, IHaveInspectorV2FilterTypesStringFilterRelease, IHaveInspectorV2FilterTypesStringFilterName
         {
             /// <summary>
             /// FilePath
@@ -522,6 +522,22 @@ namespace Humidifier.InspectorV2
             /// Type: StringFilter
             /// </summary>
             public Union<Humidifier.InspectorV2.FilterTypes.StringFilter, BaseFunction>? FilePath { get; set; }
+            /// <summary>
+            /// RuntimeReachabilityReason
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-packagefilter.html#cfn-inspectorv2-filter-packagefilter-runtimereachabilityreason
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: RuntimeReachabilityReasonFilter
+            /// </summary>
+            public Union<Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityReasonFilter, BaseFunction>? RuntimeReachabilityReason { get; set; }
+            /// <summary>
+            /// RuntimeReachability
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-packagefilter.html#cfn-inspectorv2-filter-packagefilter-runtimereachability
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: RuntimeReachabilityFilter
+            /// </summary>
+            public Union<Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityFilter, BaseFunction>? RuntimeReachability { get; set; }
             /// <summary>
             /// Architecture
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-packagefilter.html#cfn-inspectorv2-filter-packagefilter-architecture
@@ -554,6 +570,14 @@ namespace Humidifier.InspectorV2
             /// Type: StringFilter
             /// </summary>
             public Union<Humidifier.InspectorV2.FilterTypes.StringFilter, BaseFunction>? SourceLayerHash { get; set; }
+            /// <summary>
+            /// PurlQualifier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-packagefilter.html#cfn-inspectorv2-filter-packagefilter-purlqualifier
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PurlQualifierFilter
+            /// </summary>
+            public Union<Humidifier.InspectorV2.FilterTypes.PurlQualifierFilter, BaseFunction>? PurlQualifier { get; set; }
             /// <summary>
             /// SourceLambdaLayerArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-packagefilter.html#cfn-inspectorv2-filter-packagefilter-sourcelambdalayerarn
@@ -598,6 +622,74 @@ namespace Humidifier.InspectorV2
             /// PrimitiveType: Integer
             /// </summary>
             public Union<int, BaseFunction>? EndInclusive { get; set; }
+        }
+
+        public class PurlQualifierFilter : Humidifier.Base.BaseSubResource, IHaveComparison, IHaveValue, IHaveKey
+        {
+            /// <summary>
+            /// Comparison
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-purlqualifierfilter.html#cfn-inspectorv2-filter-purlqualifierfilter-comparison
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Comparison { get; set; }
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-purlqualifierfilter.html#cfn-inspectorv2-filter-purlqualifierfilter-value
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
+            /// <summary>
+            /// Key
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-purlqualifierfilter.html#cfn-inspectorv2-filter-purlqualifierfilter-key
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Key { get; set; }
+        }
+
+        public class RuntimeReachabilityFilter : Humidifier.Base.BaseSubResource, IHaveComparison, IHaveValue
+        {
+            /// <summary>
+            /// Comparison
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityfilter.html#cfn-inspectorv2-filter-runtimereachabilityfilter-comparison
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Comparison { get; set; }
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityfilter.html#cfn-inspectorv2-filter-runtimereachabilityfilter-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
+        }
+
+        public class RuntimeReachabilityReasonFilter : Humidifier.Base.BaseSubResource, IHaveComparison, IHaveValue
+        {
+            /// <summary>
+            /// Comparison
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityreasonfilter.html#cfn-inspectorv2-filter-runtimereachabilityreasonfilter-comparison
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Comparison { get; set; }
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-inspectorv2-filter-runtimereachabilityreasonfilter.html#cfn-inspectorv2-filter-runtimereachabilityreasonfilter-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
         }
 
         public class StringFilter : Humidifier.Base.BaseSubResource, IHaveValue, IHaveComparison

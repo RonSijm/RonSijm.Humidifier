@@ -3,7 +3,7 @@ namespace Humidifier.S3Vectors
     using global::System.Collections.Generic;
     using VectorBucketTypes;
 
-    public class VectorBucket : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveVectorBucketName, IHaveS3VectorsVectorBucketTypesEncryptionConfigurationEncryptionConfiguration
+    public class VectorBucket : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveVectorBucketName, IHaveS3VectorsVectorBucketTypesEncryptionConfigurationEncryptionConfiguration, IHaveS3VectorsVectorBucketTypesLoggingConfigurationLoggingConfiguration
     {
         public class Attributes
         {
@@ -21,6 +21,14 @@ namespace Humidifier.S3Vectors
         /// Type: EncryptionConfiguration
         /// </summary>
         public Union<Humidifier.S3Vectors.VectorBucketTypes.EncryptionConfiguration, BaseFunction>? EncryptionConfiguration { get; set; }
+        /// <summary>
+        /// LoggingConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3vectors-vectorbucket.html#cfn-s3vectors-vectorbucket-loggingconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: LoggingConfiguration
+        /// </summary>
+        public Union<Humidifier.S3Vectors.VectorBucketTypes.LoggingConfiguration, BaseFunction>? LoggingConfiguration { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3vectors-vectorbucket.html#cfn-s3vectors-vectorbucket-tags
@@ -52,6 +60,58 @@ namespace Humidifier.S3Vectors
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? SseType { get; set; }
+        }
+
+        public class LoggingConfiguration : Humidifier.Base.BaseSubResource, IHaveTargetPrefix, IHaveS3VectorsVectorBucketTypesTargetObjectKeyFormatTargetObjectKeyFormat, IHaveTargetBucket
+        {
+            /// <summary>
+            /// TargetPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-vectorbucket-loggingconfiguration.html#cfn-s3vectors-vectorbucket-loggingconfiguration-targetprefix
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? TargetPrefix { get; set; }
+            /// <summary>
+            /// TargetObjectKeyFormat
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-vectorbucket-loggingconfiguration.html#cfn-s3vectors-vectorbucket-loggingconfiguration-targetobjectkeyformat
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: TargetObjectKeyFormat
+            /// </summary>
+            public Union<Humidifier.S3Vectors.VectorBucketTypes.TargetObjectKeyFormat, BaseFunction>? TargetObjectKeyFormat { get; set; }
+            /// <summary>
+            /// TargetBucket
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-vectorbucket-loggingconfiguration.html#cfn-s3vectors-vectorbucket-loggingconfiguration-targetbucket
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? TargetBucket { get; set; }
+        }
+
+        public class PartitionedPrefix : Humidifier.Base.BaseSubResource, IHavePartitionDateSource
+        {
+            /// <summary>
+            /// PartitionDateSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-vectorbucket-partitionedprefix.html#cfn-s3vectors-vectorbucket-partitionedprefix-partitiondatesource
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? PartitionDateSource { get; set; }
+        }
+
+        public class TargetObjectKeyFormat : Humidifier.Base.BaseSubResource, IHaveS3VectorsVectorBucketTypesPartitionedPrefixPartitionedPrefix
+        {
+            /// <summary>
+            /// PartitionedPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3vectors-vectorbucket-targetobjectkeyformat.html#cfn-s3vectors-vectorbucket-targetobjectkeyformat-partitionedprefix
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: PartitionedPrefix
+            /// </summary>
+            public Union<Humidifier.S3Vectors.VectorBucketTypes.PartitionedPrefix, BaseFunction>? PartitionedPrefix { get; set; }
         }
     }
 }

@@ -191,6 +191,62 @@ namespace Humidifier.PCS
             public Union<string, BaseFunction>? Code { get; set; }
         }
 
+        public class JobSubmitPlugin : Humidifier.Base.BaseSubResource, IHaveType, IHavePCSClusterTypesJobSubmitScriptSourceScriptSource, IHaveName
+        {
+            /// <summary>
+            /// Type
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitplugin.html#cfn-pcs-cluster-jobsubmitplugin-type
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Type { get; set; }
+            /// <summary>
+            /// ScriptSource
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitplugin.html#cfn-pcs-cluster-jobsubmitplugin-scriptsource
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: JobSubmitScriptSource
+            /// </summary>
+            public Union<Humidifier.PCS.ClusterTypes.JobSubmitScriptSource, BaseFunction>? ScriptSource { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitplugin.html#cfn-pcs-cluster-jobsubmitplugin-name
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
+        }
+
+        public class JobSubmitScriptSource : Humidifier.Base.BaseSubResource, IHaveChecksum, IHaveS3VersionId, IHaveScriptLocation
+        {
+            /// <summary>
+            /// Checksum
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitscriptsource.html#cfn-pcs-cluster-jobsubmitscriptsource-checksum
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Checksum { get; set; }
+            /// <summary>
+            /// S3VersionId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitscriptsource.html#cfn-pcs-cluster-jobsubmitscriptsource-s3versionid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? S3VersionId { get; set; }
+            /// <summary>
+            /// ScriptLocation
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-jobsubmitscriptsource.html#cfn-pcs-cluster-jobsubmitscriptsource-scriptlocation
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ScriptLocation { get; set; }
+        }
+
         public class JwtAuth : Humidifier.Base.BaseSubResource, IHavePCSClusterTypesJwtKeyJwtKey
         {
             /// <summary>
@@ -273,7 +329,7 @@ namespace Humidifier.PCS
             public Union<string, BaseFunction>? Version { get; set; }
         }
 
-        public class SlurmConfiguration : Humidifier.Base.BaseSubResource, IHavePCSClusterTypesJwtAuthJwtAuth, IHaveListOfPCSClusterTypesSlurmdbdCustomSettingSlurmdbdCustomSettings, IHaveListOfPCSClusterTypesCgroupCustomSettingCgroupCustomSettings, IHavePCSClusterTypesAccountingAccounting, IHavePCSClusterTypesAuthKeyAuthKey, IHaveScaleDownIdleTimeInSeconds_Integer, IHaveListOfPCSClusterTypesSlurmCustomSettingSlurmCustomSettings, IHavePCSClusterTypesSlurmRestSlurmRest
+        public class SlurmConfiguration : Humidifier.Base.BaseSubResource, IHavePCSClusterTypesJwtAuthJwtAuth, IHaveListOfPCSClusterTypesSlurmdbdCustomSettingSlurmdbdCustomSettings, IHaveListOfPCSClusterTypesJobSubmitPluginJobSubmitPlugins, IHaveListOfPCSClusterTypesCgroupCustomSettingCgroupCustomSettings, IHavePCSClusterTypesAccountingAccounting, IHavePCSClusterTypesAuthKeyAuthKey, IHaveScaleDownIdleTimeInSeconds_Integer, IHaveListOfPCSClusterTypesSlurmCustomSettingSlurmCustomSettings, IHavePCSClusterTypesSlurmRestSlurmRest
         {
             /// <summary>
             /// JwtAuth
@@ -292,6 +348,15 @@ namespace Humidifier.PCS
             /// ItemType: SlurmdbdCustomSetting
             /// </summary>
             public Union<IReadOnlyList<Humidifier.PCS.ClusterTypes.SlurmdbdCustomSetting>, IReadOnlyList<Union<Humidifier.PCS.ClusterTypes.SlurmdbdCustomSetting, BaseFunction>>, BaseFunction>? SlurmdbdCustomSettings { get; set; }
+            /// <summary>
+            /// JobSubmitPlugins
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-slurmconfiguration.html#cfn-pcs-cluster-slurmconfiguration-jobsubmitplugins
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: JobSubmitPlugin
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.PCS.ClusterTypes.JobSubmitPlugin>, IReadOnlyList<Union<Humidifier.PCS.ClusterTypes.JobSubmitPlugin, BaseFunction>>, BaseFunction>? JobSubmitPlugins { get; set; }
             /// <summary>
             /// CgroupCustomSettings
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-cluster-slurmconfiguration.html#cfn-pcs-cluster-slurmconfiguration-cgroupcustomsettings

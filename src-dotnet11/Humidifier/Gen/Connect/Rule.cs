@@ -198,6 +198,35 @@ namespace Humidifier.Connect
             public Union<Humidifier.Connect.RuleTypes.CaseSlaConfiguration, BaseFunction>? CaseSlaConfiguration { get; set; }
         }
 
+        public class AutoEvaluationParticipantSelection : Humidifier.Base.BaseSubResource, IHaveParticipantType, IHaveStringListOfParticipantIdentifiers, IHaveSelectionMode
+        {
+            /// <summary>
+            /// ParticipantType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-autoevaluationparticipantselection.html#cfn-connect-rule-autoevaluationparticipantselection-participanttype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ParticipantType { get; set; }
+            /// <summary>
+            /// ParticipantIdentifiers
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-autoevaluationparticipantselection.html#cfn-connect-rule-autoevaluationparticipantselection-participantidentifiers
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ParticipantIdentifiers { get; set; }
+            /// <summary>
+            /// SelectionMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-autoevaluationparticipantselection.html#cfn-connect-rule-autoevaluationparticipantselection-selectionmode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SelectionMode { get; set; }
+        }
+
         public class CaseSlaConfiguration : Humidifier.Base.BaseSubResource, IHaveType, IHaveFieldId, IHaveTargetSlaMinutes_Double, IHaveName, IHaveListOfConnectRuleTypesSlaTargetFieldValueTargetFieldValues
         {
             /// <summary>
@@ -665,8 +694,16 @@ namespace Humidifier.Connect
             public Union<string, BaseFunction>? StringValue { get; set; }
         }
 
-        public class SubmitAutoEvaluationAction : Humidifier.Base.BaseSubResource, IHaveEvaluationFormArn
+        public class SubmitAutoEvaluationAction : Humidifier.Base.BaseSubResource, IHaveConnectRuleTypesAutoEvaluationParticipantSelectionParticipantSelection, IHaveEvaluationFormArn
         {
+            /// <summary>
+            /// ParticipantSelection
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-submitautoevaluationaction.html#cfn-connect-rule-submitautoevaluationaction-participantselection
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AutoEvaluationParticipantSelection
+            /// </summary>
+            public Union<Humidifier.Connect.RuleTypes.AutoEvaluationParticipantSelection, BaseFunction>? ParticipantSelection { get; set; }
             /// <summary>
             /// EvaluationFormArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-rule-submitautoevaluationaction.html#cfn-connect-rule-submitautoevaluationaction-evaluationformarn

@@ -17,10 +17,9 @@ namespace Humidifier.Config
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-conformancepack.html#cfn-config-conformancepack-conformancepackinputparameters
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: List
-        /// ItemType: ConformancePackInputParameter
+        /// PrimitiveType: Json
         /// </summary>
-        public List<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter> ConformancePackInputParameters { get; set; }
+        public dynamic ConformancePackInputParameters { get; set; }
         /// <summary>
         /// Scope
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-conformancepack.html#cfn-config-conformancepack-scope
@@ -91,26 +90,6 @@ namespace Humidifier.Config
 
     namespace ConformancePackTypes
     {
-        public class ConformancePackInputParameter : Humidifier.Base.BaseSubResource, IHaveParameterName, IHaveParameterValue
-        {
-            /// <summary>
-            /// ParameterValue
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-conformancepackinputparameter.html#cfn-config-conformancepack-conformancepackinputparameter-parametervalue
-            /// Required: True
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public dynamic ParameterValue { get; set; }
-            /// <summary>
-            /// ParameterName
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-conformancepackinputparameter.html#cfn-config-conformancepack-conformancepackinputparameter-parametername
-            /// Required: True
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public dynamic ParameterName { get; set; }
-        }
-
         public class Scope : Humidifier.Base.BaseSubResource, IHaveTagKey, IHaveTagValue
         {
             /// <summary>

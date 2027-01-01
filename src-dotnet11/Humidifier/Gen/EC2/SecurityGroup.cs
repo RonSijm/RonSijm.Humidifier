@@ -3,7 +3,7 @@ namespace Humidifier.EC2
     using global::System.Collections.Generic;
     using SecurityGroupTypes;
 
-    public class SecurityGroup : Humidifier.Base.BaseResource, IHaveTags, IHaveGroupDescription, IHaveGroupName, IHaveVpcId, IHaveListOfEC2SecurityGroupTypesIngressSecurityGroupIngress, IHaveListOfEC2SecurityGroupTypesEgressSecurityGroupEgress
+    public class SecurityGroup : Humidifier.Base.BaseResource, IHaveTags, IHaveGroupDescription, IHaveGroupName, IHaveVpcId, IHaveMaxRules_Integer, IHaveListOfEC2SecurityGroupTypesIngressSecurityGroupIngress, IHaveListOfEC2SecurityGroupTypesEgressSecurityGroupEgress
     {
         public class Attributes
         {
@@ -39,6 +39,14 @@ namespace Humidifier.EC2
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? VpcId { get; set; }
+        /// <summary>
+        /// MaxRules
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-securitygroup.html#cfn-ec2-securitygroup-maxrules
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public Union<int, BaseFunction>? MaxRules { get; set; }
         /// <summary>
         /// SecurityGroupIngress
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-securitygroup.html#cfn-ec2-securitygroup-securitygroupingress

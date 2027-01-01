@@ -3,7 +3,7 @@ namespace Humidifier.DSQL
     using global::System.Collections.Generic;
     using ClusterTypes;
 
-    public class Cluster : Humidifier.Base.BaseResource, IHaveTags, IHaveListOfDSQLClusterTypesMetricGroupMetricGroups, IHavePolicyDocument, IHaveKmsEncryptionKey, IHaveDeletionProtectionEnabled_Boolean, IHaveDSQLClusterTypesMultiRegionPropertiesMultiRegionProperties
+    public class Cluster : Humidifier.Base.BaseResource, IHaveTags, IHaveListOfDSQLClusterTypesMetricGroupMetricGroups, IHaveRecoveryPeriodInDays_Integer, IHavePolicyDocument, IHaveKmsEncryptionKey, IHaveDeletionProtectionEnabled_Boolean, IHaveDSQLClusterTypesSourceSource, IHaveDSQLClusterTypesMultiRegionPropertiesMultiRegionProperties
     {
         public class Attributes
         {
@@ -29,6 +29,14 @@ namespace Humidifier.DSQL
         /// </summary>
         public Union<IReadOnlyList<Humidifier.DSQL.ClusterTypes.MetricGroup>, IReadOnlyList<Union<Humidifier.DSQL.ClusterTypes.MetricGroup, BaseFunction>>, BaseFunction>? MetricGroups { get; set; }
         /// <summary>
+        /// RecoveryPeriodInDays
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-cluster.html#cfn-dsql-cluster-recoveryperiodindays
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public Union<int, BaseFunction>? RecoveryPeriodInDays { get; set; }
+        /// <summary>
         /// PolicyDocument
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-cluster.html#cfn-dsql-cluster-policydocument
         /// Required: False
@@ -52,6 +60,14 @@ namespace Humidifier.DSQL
         /// PrimitiveType: Boolean
         /// </summary>
         public Union<bool, BaseFunction>? DeletionProtectionEnabled { get; set; }
+        /// <summary>
+        /// Source
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-cluster.html#cfn-dsql-cluster-source
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: Source
+        /// </summary>
+        public Union<Humidifier.DSQL.ClusterTypes.Source, BaseFunction>? Source { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dsql-cluster.html#cfn-dsql-cluster-tags
@@ -113,7 +129,7 @@ namespace Humidifier.DSQL
             public Union<string, BaseFunction>? MetricGroup_ { get; set; }
         }
 
-        public class MultiRegionProperties : Humidifier.Base.BaseSubResource, IHaveStringListOfClusters, IHaveWitnessRegion
+        public class MultiRegionProperties : Humidifier.Base.BaseSubResource, IHaveStringListOfClusters, IHaveWitnessRegion, IHaveMultiRegionEnabled_Boolean
         {
             /// <summary>
             /// Clusters
@@ -132,6 +148,86 @@ namespace Humidifier.DSQL
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? WitnessRegion { get; set; }
+            /// <summary>
+            /// MultiRegionEnabled
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-multiregionproperties.html#cfn-dsql-cluster-multiregionproperties-multiregionenabled
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public Union<bool, BaseFunction>? MultiRegionEnabled { get; set; }
+        }
+
+        public class PointInTimeSource : Humidifier.Base.BaseSubResource, IHaveDSQLClusterTypesPointInTimeTargetTarget, IHaveSourceClusterIdentifier
+        {
+            /// <summary>
+            /// Target
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimesource.html#cfn-dsql-cluster-pointintimesource-target
+            /// Required: True
+            /// UpdateType: Immutable
+            /// Type: PointInTimeTarget
+            /// </summary>
+            public Union<Humidifier.DSQL.ClusterTypes.PointInTimeTarget, BaseFunction>? Target { get; set; }
+            /// <summary>
+            /// SourceClusterIdentifier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimesource.html#cfn-dsql-cluster-pointintimesource-sourceclusteridentifier
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SourceClusterIdentifier { get; set; }
+        }
+
+        public class PointInTimeTarget : Humidifier.Base.BaseSubResource, IHaveTimestamp, IHaveDSQLClusterTypesTimespecTimespec
+        {
+            /// <summary>
+            /// Timestamp
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimetarget.html#cfn-dsql-cluster-pointintimetarget-timestamp
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Timestamp { get; set; }
+            /// <summary>
+            /// Timespec
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-pointintimetarget.html#cfn-dsql-cluster-pointintimetarget-timespec
+            /// Required: False
+            /// UpdateType: Immutable
+            /// Type: Timespec
+            /// </summary>
+            public Union<Humidifier.DSQL.ClusterTypes.Timespec, BaseFunction>? Timespec { get; set; }
+        }
+
+        public class Source : Humidifier.Base.BaseSubResource, IHaveDSQLClusterTypesPointInTimeSourcePointInTime
+        {
+            /// <summary>
+            /// PointInTime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-source.html#cfn-dsql-cluster-source-pointintime
+            /// Required: True
+            /// UpdateType: Immutable
+            /// Type: PointInTimeSource
+            /// </summary>
+            public Union<Humidifier.DSQL.ClusterTypes.PointInTimeSource, BaseFunction>? PointInTime { get; set; }
+        }
+
+        public class Timespec : Humidifier.Base.BaseSubResource, IHaveNanoseconds_Integer, IHaveSeconds_Long
+        {
+            /// <summary>
+            /// Nanoseconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-timespec.html#cfn-dsql-cluster-timespec-nanoseconds
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? Nanoseconds { get; set; }
+            /// <summary>
+            /// Seconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dsql-cluster-timespec.html#cfn-dsql-cluster-timespec-seconds
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: Long
+            /// </summary>
+            public Union<long, BaseFunction>? Seconds { get; set; }
         }
     }
 }

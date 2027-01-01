@@ -362,6 +362,42 @@ namespace Humidifier.ElasticLoadBalancingV2
             public Union<string, BaseFunction>? CertificateArn { get; set; }
         }
 
+        public class ClientCertificateIdentityFilter : Humidifier.Base.BaseSubResource, IHaveField, IHaveAction, IHaveMatchType, IHaveValue
+        {
+            /// <summary>
+            /// Field
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-field
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Field { get; set; }
+            /// <summary>
+            /// Action
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-action
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Action { get; set; }
+            /// <summary>
+            /// MatchType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-matchtype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? MatchType { get; set; }
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.html#cfn-elasticloadbalancingv2-listener-clientcertificateidentityfilter-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
+        }
+
         public class FixedResponseConfig : Humidifier.Base.BaseSubResource, IHaveContentType, IHaveStatusCode, IHaveMessageBody
         {
             /// <summary>
@@ -489,7 +525,7 @@ namespace Humidifier.ElasticLoadBalancingV2
             public Union<string, BaseFunction>? Key { get; set; }
         }
 
-        public class MutualAuthentication : Humidifier.Base.BaseSubResource, IHaveIgnoreClientCertificateExpiry_Boolean, IHaveMode, IHaveTrustStoreArn, IHaveAdvertiseTrustStoreCaNames
+        public class MutualAuthentication : Humidifier.Base.BaseSubResource, IHaveIgnoreClientCertificateExpiry_Boolean, IHaveListOfElasticLoadBalancingV2ListenerTypesClientCertificateIdentityFilterClientCertificateIdentityFilters, IHaveMode, IHaveTrustStoreArn, IHaveAdvertiseTrustStoreCaNames
         {
             /// <summary>
             /// IgnoreClientCertificateExpiry
@@ -499,6 +535,15 @@ namespace Humidifier.ElasticLoadBalancingV2
             /// PrimitiveType: Boolean
             /// </summary>
             public Union<bool, BaseFunction>? IgnoreClientCertificateExpiry { get; set; }
+            /// <summary>
+            /// ClientCertificateIdentityFilters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-mutualauthentication.html#cfn-elasticloadbalancingv2-listener-mutualauthentication-clientcertificateidentityfilters
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ClientCertificateIdentityFilter
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter>, IReadOnlyList<Union<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter, BaseFunction>>, BaseFunction>? ClientCertificateIdentityFilters { get; set; }
             /// <summary>
             /// Mode
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-listener-mutualauthentication.html#cfn-elasticloadbalancingv2-listener-mutualauthentication-mode

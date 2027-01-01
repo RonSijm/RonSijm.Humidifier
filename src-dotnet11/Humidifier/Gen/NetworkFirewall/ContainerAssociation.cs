@@ -76,7 +76,48 @@ namespace Humidifier.NetworkFirewall
             public Union<string, BaseFunction>? Key { get; set; }
         }
 
-        public class ContainerMonitoringConfiguration : Humidifier.Base.BaseSubResource, IHaveClusterArn, IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeAttributeFilters
+        public class ContainerAttributeFilterGroup : Humidifier.Base.BaseSubResource, IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributePredicateAttributeFilters
+        {
+            /// <summary>
+            /// AttributeFilters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributefiltergroup.html#cfn-networkfirewall-containerassociation-containerattributefiltergroup-attributefilters
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ContainerAttributePredicate
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate, BaseFunction>>, BaseFunction>? AttributeFilters { get; set; }
+        }
+
+        public class ContainerAttributePredicate : Humidifier.Base.BaseSubResource, IHaveValue, IHaveNegated_Boolean, IHaveKey
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
+            /// <summary>
+            /// Negated
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-negated
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public Union<bool, BaseFunction>? Negated { get; set; }
+            /// <summary>
+            /// Key
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-key
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Key { get; set; }
+        }
+
+        public class ContainerMonitoringConfiguration : Humidifier.Base.BaseSubResource, IHaveClusterArn, IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeAttributeFilters, IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeFilterGroupAttributeFilterGroups
         {
             /// <summary>
             /// ClusterArn
@@ -95,6 +136,15 @@ namespace Humidifier.NetworkFirewall
             /// ItemType: ContainerAttribute
             /// </summary>
             public Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute, BaseFunction>>, BaseFunction>? AttributeFilters { get; set; }
+            /// <summary>
+            /// AttributeFilterGroups
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration.html#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefiltergroups
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ContainerAttributeFilterGroup
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup, BaseFunction>>, BaseFunction>? AttributeFilterGroups { get; set; }
         }
     }
 }

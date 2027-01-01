@@ -3,7 +3,7 @@ namespace Humidifier.ElasticLoadBalancingV2
     using global::System.Collections.Generic;
     using TargetGroupTypes;
 
-    public class TargetGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveIpAddressType, IHaveHealthCheckIntervalSeconds_Integer, IHaveTargetControlPort_Integer, IHaveElasticLoadBalancingV2TargetGroupTypesMatcherMatcher, IHaveHealthCheckPath, IHavePort_Integer, IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetDescriptionTargets, IHaveHealthCheckEnabled_Boolean, IHaveProtocolVersion, IHaveUnhealthyThresholdCount_Integer, IHaveHealthCheckTimeoutSeconds_Integer, IHaveName, IHaveVpcId, IHaveHealthyThresholdCount_Integer, IHaveHealthCheckProtocol, IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetGroupAttributeTargetGroupAttributes, IHaveTargetType, IHaveHealthCheckPort, IHaveProtocol
+    public class TargetGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveIpAddressType, IHaveHealthCheckIntervalSeconds_Integer, IHaveTargetControlPort_Integer, IHaveElasticLoadBalancingV2TargetGroupTypesMatcherMatcher, IHaveHealthCheckPath, IHavePort_Integer, IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetDescriptionTargets, IHaveProtocolVersion, IHaveHealthCheckEnabled_Boolean, IHaveUnhealthyThresholdCount_Integer, IHaveQuicCidEncryptionEnabled_Boolean, IHaveHealthCheckTimeoutSeconds_Integer, IHaveName, IHaveElasticLoadBalancingV2TargetGroupTypesQuicCidEncryptionQuicCidEncryption, IHaveVpcId, IHaveHealthyThresholdCount_Integer, IHaveHealthCheckProtocol, IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetGroupAttributeTargetGroupAttributes, IHaveTargetType, IHaveHealthCheckPort, IHaveProtocol
     {
         public class Attributes
         {
@@ -72,14 +72,6 @@ namespace Humidifier.ElasticLoadBalancingV2
         /// </summary>
         public Union<IReadOnlyList<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetDescription>, IReadOnlyList<Union<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetDescription, BaseFunction>>, BaseFunction>? Targets { get; set; }
         /// <summary>
-        /// HealthCheckEnabled
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-healthcheckenabled
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: Boolean
-        /// </summary>
-        public Union<bool, BaseFunction>? HealthCheckEnabled { get; set; }
-        /// <summary>
         /// ProtocolVersion
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-protocolversion
         /// Required: False
@@ -87,6 +79,14 @@ namespace Humidifier.ElasticLoadBalancingV2
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? ProtocolVersion { get; set; }
+        /// <summary>
+        /// HealthCheckEnabled
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-healthcheckenabled
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? HealthCheckEnabled { get; set; }
         /// <summary>
         /// UnhealthyThresholdCount
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-unhealthythresholdcount
@@ -96,6 +96,14 @@ namespace Humidifier.ElasticLoadBalancingV2
         /// </summary>
         public Union<int, BaseFunction>? UnhealthyThresholdCount { get; set; }
         /// <summary>
+        /// QuicCidEncryptionEnabled
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-quiccidencryptionenabled
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? QuicCidEncryptionEnabled { get; set; }
+        /// <summary>
         /// HealthCheckTimeoutSeconds
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-healthchecktimeoutseconds
         /// Required: False
@@ -104,6 +112,14 @@ namespace Humidifier.ElasticLoadBalancingV2
         /// </summary>
         public Union<int, BaseFunction>? HealthCheckTimeoutSeconds { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
+        /// <summary>
+        /// QuicCidEncryption
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-quiccidencryption
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: QuicCidEncryption
+        /// </summary>
+        public Union<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption, BaseFunction>? QuicCidEncryption { get; set; }
         /// <summary>
         /// VpcId
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-targetgroup.html#cfn-elasticloadbalancingv2-targetgroup-vpcid
@@ -192,6 +208,26 @@ namespace Humidifier.ElasticLoadBalancingV2
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? HttpCode { get; set; }
+        }
+
+        public class QuicCidEncryption : Humidifier.Base.BaseSubResource, IHaveSecretArn, IHaveSecretStatus
+        {
+            /// <summary>
+            /// SecretArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-targetgroup-quiccidencryption.html#cfn-elasticloadbalancingv2-targetgroup-quiccidencryption-secretarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecretArn { get; set; }
+            /// <summary>
+            /// SecretStatus
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-elasticloadbalancingv2-targetgroup-quiccidencryption.html#cfn-elasticloadbalancingv2-targetgroup-quiccidencryption-secretstatus
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecretStatus { get; set; }
         }
 
         public class TargetDescription : Humidifier.Base.BaseSubResource, IHaveQuicServerId, IHavePort_Integer, IHaveAvailabilityZone, IHaveId

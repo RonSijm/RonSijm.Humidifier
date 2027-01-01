@@ -64,6 +64,46 @@ namespace Humidifier.SES
             public Union<string, BaseFunction>? HeaderName { get; set; }
         }
 
+        public class AgentCoreHarnessReplyEngine : Humidifier.Base.BaseSubResource, IHaveHarnessQualifier, IHaveAgentHarnessArn
+        {
+            /// <summary>
+            /// HarnessQualifier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-agentcoreharnessreplyengine.html#cfn-ses-mailmanagerruleset-agentcoreharnessreplyengine-harnessqualifier
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? HarnessQualifier { get; set; }
+            /// <summary>
+            /// AgentHarnessArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-agentcoreharnessreplyengine.html#cfn-ses-mailmanagerruleset-agentcoreharnessreplyengine-agentharnessarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AgentHarnessArn { get; set; }
+        }
+
+        public class AgentCoreRuntimeReplyEngine : Humidifier.Base.BaseSubResource, IHaveRuntimeQualifier, IHaveAgentRuntimeArn
+        {
+            /// <summary>
+            /// RuntimeQualifier
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-agentcoreruntimereplyengine.html#cfn-ses-mailmanagerruleset-agentcoreruntimereplyengine-runtimequalifier
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RuntimeQualifier { get; set; }
+            /// <summary>
+            /// AgentRuntimeArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-agentcoreruntimereplyengine.html#cfn-ses-mailmanagerruleset-agentcoreruntimereplyengine-agentruntimearn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AgentRuntimeArn { get; set; }
+        }
+
         public class Analysis : Humidifier.Base.BaseSubResource, IHaveAnalyzer, IHaveResultField
         {
             /// <summary>
@@ -272,6 +312,18 @@ namespace Humidifier.SES
             public Union<string, BaseFunction>? RoleArn { get; set; }
         }
 
+        public class LambdaReplyEngine : Humidifier.Base.BaseSubResource, IHaveFunctionArn
+        {
+            /// <summary>
+            /// FunctionArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-lambdareplyengine.html#cfn-ses-mailmanagerruleset-lambdareplyengine-functionarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? FunctionArn { get; set; }
+        }
+
         public class RelayAction : Humidifier.Base.BaseSubResource, IHaveRelay, IHaveMailFrom, IHaveActionFailurePolicy
         {
             /// <summary>
@@ -313,6 +365,86 @@ namespace Humidifier.SES
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ReplaceWith { get; set; }
         }
 
+        public class ReplyAction : Humidifier.Base.BaseSubResource, IHaveFromEmailAddress, IHaveRetryTimeMinutes_Integer, IHaveConfigurationSetName, IHaveActionFailurePolicy, IHaveRoleArn, IHaveSESMailManagerRuleSetTypesReplyEngineEngine
+        {
+            /// <summary>
+            /// FromEmailAddress
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-fromemailaddress
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? FromEmailAddress { get; set; }
+            /// <summary>
+            /// RetryTimeMinutes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-retrytimeminutes
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? RetryTimeMinutes { get; set; }
+            /// <summary>
+            /// ConfigurationSetName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-configurationsetname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ConfigurationSetName { get; set; }
+            /// <summary>
+            /// ActionFailurePolicy
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-actionfailurepolicy
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ActionFailurePolicy { get; set; }
+            /// <summary>
+            /// RoleArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-rolearn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RoleArn { get; set; }
+            /// <summary>
+            /// Engine
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyaction.html#cfn-ses-mailmanagerruleset-replyaction-engine
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: ReplyEngine
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.ReplyEngine, BaseFunction>? Engine { get; set; }
+        }
+
+        public class ReplyEngine : Humidifier.Base.BaseSubResource, IHaveSESMailManagerRuleSetTypesLambdaReplyEngineLambda, IHaveSESMailManagerRuleSetTypesAgentCoreHarnessReplyEngineAgentCoreHarness, IHaveSESMailManagerRuleSetTypesAgentCoreRuntimeReplyEngineAgentCoreRuntime
+        {
+            /// <summary>
+            /// Lambda
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyengine.html#cfn-ses-mailmanagerruleset-replyengine-lambda
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: LambdaReplyEngine
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.LambdaReplyEngine, BaseFunction>? Lambda { get; set; }
+            /// <summary>
+            /// AgentCoreHarness
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyengine.html#cfn-ses-mailmanagerruleset-replyengine-agentcoreharness
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AgentCoreHarnessReplyEngine
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.AgentCoreHarnessReplyEngine, BaseFunction>? AgentCoreHarness { get; set; }
+            /// <summary>
+            /// AgentCoreRuntime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-replyengine.html#cfn-ses-mailmanagerruleset-replyengine-agentcoreruntime
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AgentCoreRuntimeReplyEngine
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.AgentCoreRuntimeReplyEngine, BaseFunction>? AgentCoreRuntime { get; set; }
+        }
+
         public class Rule : Humidifier.Base.BaseSubResource, IHaveListOfSESMailManagerRuleSetTypesRuleActionActions, IHaveListOfSESMailManagerRuleSetTypesRuleConditionConditions, IHaveListOfSESMailManagerRuleSetTypesRuleConditionUnless, IHaveName
         {
             /// <summary>
@@ -352,16 +484,8 @@ namespace Humidifier.SES
             public Union<string, BaseFunction>? Name { get; set; }
         }
 
-        public class RuleAction : Humidifier.Base.BaseSubResource, IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader, IHaveSESMailManagerRuleSetTypesRelayActionRelay, IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox, IHaveSESMailManagerRuleSetTypesArchiveActionArchive, IHaveSESMailManagerRuleSetTypesReplaceRecipientActionReplaceRecipient, IHaveSESMailManagerRuleSetTypesS3ActionWriteToS3, IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns, IHaveSESMailManagerRuleSetTypesBounceActionBounce, IHaveSESMailManagerRuleSetTypesDeliverToQBusinessActionDeliverToQBusiness, IHaveDrop_Json, IHaveSESMailManagerRuleSetTypesSendActionSend, IHaveSESMailManagerRuleSetTypesInvokeLambdaActionInvokeLambda
+        public class RuleAction : Humidifier.Base.BaseSubResource, IHaveSESMailManagerRuleSetTypesRelayActionRelay, IHaveSESMailManagerRuleSetTypesArchiveActionArchive, IHaveSESMailManagerRuleSetTypesReplaceRecipientActionReplaceRecipient, IHaveSESMailManagerRuleSetTypesS3ActionWriteToS3, IHaveSESMailManagerRuleSetTypesDeliverToQBusinessActionDeliverToQBusiness, IHaveDrop_Json, IHaveSESMailManagerRuleSetTypesSendActionSend, IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader, IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox, IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns, IHaveSESMailManagerRuleSetTypesReplyActionReply, IHaveSESMailManagerRuleSetTypesBounceActionBounce, IHaveSESMailManagerRuleSetTypesInvokeLambdaActionInvokeLambda
         {
-            /// <summary>
-            /// AddHeader
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-addheader
-            /// Required: False
-            /// UpdateType: Mutable
-            /// Type: AddHeaderAction
-            /// </summary>
-            public Union<Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction, BaseFunction>? AddHeader { get; set; }
             /// <summary>
             /// Relay
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-relay
@@ -370,14 +494,6 @@ namespace Humidifier.SES
             /// Type: RelayAction
             /// </summary>
             public Union<Humidifier.SES.MailManagerRuleSetTypes.RelayAction, BaseFunction>? Relay { get; set; }
-            /// <summary>
-            /// DeliverToMailbox
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-delivertomailbox
-            /// Required: False
-            /// UpdateType: Mutable
-            /// Type: DeliverToMailboxAction
-            /// </summary>
-            public Union<Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction, BaseFunction>? DeliverToMailbox { get; set; }
             /// <summary>
             /// Archive
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-archive
@@ -403,22 +519,6 @@ namespace Humidifier.SES
             /// </summary>
             public Union<Humidifier.SES.MailManagerRuleSetTypes.S3Action, BaseFunction>? WriteToS3 { get; set; }
             /// <summary>
-            /// PublishToSns
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-publishtosns
-            /// Required: False
-            /// UpdateType: Mutable
-            /// Type: SnsAction
-            /// </summary>
-            public Union<Humidifier.SES.MailManagerRuleSetTypes.SnsAction, BaseFunction>? PublishToSns { get; set; }
-            /// <summary>
-            /// Bounce
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-bounce
-            /// Required: False
-            /// UpdateType: Mutable
-            /// Type: BounceAction
-            /// </summary>
-            public Union<Humidifier.SES.MailManagerRuleSetTypes.BounceAction, BaseFunction>? Bounce { get; set; }
-            /// <summary>
             /// DeliverToQBusiness
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-delivertoqbusiness
             /// Required: False
@@ -442,6 +542,46 @@ namespace Humidifier.SES
             /// Type: SendAction
             /// </summary>
             public Union<Humidifier.SES.MailManagerRuleSetTypes.SendAction, BaseFunction>? Send { get; set; }
+            /// <summary>
+            /// AddHeader
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-addheader
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AddHeaderAction
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction, BaseFunction>? AddHeader { get; set; }
+            /// <summary>
+            /// DeliverToMailbox
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-delivertomailbox
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DeliverToMailboxAction
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction, BaseFunction>? DeliverToMailbox { get; set; }
+            /// <summary>
+            /// PublishToSns
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-publishtosns
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SnsAction
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.SnsAction, BaseFunction>? PublishToSns { get; set; }
+            /// <summary>
+            /// Reply
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-reply
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ReplyAction
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.ReplyAction, BaseFunction>? Reply { get; set; }
+            /// <summary>
+            /// Bounce
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-bounce
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: BounceAction
+            /// </summary>
+            public Union<Humidifier.SES.MailManagerRuleSetTypes.BounceAction, BaseFunction>? Bounce { get; set; }
             /// <summary>
             /// InvokeLambda
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-mailmanagerruleset-ruleaction.html#cfn-ses-mailmanagerruleset-ruleaction-invokelambda

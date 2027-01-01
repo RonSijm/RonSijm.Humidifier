@@ -387,7 +387,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.GatewayTargetTypes.ConnectorSource, BaseFunction>? Source { get; set; }
         }
 
-        public class CredentialProvider : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreGatewayTargetTypesOAuthCredentialProviderOauthCredentialProvider, IHaveBedrockAgentCoreGatewayTargetTypesIamCredentialProviderIamCredentialProvider, IHaveBedrockAgentCoreGatewayTargetTypesApiKeyCredentialProviderApiKeyCredentialProvider
+        public class CredentialProvider : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreGatewayTargetTypesOAuthCredentialProviderOauthCredentialProvider, IHaveBedrockAgentCoreGatewayTargetTypesIamCredentialProviderIamCredentialProvider, IHaveBedrockAgentCoreGatewayTargetTypesSvidCredentialProviderSvidCredentialProvider, IHaveBedrockAgentCoreGatewayTargetTypesApiKeyCredentialProviderApiKeyCredentialProvider
         {
             /// <summary>
             /// OauthCredentialProvider
@@ -405,6 +405,14 @@ namespace Humidifier.BedrockAgentCore
             /// Type: IamCredentialProvider
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.GatewayTargetTypes.IamCredentialProvider, BaseFunction>? IamCredentialProvider { get; set; }
+            /// <summary>
+            /// SvidCredentialProvider
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-credentialprovider.html#cfn-bedrockagentcore-gatewaytarget-credentialprovider-svidcredentialprovider
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SvidCredentialProvider
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.GatewayTargetTypes.SvidCredentialProvider, BaseFunction>? SvidCredentialProvider { get; set; }
             /// <summary>
             /// ApiKeyCredentialProvider
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-credentialprovider.html#cfn-bedrockagentcore-gatewaytarget-credentialprovider-apikeycredentialprovider
@@ -1194,6 +1202,27 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: Double
             /// </summary>
             public Union<double, BaseFunction>? Timeout { get; set; }
+        }
+
+        public class SvidCredentialProvider : Humidifier.Base.BaseSubResource, IHaveStringListOfAudiences, IHaveSigningAlgorithm
+        {
+            /// <summary>
+            /// Audiences
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.html#cfn-bedrockagentcore-gatewaytarget-svidcredentialprovider-audiences
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Audiences { get; set; }
+            /// <summary>
+            /// SigningAlgorithm
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.html#cfn-bedrockagentcore-gatewaytarget-svidcredentialprovider-signingalgorithm
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SigningAlgorithm { get; set; }
         }
 
         public class TargetConfiguration : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreGatewayTargetTypesInferenceTargetConfigurationInference, IHaveBedrockAgentCoreGatewayTargetTypesHttpTargetConfigurationHttp, IHaveBedrockAgentCoreGatewayTargetTypesMcpTargetConfigurationMcp

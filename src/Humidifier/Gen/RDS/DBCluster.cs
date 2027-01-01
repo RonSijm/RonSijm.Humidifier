@@ -339,6 +339,14 @@ namespace Humidifier.RDS
         /// </summary>
         public dynamic SnapshotIdentifier { get; set; }
         /// <summary>
+        /// EnableInternetAccessGateway
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-enableinternetaccessgateway
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public dynamic EnableInternetAccessGateway { get; set; }
+        /// <summary>
         /// ClusterScalabilityType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-clusterscalabilitytype
         /// Required: False
@@ -362,6 +370,14 @@ namespace Humidifier.RDS
         /// PrimitiveType: String
         /// </summary>
         public dynamic PreferredBackupWindow { get; set; }
+        /// <summary>
+        /// EnableVPCNetworking
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-enablevpcnetworking
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public dynamic EnableVPCNetworking { get; set; }
         /// <summary>
         /// NetworkType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbcluster.html#cfn-rds-dbcluster-networktype

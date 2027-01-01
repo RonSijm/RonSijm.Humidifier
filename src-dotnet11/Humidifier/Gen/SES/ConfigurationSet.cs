@@ -3,7 +3,7 @@ namespace Humidifier.SES
     using global::System.Collections.Generic;
     using ConfigurationSetTypes;
 
-    public class ConfigurationSet : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveSESConfigurationSetTypesSendingOptionsSendingOptions, IHaveSESConfigurationSetTypesSuppressionOptionsSuppressionOptions, IHaveSESConfigurationSetTypesTrackingOptionsTrackingOptions, IHaveSESConfigurationSetTypesReputationOptionsReputationOptions, IHaveSESConfigurationSetTypesVdmOptionsVdmOptions, IHaveSESConfigurationSetTypesArchivingOptionsArchivingOptions, IHaveSESConfigurationSetTypesDeliveryOptionsDeliveryOptions, IHaveName
+    public class ConfigurationSet : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveSESConfigurationSetTypesSendingOptionsSendingOptions, IHaveSESConfigurationSetTypesSuppressionOptionsSuppressionOptions, IHaveSESConfigurationSetTypesTrackingOptionsTrackingOptions, IHaveSESConfigurationSetTypesReputationOptionsReputationOptions, IHaveSESConfigurationSetTypesVdmOptionsVdmOptions, IHaveSESConfigurationSetTypesArchivingOptionsArchivingOptions, IHaveSESConfigurationSetTypesContactListOptionsContactListOptions, IHaveSESConfigurationSetTypesDeliveryOptionsDeliveryOptions, IHaveName
     {
         public override string AWSTypeName { get => AWS.SES.ConfigurationSet; }
         /// <summary>
@@ -54,6 +54,14 @@ namespace Humidifier.SES
         /// Type: ArchivingOptions
         /// </summary>
         public Union<Humidifier.SES.ConfigurationSetTypes.ArchivingOptions, BaseFunction>? ArchivingOptions { get; set; }
+        /// <summary>
+        /// ContactListOptions
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-configurationset.html#cfn-ses-configurationset-contactlistoptions
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: ContactListOptions
+        /// </summary>
+        public Union<Humidifier.SES.ConfigurationSetTypes.ContactListOptions, BaseFunction>? ContactListOptions { get; set; }
         /// <summary>
         /// DeliveryOptions
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-configurationset.html#cfn-ses-configurationset-deliveryoptions
@@ -108,6 +116,18 @@ namespace Humidifier.SES
             public Union<string, BaseFunction>? ConditionThresholdEnabled { get; set; }
         }
 
+        public class ContactListOptions : Humidifier.Base.BaseSubResource, IHaveSESConfigurationSetTypesListManagementOptionsListManagementOptions
+        {
+            /// <summary>
+            /// ListManagementOptions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-contactlistoptions.html#cfn-ses-configurationset-contactlistoptions-listmanagementoptions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: ListManagementOptions
+            /// </summary>
+            public Union<Humidifier.SES.ConfigurationSetTypes.ListManagementOptions, BaseFunction>? ListManagementOptions { get; set; }
+        }
+
         public class DashboardOptions : Humidifier.Base.BaseSubResource, IHaveEngagementMetrics
         {
             /// <summary>
@@ -158,6 +178,62 @@ namespace Humidifier.SES
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? OptimizedSharedDelivery { get; set; }
+        }
+
+        public class ListManagementOptions : Humidifier.Base.BaseSubResource, IHaveContactListName, IHaveTopicName
+        {
+            /// <summary>
+            /// ContactListName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-listmanagementoptions.html#cfn-ses-configurationset-listmanagementoptions-contactlistname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ContactListName { get; set; }
+            /// <summary>
+            /// TopicName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-listmanagementoptions.html#cfn-ses-configurationset-listmanagementoptions-topicname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? TopicName { get; set; }
+        }
+
+        public class MessageThreading : Humidifier.Base.BaseSubResource, IHaveStatus, IHaveReplyToDisplayName, IHaveReplyToLocalPartPrefix, IHaveReplyRuleSetArn
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Status { get; set; }
+            /// <summary>
+            /// ReplyToDisplayName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replytodisplayname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ReplyToDisplayName { get; set; }
+            /// <summary>
+            /// ReplyToLocalPartPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replytolocalpartprefix
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ReplyToLocalPartPrefix { get; set; }
+            /// <summary>
+            /// ReplyRuleSetArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replyrulesetarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ReplyRuleSetArn { get; set; }
         }
 
         public class OverallConfidenceThreshold : Humidifier.Base.BaseSubResource, IHaveConfidenceVerdictThreshold
@@ -217,7 +293,7 @@ namespace Humidifier.SES
             public Union<Humidifier.SES.ConfigurationSetTypes.ValidationOptions, BaseFunction>? ValidationOptions { get; set; }
         }
 
-        public class TrackingOptions : Humidifier.Base.BaseSubResource, IHaveHttpsPolicy, IHaveCustomRedirectDomain
+        public class TrackingOptions : Humidifier.Base.BaseSubResource, IHaveHttpsPolicy, IHaveCustomRedirectDomain, IHaveSESConfigurationSetTypesMessageThreadingMessageThreading
         {
             /// <summary>
             /// HttpsPolicy
@@ -235,6 +311,14 @@ namespace Humidifier.SES
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? CustomRedirectDomain { get; set; }
+            /// <summary>
+            /// MessageThreading
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-trackingoptions.html#cfn-ses-configurationset-trackingoptions-messagethreading
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MessageThreading
+            /// </summary>
+            public Union<Humidifier.SES.ConfigurationSetTypes.MessageThreading, BaseFunction>? MessageThreading { get; set; }
         }
 
         public class ValidationOptions : Humidifier.Base.BaseSubResource, IHaveSESConfigurationSetTypesConditionThresholdConditionThreshold

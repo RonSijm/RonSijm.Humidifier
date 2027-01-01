@@ -40,6 +40,14 @@ namespace Humidifier.EC2
         /// </summary>
         public dynamic VpcId { get; set; }
         /// <summary>
+        /// MaxRules
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-securitygroup.html#cfn-ec2-securitygroup-maxrules
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public dynamic MaxRules { get; set; }
+        /// <summary>
         /// SecurityGroupIngress
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-securitygroup.html#cfn-ec2-securitygroup-securitygroupingress
         /// Required: False

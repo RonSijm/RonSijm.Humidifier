@@ -67,7 +67,7 @@ namespace Humidifier.BedrockAgentCore
 
     namespace EvaluatorTypes
     {
-        public class BedrockEvaluatorModelConfig : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreEvaluatorTypesInferenceConfigurationInferenceConfig, IHaveAdditionalModelRequestFields_Json, IHaveModelId
+        public class BedrockEvaluatorModelConfig : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreEvaluatorTypesInferenceConfigurationInferenceConfig, IHaveAdditionalModelRequestFields_Json, IHaveBedrockAgentCoreEvaluatorTypesPromptCachingConfigurationPromptCachingConfig, IHaveModelId
         {
             /// <summary>
             /// InferenceConfig
@@ -85,6 +85,14 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: Json
             /// </summary>
             public Union<object, BaseFunction>? AdditionalModelRequestFields { get; set; }
+            /// <summary>
+            /// PromptCachingConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-bedrockevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-bedrockevaluatormodelconfig-promptcachingconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PromptCachingConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration, BaseFunction>? PromptCachingConfig { get; set; }
             /// <summary>
             /// ModelId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-bedrockevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-bedrockevaluatormodelconfig-modelid
@@ -358,7 +366,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? Definition { get; set; }
         }
 
-        public class OpenResponsesEvaluatorModelConfig : Humidifier.Base.BaseSubResource, IHaveTemperature_Double, IHaveBedrockAgentCoreEvaluatorTypesReasoningConfigurationReasoning, IHaveMaxOutputTokens_Integer, IHaveTopP_Double, IHaveModelId
+        public class OpenResponsesEvaluatorModelConfig : Humidifier.Base.BaseSubResource, IHaveTemperature_Double, IHaveBedrockAgentCoreEvaluatorTypesReasoningConfigurationReasoning, IHaveMaxOutputTokens_Integer, IHaveTopP_Double, IHaveBedrockAgentCoreEvaluatorTypesPromptCachingConfigurationPromptCachingConfig, IHaveModelId
         {
             /// <summary>
             /// Temperature
@@ -393,6 +401,14 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public Union<double, BaseFunction>? TopP { get; set; }
             /// <summary>
+            /// PromptCachingConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig-promptcachingconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PromptCachingConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration, BaseFunction>? PromptCachingConfig { get; set; }
+            /// <summary>
             /// ModelId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig-modelid
             /// Required: True
@@ -400,6 +416,18 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? ModelId { get; set; }
+        }
+
+        public class PromptCachingConfiguration : Humidifier.Base.BaseSubResource, IHaveMode
+        {
+            /// <summary>
+            /// Mode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-promptcachingconfiguration.html#cfn-bedrockagentcore-evaluator-promptcachingconfiguration-mode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Mode { get; set; }
         }
 
         public class RatingScale : Humidifier.Base.BaseSubResource, IHaveListOfBedrockAgentCoreEvaluatorTypesNumericalScaleDefinitionNumerical, IHaveListOfBedrockAgentCoreEvaluatorTypesCategoricalScaleDefinitionCategorical, IHaveListOfBedrockAgentCoreEvaluatorTypesEvaluationDimensionMultiDimensional

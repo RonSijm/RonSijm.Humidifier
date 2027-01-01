@@ -39,14 +39,14 @@ namespace Humidifier.Interfaces
         dynamic RoleArn { get; set; }
     }
 
-    public interface IHaveEnabled : IResourceInterface
-    {
-        dynamic Enabled { get; set; }
-    }
-
     public interface IHaveStatus : IResourceInterface
     {
         dynamic Status { get; set; }
+    }
+
+    public interface IHaveEnabled : IResourceInterface
+    {
+        dynamic Enabled { get; set; }
     }
 
     public interface IHaveKmsKeyId : IResourceInterface
@@ -54,24 +54,24 @@ namespace Humidifier.Interfaces
         dynamic KmsKeyId { get; set; }
     }
 
-    public interface IHaveDynDicOfTags : IResourceInterface
-    {
-        Dictionary<string, dynamic> Tags { get; set; }
-    }
-
     public interface IHaveVisibility : IResourceInterface
     {
         dynamic Visibility { get; set; }
     }
 
-    public interface IHavePort : IResourceInterface
-    {
-        dynamic Port { get; set; }
-    }
-
     public interface IHaveId : IResourceInterface
     {
         dynamic Id { get; set; }
+    }
+
+    public interface IHaveDynDicOfTags : IResourceInterface
+    {
+        Dictionary<string, dynamic> Tags { get; set; }
+    }
+
+    public interface IHavePort : IResourceInterface
+    {
+        dynamic Port { get; set; }
     }
 
     public interface IHaveArn : IResourceInterface
@@ -89,6 +89,11 @@ namespace Humidifier.Interfaces
         dynamic FieldId { get; set; }
     }
 
+    public interface IHaveValues : IResourceInterface
+    {
+        dynamic Values { get; set; }
+    }
+
     public interface IHaveState : IResourceInterface
     {
         dynamic State { get; set; }
@@ -102,11 +107,6 @@ namespace Humidifier.Interfaces
     public interface IHaveKmsKeyArn : IResourceInterface
     {
         dynamic KmsKeyArn { get; set; }
-    }
-
-    public interface IHaveValues : IResourceInterface
-    {
-        dynamic Values { get; set; }
     }
 
     public interface IHaveTitle : IResourceInterface
@@ -139,14 +139,19 @@ namespace Humidifier.Interfaces
         dynamic Prefix { get; set; }
     }
 
+    public interface IHaveSecretArn : IResourceInterface
+    {
+        dynamic SecretArn { get; set; }
+    }
+
     public interface IHaveProtocol : IResourceInterface
     {
         dynamic Protocol { get; set; }
     }
 
-    public interface IHaveSecretArn : IResourceInterface
+    public interface IHaveInstanceType : IResourceInterface
     {
-        dynamic SecretArn { get; set; }
+        dynamic InstanceType { get; set; }
     }
 
     public interface IHaveVersion : IResourceInterface
@@ -154,9 +159,9 @@ namespace Humidifier.Interfaces
         dynamic Version { get; set; }
     }
 
-    public interface IHaveInstanceType : IResourceInterface
+    public interface IHaveDisplayName : IResourceInterface
     {
-        dynamic InstanceType { get; set; }
+        dynamic DisplayName { get; set; }
     }
 
     public interface IHavePath : IResourceInterface
@@ -169,19 +174,9 @@ namespace Humidifier.Interfaces
         dynamic Expression { get; set; }
     }
 
-    public interface IHaveDisplayName : IResourceInterface
-    {
-        dynamic DisplayName { get; set; }
-    }
-
     public interface IHaveVpcId : IResourceInterface
     {
         dynamic VpcId { get; set; }
-    }
-
-    public interface IHaveAction : IResourceInterface
-    {
-        dynamic Action { get; set; }
     }
 
     public interface IHaveMode : IResourceInterface
@@ -189,9 +184,24 @@ namespace Humidifier.Interfaces
         dynamic Mode { get; set; }
     }
 
+    public interface IHaveAction : IResourceInterface
+    {
+        dynamic Action { get; set; }
+    }
+
     public interface IHaveDatabaseName : IResourceInterface
     {
         dynamic DatabaseName { get; set; }
+    }
+
+    public interface IHaveAvailabilityZone : IResourceInterface
+    {
+        dynamic AvailabilityZone { get; set; }
+    }
+
+    public interface IHaveRegion : IResourceInterface
+    {
+        dynamic Region { get; set; }
     }
 
     public interface IHaveMin : IResourceInterface
@@ -209,11 +219,6 @@ namespace Humidifier.Interfaces
         dynamic BucketName { get; set; }
     }
 
-    public interface IHaveAvailabilityZone : IResourceInterface
-    {
-        dynamic AvailabilityZone { get; set; }
-    }
-
     public interface IHaveColor : IResourceInterface
     {
         dynamic Color { get; set; }
@@ -224,14 +229,14 @@ namespace Humidifier.Interfaces
         dynamic DomainName { get; set; }
     }
 
+    public interface IHaveUnit : IResourceInterface
+    {
+        dynamic Unit { get; set; }
+    }
+
     public interface IHavePriority : IResourceInterface
     {
         dynamic Priority { get; set; }
-    }
-
-    public interface IHaveRegion : IResourceInterface
-    {
-        dynamic Region { get; set; }
     }
 
     public interface IHaveNamespace_ : IResourceInterface
@@ -247,11 +252,6 @@ namespace Humidifier.Interfaces
     public interface IHaveClientId : IResourceInterface
     {
         dynamic ClientId { get; set; }
-    }
-
-    public interface IHaveUnit : IResourceInterface
-    {
-        dynamic Unit { get; set; }
     }
 
     public interface IHaveSource : IResourceInterface
@@ -274,14 +274,14 @@ namespace Humidifier.Interfaces
         dynamic MetricName { get; set; }
     }
 
-    public interface IHaveSubnets : IResourceInterface
-    {
-        dynamic Subnets { get; set; }
-    }
-
     public interface IHaveUrl : IResourceInterface
     {
         dynamic Url { get; set; }
+    }
+
+    public interface IHaveSubnets : IResourceInterface
+    {
+        dynamic Subnets { get; set; }
     }
 
     public interface IHaveScope : IResourceInterface
@@ -292,6 +292,16 @@ namespace Humidifier.Interfaces
     public interface IHaveTableName : IResourceInterface
     {
         dynamic TableName { get; set; }
+    }
+
+    public interface IHaveInstanceArn : IResourceInterface
+    {
+        dynamic InstanceArn { get; set; }
+    }
+
+    public interface IHavePolicyDocument : IResourceInterface
+    {
+        dynamic PolicyDocument { get; set; }
     }
 
     public interface IHaveCertificateArn : IResourceInterface
@@ -309,16 +319,6 @@ namespace Humidifier.Interfaces
         dynamic ExecutionRoleArn { get; set; }
     }
 
-    public interface IHaveInstanceArn : IResourceInterface
-    {
-        dynamic InstanceArn { get; set; }
-    }
-
-    public interface IHavePolicyDocument : IResourceInterface
-    {
-        dynamic PolicyDocument { get; set; }
-    }
-
     public interface IHaveUsername : IResourceInterface
     {
         dynamic Username { get; set; }
@@ -332,6 +332,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMessage : IResourceInterface
     {
         dynamic Message { get; set; }
+    }
+
+    public interface IHaveEndpoint : IResourceInterface
+    {
+        dynamic Endpoint { get; set; }
+    }
+
+    public interface IHaveWeight : IResourceInterface
+    {
+        dynamic Weight { get; set; }
     }
 
     public interface IHaveApplicationId : IResourceInterface
@@ -369,6 +379,11 @@ namespace Humidifier.Interfaces
         dynamic Iops { get; set; }
     }
 
+    public interface IHaveDynamicTags : IResourceInterface
+    {
+        dynamic Tags { get; set; }
+    }
+
     public interface IHaveStartTime : IResourceInterface
     {
         dynamic StartTime { get; set; }
@@ -377,16 +392,6 @@ namespace Humidifier.Interfaces
     public interface IHaveExternalId : IResourceInterface
     {
         dynamic ExternalId { get; set; }
-    }
-
-    public interface IHaveParameterName : IResourceInterface
-    {
-        dynamic ParameterName { get; set; }
-    }
-
-    public interface IHaveDynamicTags : IResourceInterface
-    {
-        dynamic Tags { get; set; }
     }
 
     public interface IHaveDomain : IResourceInterface
@@ -399,24 +404,24 @@ namespace Humidifier.Interfaces
         dynamic Role { get; set; }
     }
 
-    public interface IHaveEndpoint : IResourceInterface
-    {
-        dynamic Endpoint { get; set; }
-    }
-
-    public interface IHaveWeight : IResourceInterface
-    {
-        dynamic Weight { get; set; }
-    }
-
     public interface IHaveOperator : IResourceInterface
     {
         dynamic Operator { get; set; }
     }
 
+    public interface IHaveParameterName : IResourceInterface
+    {
+        dynamic ParameterName { get; set; }
+    }
+
     public interface IHaveComputationId : IResourceInterface
     {
         dynamic ComputationId { get; set; }
+    }
+
+    public interface IHaveAccountId : IResourceInterface
+    {
+        dynamic AccountId { get; set; }
     }
 
     public interface IHaveS3Bucket : IResourceInterface
@@ -434,14 +439,19 @@ namespace Humidifier.Interfaces
         dynamic Text { get; set; }
     }
 
-    public interface IHaveAccountId : IResourceInterface
+    public interface IHaveAlias : IResourceInterface
     {
-        dynamic AccountId { get; set; }
+        dynamic Alias { get; set; }
     }
 
     public interface IHaveIdentifier : IResourceInterface
     {
         dynamic Identifier { get; set; }
+    }
+
+    public interface IHaveComparison : IResourceInterface
+    {
+        dynamic Comparison { get; set; }
     }
 
     public interface IHaveTarget : IResourceInterface
@@ -479,9 +489,19 @@ namespace Humidifier.Interfaces
         dynamic Content { get; set; }
     }
 
+    public interface IHaveInstanceId : IResourceInterface
+    {
+        dynamic InstanceId { get; set; }
+    }
+
     public interface IHaveComment : IResourceInterface
     {
         dynamic Comment { get; set; }
+    }
+
+    public interface IHaveAwsAccountId : IResourceInterface
+    {
+        dynamic AwsAccountId { get; set; }
     }
 
     public interface IHaveVolumeType : IResourceInterface
@@ -509,11 +529,6 @@ namespace Humidifier.Interfaces
         Humidifier.QuickSight.TemplateTypes.ColumnIdentifier Column { get; set; }
     }
 
-    public interface IHaveInstanceId : IResourceInterface
-    {
-        dynamic InstanceId { get; set; }
-    }
-
     public interface IHaveDefaultValue : IResourceInterface
     {
         dynamic DefaultValue { get; set; }
@@ -527,16 +542,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLanguageCode : IResourceInterface
     {
         dynamic LanguageCode { get; set; }
-    }
-
-    public interface IHaveParameters : IResourceInterface
-    {
-        dynamic Parameters { get; set; }
-    }
-
-    public interface IHaveAwsAccountId : IResourceInterface
-    {
-        dynamic AwsAccountId { get; set; }
     }
 
     public interface IHaveLocation : IResourceInterface
@@ -579,14 +584,14 @@ namespace Humidifier.Interfaces
         dynamic Actions { get; set; }
     }
 
-    public interface IHaveAlias : IResourceInterface
-    {
-        dynamic Alias { get; set; }
-    }
-
     public interface IHavePolicyName : IResourceInterface
     {
         dynamic PolicyName { get; set; }
+    }
+
+    public interface IHaveParameters : IResourceInterface
+    {
+        dynamic Parameters { get; set; }
     }
 
     public interface IHaveClusterName : IResourceInterface
@@ -649,11 +654,6 @@ namespace Humidifier.Interfaces
         dynamic Principal { get; set; }
     }
 
-    public interface IHaveNetworkType : IResourceInterface
-    {
-        dynamic NetworkType { get; set; }
-    }
-
     public interface IHaveUserPoolId : IResourceInterface
     {
         dynamic UserPoolId { get; set; }
@@ -662,6 +662,11 @@ namespace Humidifier.Interfaces
     public interface IHaveGroupName : IResourceInterface
     {
         dynamic GroupName { get; set; }
+    }
+
+    public interface IHaveUri : IResourceInterface
+    {
+        dynamic Uri { get; set; }
     }
 
     public interface IHaveEngine : IResourceInterface
@@ -734,14 +739,24 @@ namespace Humidifier.Interfaces
         dynamic EndpointName { get; set; }
     }
 
-    public interface IHaveUri : IResourceInterface
+    public interface IHaveNetworkType : IResourceInterface
     {
-        dynamic Uri { get; set; }
+        dynamic NetworkType { get; set; }
+    }
+
+    public interface IHaveRegionName : IResourceInterface
+    {
+        dynamic RegionName { get; set; }
     }
 
     public interface IHaveAddress : IResourceInterface
     {
         dynamic Address { get; set; }
+    }
+
+    public interface IHaveEncryptionType : IResourceInterface
+    {
+        dynamic EncryptionType { get; set; }
     }
 
     public interface IHaveChannelName : IResourceInterface
@@ -774,19 +789,9 @@ namespace Humidifier.Interfaces
         dynamic SourceType { get; set; }
     }
 
-    public interface IHaveRegionName : IResourceInterface
-    {
-        dynamic RegionName { get; set; }
-    }
-
     public interface IHaveDestination : IResourceInterface
     {
         dynamic Destination { get; set; }
-    }
-
-    public interface IHaveEncryptionType : IResourceInterface
-    {
-        dynamic EncryptionType { get; set; }
     }
 
     public interface IHaveTimeoutMinutes : IResourceInterface
@@ -824,6 +829,11 @@ namespace Humidifier.Interfaces
         dynamic Data { get; set; }
     }
 
+    public interface IHaveRegions : IResourceInterface
+    {
+        dynamic Regions { get; set; }
+    }
+
     public interface IHaveRuleName : IResourceInterface
     {
         dynamic RuleName { get; set; }
@@ -854,6 +864,16 @@ namespace Humidifier.Interfaces
         dynamic ComparisonOperator { get; set; }
     }
 
+    public interface IHaveInterval : IResourceInterface
+    {
+        dynamic Interval { get; set; }
+    }
+
+    public interface IHaveThroughput : IResourceInterface
+    {
+        dynamic Throughput { get; set; }
+    }
+
     public interface IHaveLambdaArn : IResourceInterface
     {
         dynamic LambdaArn { get; set; }
@@ -862,11 +882,6 @@ namespace Humidifier.Interfaces
     public interface IHaveColumnName : IResourceInterface
     {
         dynamic ColumnName { get; set; }
-    }
-
-    public interface IHaveRegions : IResourceInterface
-    {
-        dynamic Regions { get; set; }
     }
 
     public interface IHaveExecutionRole : IResourceInterface
@@ -884,19 +899,9 @@ namespace Humidifier.Interfaces
         dynamic Pattern { get; set; }
     }
 
-    public interface IHaveInterval : IResourceInterface
-    {
-        dynamic Interval { get; set; }
-    }
-
     public interface IHaveDeviceName : IResourceInterface
     {
         dynamic DeviceName { get; set; }
-    }
-
-    public interface IHaveThroughput : IResourceInterface
-    {
-        dynamic Throughput { get; set; }
     }
 
     public interface IHaveSnapshotId : IResourceInterface
@@ -907,6 +912,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBackgroundColor : IResourceInterface
     {
         dynamic BackgroundColor { get; set; }
+    }
+
+    public interface IHaveStringValue : IResourceInterface
+    {
+        dynamic StringValue { get; set; }
     }
 
     public interface IHaveDelimiter : IResourceInterface
@@ -927,6 +937,11 @@ namespace Humidifier.Interfaces
     public interface IHaveServiceName : IResourceInterface
     {
         dynamic ServiceName { get; set; }
+    }
+
+    public interface IHaveIamRoleArn : IResourceInterface
+    {
+        dynamic IamRoleArn { get; set; }
     }
 
     public interface IHaveQueryString : IResourceInterface
@@ -969,9 +984,29 @@ namespace Humidifier.Interfaces
         dynamic ClusterArn { get; set; }
     }
 
+    public interface IHaveAvailabilityZoneId : IResourceInterface
+    {
+        dynamic AvailabilityZoneId { get; set; }
+    }
+
+    public interface IHaveGroupId : IResourceInterface
+    {
+        dynamic GroupId { get; set; }
+    }
+
+    public interface IHaveTimezone : IResourceInterface
+    {
+        dynamic Timezone { get; set; }
+    }
+
     public interface IHaveIndexName : IResourceInterface
     {
         dynamic IndexName { get; set; }
+    }
+
+    public interface IHaveRuntime : IResourceInterface
+    {
+        dynamic Runtime { get; set; }
     }
 
     public interface IHaveContainerName : IResourceInterface
@@ -984,6 +1019,11 @@ namespace Humidifier.Interfaces
         dynamic HostedZoneId { get; set; }
     }
 
+    public interface IHaveDirection : IResourceInterface
+    {
+        dynamic Direction { get; set; }
+    }
+
     public interface IHaveCrossAccountRole : IResourceInterface
     {
         dynamic CrossAccountRole { get; set; }
@@ -994,9 +1034,9 @@ namespace Humidifier.Interfaces
         dynamic Issuer { get; set; }
     }
 
-    public interface IHaveStringValue : IResourceInterface
+    public interface IHaveEnd : IResourceInterface
     {
-        dynamic StringValue { get; set; }
+        dynamic End { get; set; }
     }
 
     public interface IHaveLogGroup : IResourceInterface
@@ -1039,6 +1079,11 @@ namespace Humidifier.Interfaces
         dynamic Timeout { get; set; }
     }
 
+    public interface IHaveS3BucketName : IResourceInterface
+    {
+        dynamic S3BucketName { get; set; }
+    }
+
     public interface IHaveDataAccessRoleArn : IResourceInterface
     {
         dynamic DataAccessRoleArn { get; set; }
@@ -1064,14 +1109,24 @@ namespace Humidifier.Interfaces
         dynamic PrivateIpAddress { get; set; }
     }
 
-    public interface IHaveGroupId : IResourceInterface
+    public interface IHaveIsEnabled : IResourceInterface
     {
-        dynamic GroupId { get; set; }
+        dynamic IsEnabled { get; set; }
     }
 
     public interface IHaveS3Key : IResourceInterface
     {
         dynamic S3Key { get; set; }
+    }
+
+    public interface IHaveField : IResourceInterface
+    {
+        dynamic Field { get; set; }
+    }
+
+    public interface IHaveStart : IResourceInterface
+    {
+        dynamic Start { get; set; }
     }
 
     public interface IHaveAttribute : IResourceInterface
@@ -1084,9 +1139,9 @@ namespace Humidifier.Interfaces
         dynamic AttributeName { get; set; }
     }
 
-    public interface IHaveIamRoleArn : IResourceInterface
+    public interface IHaveDynDicOfParameters : IResourceInterface
     {
-        dynamic IamRoleArn { get; set; }
+        Dictionary<string, dynamic> Parameters { get; set; }
     }
 
     public interface IHaveDeletionProtection : IResourceInterface
@@ -1099,11 +1154,6 @@ namespace Humidifier.Interfaces
         dynamic MaxTokens { get; set; }
     }
 
-    public interface IHaveS3BucketName : IResourceInterface
-    {
-        dynamic S3BucketName { get; set; }
-    }
-
     public interface IHaveClientToken : IResourceInterface
     {
         dynamic ClientToken { get; set; }
@@ -1114,19 +1164,9 @@ namespace Humidifier.Interfaces
         dynamic DomainIdentifier { get; set; }
     }
 
-    public interface IHaveAvailabilityZoneId : IResourceInterface
-    {
-        dynamic AvailabilityZoneId { get; set; }
-    }
-
     public interface IHaveDeleteOnTermination : IResourceInterface
     {
         dynamic DeleteOnTermination { get; set; }
-    }
-
-    public interface IHaveTimezone : IResourceInterface
-    {
-        dynamic Timezone { get; set; }
     }
 
     public interface IHaveLogLevel : IResourceInterface
@@ -1134,34 +1174,14 @@ namespace Humidifier.Interfaces
         dynamic LogLevel { get; set; }
     }
 
-    public interface IHaveRuntime : IResourceInterface
-    {
-        dynamic Runtime { get; set; }
-    }
-
-    public interface IHaveIsEnabled : IResourceInterface
-    {
-        dynamic IsEnabled { get; set; }
-    }
-
     public interface IHaveStreamName : IResourceInterface
     {
         dynamic StreamName { get; set; }
     }
 
-    public interface IHaveDirection : IResourceInterface
-    {
-        dynamic Direction { get; set; }
-    }
-
     public interface IHaveBucketArn : IResourceInterface
     {
         dynamic BucketArn { get; set; }
-    }
-
-    public interface IHaveField : IResourceInterface
-    {
-        dynamic Field { get; set; }
     }
 
     public interface IHaveSuffix : IResourceInterface
@@ -1172,11 +1192,6 @@ namespace Humidifier.Interfaces
     public interface IHaveExact : IResourceInterface
     {
         dynamic Exact { get; set; }
-    }
-
-    public interface IHaveEnd : IResourceInterface
-    {
-        dynamic End { get; set; }
     }
 
     public interface IHaveCommand : IResourceInterface
@@ -1274,16 +1289,6 @@ namespace Humidifier.Interfaces
         dynamic VolumeSizeInGB { get; set; }
     }
 
-    public interface IHaveParameterValue : IResourceInterface
-    {
-        dynamic ParameterValue { get; set; }
-    }
-
-    public interface IHaveStart : IResourceInterface
-    {
-        dynamic Start { get; set; }
-    }
-
     public interface IHaveVolumeSize : IResourceInterface
     {
         dynamic VolumeSize { get; set; }
@@ -1292,11 +1297,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMountPath : IResourceInterface
     {
         dynamic MountPath { get; set; }
-    }
-
-    public interface IHaveComparison : IResourceInterface
-    {
-        dynamic Comparison { get; set; }
     }
 
     public interface IHaveListOfQuickSightAnalysisTypesMeasureFieldValues : IResourceInterface
@@ -1344,11 +1344,6 @@ namespace Humidifier.Interfaces
         dynamic RestApiId { get; set; }
     }
 
-    public interface IHaveDynDicOfParameters : IResourceInterface
-    {
-        Dictionary<string, dynamic> Parameters { get; set; }
-    }
-
     public interface IHaveKeyType : IResourceInterface
     {
         dynamic KeyType { get; set; }
@@ -1384,6 +1379,11 @@ namespace Humidifier.Interfaces
         dynamic TemplateName { get; set; }
     }
 
+    public interface IHaveLanguage : IResourceInterface
+    {
+        dynamic Language { get; set; }
+    }
+
     public interface IHaveCondition : IResourceInterface
     {
         dynamic Condition { get; set; }
@@ -1407,6 +1407,11 @@ namespace Humidifier.Interfaces
     public interface IHaveRequired : IResourceInterface
     {
         dynamic Required { get; set; }
+    }
+
+    public interface IHaveParameterValue : IResourceInterface
+    {
+        dynamic ParameterValue { get; set; }
     }
 
     public interface IHaveCompressionType : IResourceInterface
@@ -1484,11 +1489,6 @@ namespace Humidifier.Interfaces
         dynamic TargetArn { get; set; }
     }
 
-    public interface IHaveLanguage : IResourceInterface
-    {
-        dynamic Language { get; set; }
-    }
-
     public interface IHaveCreatedAt : IResourceInterface
     {
         dynamic CreatedAt { get; set; }
@@ -1507,6 +1507,11 @@ namespace Humidifier.Interfaces
     public interface IHaveManifestName : IResourceInterface
     {
         dynamic ManifestName { get; set; }
+    }
+
+    public interface IHaveStatusReason : IResourceInterface
+    {
+        dynamic StatusReason { get; set; }
     }
 
     public interface IHaveAcceptLanguage : IResourceInterface
@@ -1664,11 +1669,6 @@ namespace Humidifier.Interfaces
         dynamic Amount { get; set; }
     }
 
-    public interface IHaveStatusReason : IResourceInterface
-    {
-        dynamic StatusReason { get; set; }
-    }
-
     public interface IHaveBehavior : IResourceInterface
     {
         dynamic Behavior { get; set; }
@@ -1799,6 +1799,11 @@ namespace Humidifier.Interfaces
         dynamic TimeZone { get; set; }
     }
 
+    public interface IHaveEmail : IResourceInterface
+    {
+        dynamic Email { get; set; }
+    }
+
     public interface IHaveKnowledgeBaseId : IResourceInterface
     {
         dynamic KnowledgeBaseId { get; set; }
@@ -1809,14 +1814,14 @@ namespace Humidifier.Interfaces
         dynamic ApiKey { get; set; }
     }
 
-    public interface IHaveDatasetName : IResourceInterface
-    {
-        dynamic DatasetName { get; set; }
-    }
-
     public interface IHaveVersionId : IResourceInterface
     {
         dynamic VersionId { get; set; }
+    }
+
+    public interface IHaveTimeoutInMinutes : IResourceInterface
+    {
+        dynamic TimeoutInMinutes { get; set; }
     }
 
     public interface IHaveOutputFormat : IResourceInterface
@@ -1844,6 +1849,11 @@ namespace Humidifier.Interfaces
         dynamic EndpointType { get; set; }
     }
 
+    public interface IHaveClusterIdentifier : IResourceInterface
+    {
+        dynamic ClusterIdentifier { get; set; }
+    }
+
     public interface IHaveVpcEndpointId : IResourceInterface
     {
         dynamic VpcEndpointId { get; set; }
@@ -1869,14 +1879,14 @@ namespace Humidifier.Interfaces
         dynamic Tenancy { get; set; }
     }
 
+    public interface IHaveTier : IResourceInterface
+    {
+        dynamic Tier { get; set; }
+    }
+
     public interface IHaveCpu : IResourceInterface
     {
         dynamic Cpu { get; set; }
-    }
-
-    public interface IHaveIpv6Address : IResourceInterface
-    {
-        dynamic Ipv6Address { get; set; }
     }
 
     public interface IHavePrivateKey : IResourceInterface
@@ -1899,11 +1909,6 @@ namespace Humidifier.Interfaces
         dynamic Model { get; set; }
     }
 
-    public interface IHaveSecretId : IResourceInterface
-    {
-        dynamic SecretId { get; set; }
-    }
-
     public interface IHaveReadOnly : IResourceInterface
     {
         dynamic ReadOnly { get; set; }
@@ -1917,6 +1922,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBucketOwner : IResourceInterface
     {
         dynamic BucketOwner { get; set; }
+    }
+
+    public interface IHaveGranularity : IResourceInterface
+    {
+        dynamic Granularity { get; set; }
     }
 
     public interface IHaveNoDevice : IResourceInterface
@@ -2004,9 +2014,9 @@ namespace Humidifier.Interfaces
         dynamic KeyName { get; set; }
     }
 
-    public interface IHaveEmail : IResourceInterface
+    public interface IHaveDatasetName : IResourceInterface
     {
-        dynamic Email { get; set; }
+        dynamic DatasetName { get; set; }
     }
 
     public interface IHaveChannelId : IResourceInterface
@@ -2017,6 +2027,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAwsRegion : IResourceInterface
     {
         dynamic AwsRegion { get; set; }
+    }
+
+    public interface IHaveTemplateType : IResourceInterface
+    {
+        dynamic TemplateType { get; set; }
     }
 
     public interface IHaveSnsTopicArn : IResourceInterface
@@ -2044,14 +2059,14 @@ namespace Humidifier.Interfaces
         dynamic S3BucketOwner { get; set; }
     }
 
-    public interface IHaveTier : IResourceInterface
-    {
-        dynamic Tier { get; set; }
-    }
-
     public interface IHaveEnableExecuteCommand : IResourceInterface
     {
         dynamic EnableExecuteCommand { get; set; }
+    }
+
+    public interface IHaveIpv6Address : IResourceInterface
+    {
+        dynamic Ipv6Address { get; set; }
     }
 
     public interface IHaveLogUri : IResourceInterface
@@ -2104,14 +2119,19 @@ namespace Humidifier.Interfaces
         dynamic Hostname { get; set; }
     }
 
-    public interface IHaveClusterIdentifier : IResourceInterface
+    public interface IHaveResourceTypes : IResourceInterface
     {
-        dynamic ClusterIdentifier { get; set; }
+        dynamic ResourceTypes { get; set; }
     }
 
     public interface IHaveEnableNetworkIsolation : IResourceInterface
     {
         dynamic EnableNetworkIsolation { get; set; }
+    }
+
+    public interface IHaveSecretId : IResourceInterface
+    {
+        dynamic SecretId { get; set; }
     }
 
     public interface IHaveSourceName : IResourceInterface
@@ -2122,11 +2142,6 @@ namespace Humidifier.Interfaces
     public interface IHaveResourceLabel : IResourceInterface
     {
         dynamic ResourceLabel { get; set; }
-    }
-
-    public interface IHaveGranularity : IResourceInterface
-    {
-        dynamic Granularity { get; set; }
     }
 
     public interface IHaveContainerPath : IResourceInterface
@@ -2154,6 +2169,11 @@ namespace Humidifier.Interfaces
         dynamic EntryPoint { get; set; }
     }
 
+    public interface IHaveStreamArn : IResourceInterface
+    {
+        dynamic StreamArn { get; set; }
+    }
+
     public interface IHaveIsResponsible : IResourceInterface
     {
         dynamic IsResponsible { get; set; }
@@ -2172,6 +2192,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInputFormat : IResourceInterface
     {
         dynamic InputFormat { get; set; }
+    }
+
+    public interface IHaveDoubleListOfValues : IResourceInterface
+    {
+        List<double> Values { get; set; }
     }
 
     public interface IHaveCredentialBrokerCredentialProviderTypesClientAuthenticationConfigurationInputClientAuthenticationConfiguration : IResourceInterface
@@ -2244,6 +2269,11 @@ namespace Humidifier.Interfaces
         List<Humidifier.QuickSight.TemplateTypes.FieldSortOptions> CategorySort { get; set; }
     }
 
+    public interface IHaveActionFailurePolicy : IResourceInterface
+    {
+        dynamic ActionFailurePolicy { get; set; }
+    }
+
     public interface IHaveLifecycleConfigArns : IResourceInterface
     {
         dynamic LifecycleConfigArns { get; set; }
@@ -2292,6 +2322,11 @@ namespace Humidifier.Interfaces
     public interface IHaveProfileId : IResourceInterface
     {
         dynamic ProfileId { get; set; }
+    }
+
+    public interface IHaveProviderType : IResourceInterface
+    {
+        dynamic ProviderType { get; set; }
     }
 
     public interface IHavePolicyArn : IResourceInterface
@@ -2374,6 +2409,11 @@ namespace Humidifier.Interfaces
         dynamic ClusterId { get; set; }
     }
 
+    public interface IHaveArchitecture : IResourceInterface
+    {
+        dynamic Architecture { get; set; }
+    }
+
     public interface IHaveSchemaName : IResourceInterface
     {
         dynamic SchemaName { get; set; }
@@ -2392,6 +2432,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDynDicOfAdditionalEncryptionContext : IResourceInterface
     {
         Dictionary<string, dynamic> AdditionalEncryptionContext { get; set; }
+    }
+
+    public interface IHaveDayOfWeek : IResourceInterface
+    {
+        dynamic DayOfWeek { get; set; }
     }
 
     public interface IHaveIndexId : IResourceInterface
@@ -2414,14 +2459,14 @@ namespace Humidifier.Interfaces
         dynamic MaxBitrate { get; set; }
     }
 
+    public interface IHaveMaximumBitrate : IResourceInterface
+    {
+        dynamic MaximumBitrate { get; set; }
+    }
+
     public interface IHaveGlobalNetworkId : IResourceInterface
     {
         dynamic GlobalNetworkId { get; set; }
-    }
-
-    public interface IHaveResourceTypes : IResourceInterface
-    {
-        dynamic ResourceTypes { get; set; }
     }
 
     public interface IHaveDuration : IResourceInterface
@@ -2462,6 +2507,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetUrl : IResourceInterface
     {
         dynamic TargetUrl { get; set; }
+    }
+
+    public interface IHaveBooleanValue : IResourceInterface
+    {
+        dynamic BooleanValue { get; set; }
     }
 
     public interface IHaveRefreshToken : IResourceInterface
@@ -2507,11 +2557,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDoubleValue : IResourceInterface
     {
         dynamic DoubleValue { get; set; }
-    }
-
-    public interface IHaveStreamArn : IResourceInterface
-    {
-        dynamic StreamArn { get; set; }
     }
 
     public interface IHaveKeyPrefix : IResourceInterface
@@ -2624,11 +2669,6 @@ namespace Humidifier.Interfaces
         dynamic SheetId { get; set; }
     }
 
-    public interface IHaveActionFailurePolicy : IResourceInterface
-    {
-        dynamic ActionFailurePolicy { get; set; }
-    }
-
     public interface IHaveRepository : IResourceInterface
     {
         dynamic Repository { get; set; }
@@ -2674,6 +2714,11 @@ namespace Humidifier.Interfaces
         dynamic Frequency { get; set; }
     }
 
+    public interface IHaveActionName : IResourceInterface
+    {
+        dynamic ActionName { get; set; }
+    }
+
     public interface IHaveMetadata : IResourceInterface
     {
         dynamic Metadata { get; set; }
@@ -2689,14 +2734,14 @@ namespace Humidifier.Interfaces
         dynamic EncryptionKey { get; set; }
     }
 
-    public interface IHaveProviderType : IResourceInterface
-    {
-        dynamic ProviderType { get; set; }
-    }
-
     public interface IHaveProvider : IResourceInterface
     {
         dynamic Provider { get; set; }
+    }
+
+    public interface IHaveVersionDescription : IResourceInterface
+    {
+        dynamic VersionDescription { get; set; }
     }
 
     public interface IHaveNodeType : IResourceInterface
@@ -2754,11 +2799,6 @@ namespace Humidifier.Interfaces
         dynamic Ipv6AddressCount { get; set; }
     }
 
-    public interface IHaveCidrBlock : IResourceInterface
-    {
-        dynamic CidrBlock { get; set; }
-    }
-
     public interface IHaveDestinationPort : IResourceInterface
     {
         dynamic DestinationPort { get; set; }
@@ -2769,11 +2809,6 @@ namespace Humidifier.Interfaces
         dynamic VolumeId { get; set; }
     }
 
-    public interface IHaveArchitecture : IResourceInterface
-    {
-        dynamic Architecture { get; set; }
-    }
-
     public interface IHaveUserId : IResourceInterface
     {
         dynamic UserId { get; set; }
@@ -2782,11 +2817,6 @@ namespace Humidifier.Interfaces
     public interface IHaveComponentName : IResourceInterface
     {
         dynamic ComponentName { get; set; }
-    }
-
-    public interface IHaveDayOfWeek : IResourceInterface
-    {
-        dynamic DayOfWeek { get; set; }
     }
 
     public interface IHaveProjectId : IResourceInterface
@@ -2819,9 +2849,9 @@ namespace Humidifier.Interfaces
         dynamic LogType { get; set; }
     }
 
-    public interface IHaveMaximumBitrate : IResourceInterface
+    public interface IHaveTopicName : IResourceInterface
     {
-        dynamic MaximumBitrate { get; set; }
+        dynamic TopicName { get; set; }
     }
 
     public interface IHaveCapacity : IResourceInterface
@@ -2894,11 +2924,6 @@ namespace Humidifier.Interfaces
         dynamic Revision { get; set; }
     }
 
-    public interface IHaveBooleanValue : IResourceInterface
-    {
-        dynamic BooleanValue { get; set; }
-    }
-
     public interface IHaveAppFlowFlowTypesErrorHandlingConfigErrorHandlingConfig : IResourceInterface
     {
         Humidifier.AppFlow.FlowTypes.ErrorHandlingConfig ErrorHandlingConfig { get; set; }
@@ -2929,9 +2954,19 @@ namespace Humidifier.Interfaces
         dynamic AppendToPrompt { get; set; }
     }
 
+    public interface IHaveResolution : IResourceInterface
+    {
+        dynamic Resolution { get; set; }
+    }
+
     public interface IHaveBorderColor : IResourceInterface
     {
         dynamic BorderColor { get; set; }
+    }
+
+    public interface IHaveNegate : IResourceInterface
+    {
+        dynamic Negate { get; set; }
     }
 
     public interface IHaveExclude : IResourceInterface
@@ -2954,6 +2989,11 @@ namespace Humidifier.Interfaces
         dynamic FilterType { get; set; }
     }
 
+    public interface IHaveIntervalUnit : IResourceInterface
+    {
+        dynamic IntervalUnit { get; set; }
+    }
+
     public interface IHaveDestinationAddress : IResourceInterface
     {
         dynamic DestinationAddress { get; set; }
@@ -2962,6 +3002,11 @@ namespace Humidifier.Interfaces
     public interface IHaveCapacityProvider : IResourceInterface
     {
         dynamic CapacityProvider { get; set; }
+    }
+
+    public interface IHaveFunctionArn : IResourceInterface
+    {
+        dynamic FunctionArn { get; set; }
     }
 
     public interface IHaveDestinationPath : IResourceInterface
@@ -2984,6 +3029,11 @@ namespace Humidifier.Interfaces
         dynamic MinimumLatencyMilliseconds { get; set; }
     }
 
+    public interface IHaveProfile : IResourceInterface
+    {
+        dynamic Profile { get; set; }
+    }
+
     public interface IHaveFontColor : IResourceInterface
     {
         dynamic FontColor { get; set; }
@@ -2992,6 +3042,16 @@ namespace Humidifier.Interfaces
     public interface IHaveManifestWindowSeconds : IResourceInterface
     {
         dynamic ManifestWindowSeconds { get; set; }
+    }
+
+    public interface IHaveDynDicOfOutput : IResourceInterface
+    {
+        Dictionary<string, dynamic> Output { get; set; }
+    }
+
+    public interface IHaveAll : IResourceInterface
+    {
+        dynamic All { get; set; }
     }
 
     public interface IHaveBorderRadius : IResourceInterface
@@ -3074,6 +3134,11 @@ namespace Humidifier.Interfaces
         dynamic TextTransformation { get; set; }
     }
 
+    public interface IHaveSigningAlgorithm : IResourceInterface
+    {
+        dynamic SigningAlgorithm { get; set; }
+    }
+
     public interface IHaveCertificateChain : IResourceInterface
     {
         dynamic CertificateChain { get; set; }
@@ -3129,9 +3194,9 @@ namespace Humidifier.Interfaces
         dynamic S3Prefix { get; set; }
     }
 
-    public interface IHaveActionName : IResourceInterface
+    public interface IHaveAliasName : IResourceInterface
     {
-        dynamic ActionName { get; set; }
+        dynamic AliasName { get; set; }
     }
 
     public interface IHaveTeamId : IResourceInterface
@@ -3149,11 +3214,6 @@ namespace Humidifier.Interfaces
         dynamic ConnectionArn { get; set; }
     }
 
-    public interface IHaveTimeoutInMinutes : IResourceInterface
-    {
-        dynamic TimeoutInMinutes { get; set; }
-    }
-
     public interface IHaveEvaluationPeriods : IResourceInterface
     {
         dynamic EvaluationPeriods { get; set; }
@@ -3162,6 +3222,11 @@ namespace Humidifier.Interfaces
     public interface IHaveComputeType : IResourceInterface
     {
         dynamic ComputeType { get; set; }
+    }
+
+    public interface IHaveProviderName : IResourceInterface
+    {
+        dynamic ProviderName { get; set; }
     }
 
     public interface IHaveValueType : IResourceInterface
@@ -3177,11 +3242,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCountryCode : IResourceInterface
     {
         dynamic CountryCode { get; set; }
-    }
-
-    public interface IHaveVersionDescription : IResourceInterface
-    {
-        dynamic VersionDescription { get; set; }
     }
 
     public interface IHaveServiceAccessRoleArn : IResourceInterface
@@ -3209,9 +3269,9 @@ namespace Humidifier.Interfaces
         dynamic GroupIdentifier { get; set; }
     }
 
-    public interface IHaveTemplateType : IResourceInterface
+    public interface IHaveIdentityCenterInstanceArn : IResourceInterface
     {
-        dynamic TemplateType { get; set; }
+        dynamic IdentityCenterInstanceArn { get; set; }
     }
 
     public interface IHaveAgentSpaceId : IResourceInterface
@@ -3259,6 +3319,11 @@ namespace Humidifier.Interfaces
         dynamic SecondaryPrivateIpAddressCount { get; set; }
     }
 
+    public interface IHaveCidrBlock : IResourceInterface
+    {
+        dynamic CidrBlock { get; set; }
+    }
+
     public interface IHaveTransitGatewayAttachmentId : IResourceInterface
     {
         dynamic TransitGatewayAttachmentId { get; set; }
@@ -3294,11 +3359,6 @@ namespace Humidifier.Interfaces
         dynamic S3Location { get; set; }
     }
 
-    public interface IHaveTopicName : IResourceInterface
-    {
-        dynamic TopicName { get; set; }
-    }
-
     public interface IHaveVpcInterfaceName : IResourceInterface
     {
         dynamic VpcInterfaceName { get; set; }
@@ -3314,9 +3374,19 @@ namespace Humidifier.Interfaces
         dynamic ConnectorArn { get; set; }
     }
 
+    public interface IHaveKeyArn : IResourceInterface
+    {
+        dynamic KeyArn { get; set; }
+    }
+
     public interface IHaveDatasetGroupArn : IResourceInterface
     {
         dynamic DatasetGroupArn { get; set; }
+    }
+
+    public interface IHaveConfigurationSetName : IResourceInterface
+    {
+        dynamic ConfigurationSetName { get; set; }
     }
 
     public interface IHaveKMSKeyArn : IResourceInterface
@@ -3332,6 +3402,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDiscoveryUrl : IResourceInterface
     {
         dynamic DiscoveryUrl { get; set; }
+    }
+
+    public interface IHaveBucketOwnerAccountId : IResourceInterface
+    {
+        dynamic BucketOwnerAccountId { get; set; }
     }
 
     public interface IHaveOrientation : IResourceInterface
@@ -3404,19 +3479,14 @@ namespace Humidifier.Interfaces
         dynamic InvocationType { get; set; }
     }
 
-    public interface IHaveResolution : IResourceInterface
-    {
-        dynamic Resolution { get; set; }
-    }
-
     public interface IHaveOverride : IResourceInterface
     {
         dynamic Override { get; set; }
     }
 
-    public interface IHaveIntervalUnit : IResourceInterface
+    public interface IHaveRefId : IResourceInterface
     {
-        dynamic IntervalUnit { get; set; }
+        dynamic RefId { get; set; }
     }
 
     public interface IHaveMaxFileSize : IResourceInterface
@@ -3439,11 +3509,6 @@ namespace Humidifier.Interfaces
         dynamic LongValue { get; set; }
     }
 
-    public interface IHaveFunctionArn : IResourceInterface
-    {
-        dynamic FunctionArn { get; set; }
-    }
-
     public interface IHaveDays : IResourceInterface
     {
         dynamic Days { get; set; }
@@ -3457,11 +3522,6 @@ namespace Humidifier.Interfaces
     public interface IHaveEncryptionKeyType : IResourceInterface
     {
         dynamic EncryptionKeyType { get; set; }
-    }
-
-    public interface IHaveProfile : IResourceInterface
-    {
-        dynamic Profile { get; set; }
     }
 
     public interface IHaveFontFamily : IResourceInterface
@@ -3539,16 +3599,6 @@ namespace Humidifier.Interfaces
         dynamic ProbabilityAttribute { get; set; }
     }
 
-    public interface IHaveAll : IResourceInterface
-    {
-        dynamic All { get; set; }
-    }
-
-    public interface IHaveSigningAlgorithm : IResourceInterface
-    {
-        dynamic SigningAlgorithm { get; set; }
-    }
-
     public interface IHavePlatform : IResourceInterface
     {
         dynamic Platform { get; set; }
@@ -3562,6 +3612,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSecurityPolicy : IResourceInterface
     {
         dynamic SecurityPolicy { get; set; }
+    }
+
+    public interface IHaveIntegrationType : IResourceInterface
+    {
+        dynamic IntegrationType { get; set; }
     }
 
     public interface IHaveMeshOwner : IResourceInterface
@@ -3632,11 +3687,6 @@ namespace Humidifier.Interfaces
     public interface IHaveIdentityPoolId : IResourceInterface
     {
         dynamic IdentityPoolId { get; set; }
-    }
-
-    public interface IHaveProviderName : IResourceInterface
-    {
-        dynamic ProviderName { get; set; }
     }
 
     public interface IHaveVersionName : IResourceInterface
@@ -3734,6 +3784,11 @@ namespace Humidifier.Interfaces
         dynamic InstanceTypes { get; set; }
     }
 
+    public interface IHaveScheme : IResourceInterface
+    {
+        dynamic Scheme { get; set; }
+    }
+
     public interface IHaveEffect : IResourceInterface
     {
         dynamic Effect { get; set; }
@@ -3762,6 +3817,11 @@ namespace Humidifier.Interfaces
     public interface IHaveProfileName : IResourceInterface
     {
         dynamic ProfileName { get; set; }
+    }
+
+    public interface IHaveIdentityStoreId : IResourceInterface
+    {
+        dynamic IdentityStoreId { get; set; }
     }
 
     public interface IHaveProtocols : IResourceInterface
@@ -3824,19 +3884,9 @@ namespace Humidifier.Interfaces
         dynamic Notes { get; set; }
     }
 
-    public interface IHaveKeyArn : IResourceInterface
-    {
-        dynamic KeyArn { get; set; }
-    }
-
     public interface IHaveSchemaArn : IResourceInterface
     {
         dynamic SchemaArn { get; set; }
-    }
-
-    public interface IHaveConfigurationSetName : IResourceInterface
-    {
-        dynamic ConfigurationSetName { get; set; }
     }
 
     public interface IHaveFolderArns : IResourceInterface
@@ -3874,6 +3924,11 @@ namespace Humidifier.Interfaces
         dynamic BlockPublicPolicy { get; set; }
     }
 
+    public interface IHaveConfigurationType : IResourceInterface
+    {
+        dynamic ConfigurationType { get; set; }
+    }
+
     public interface IHaveNetworkName : IResourceInterface
     {
         dynamic NetworkName { get; set; }
@@ -3897,11 +3952,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAllowedScopes : IResourceInterface
     {
         dynamic AllowedScopes { get; set; }
-    }
-
-    public interface IHaveBucketOwnerAccountId : IResourceInterface
-    {
-        dynamic BucketOwnerAccountId { get; set; }
     }
 
     public interface IHaveRootDirectory : IResourceInterface
@@ -4014,11 +4064,6 @@ namespace Humidifier.Interfaces
         dynamic ParticipantRole { get; set; }
     }
 
-    public interface IHaveNegate : IResourceInterface
-    {
-        dynamic Negate { get; set; }
-    }
-
     public interface IHaveScore : IResourceInterface
     {
         dynamic Score { get; set; }
@@ -4042,16 +4087,6 @@ namespace Humidifier.Interfaces
     public interface IHaveObjectVersion : IResourceInterface
     {
         dynamic ObjectVersion { get; set; }
-    }
-
-    public interface IHaveDoubleListOfValues : IResourceInterface
-    {
-        List<double> Values { get; set; }
-    }
-
-    public interface IHaveRefId : IResourceInterface
-    {
-        dynamic RefId { get; set; }
     }
 
     public interface IHaveDefault : IResourceInterface
@@ -4172,11 +4207,6 @@ namespace Humidifier.Interfaces
     public interface IHaveSegmentName : IResourceInterface
     {
         dynamic SegmentName { get; set; }
-    }
-
-    public interface IHaveDynDicOfOutput : IResourceInterface
-    {
-        Dictionary<string, dynamic> Output { get; set; }
     }
 
     public interface IHaveArcThickness : IResourceInterface
@@ -4499,11 +4529,6 @@ namespace Humidifier.Interfaces
         dynamic ConnectionId { get; set; }
     }
 
-    public interface IHaveIntegrationType : IResourceInterface
-    {
-        dynamic IntegrationType { get; set; }
-    }
-
     public interface IHaveIntegrationId : IResourceInterface
     {
         dynamic IntegrationId { get; set; }
@@ -4567,6 +4592,11 @@ namespace Humidifier.Interfaces
     public interface IHavePoolName : IResourceInterface
     {
         dynamic PoolName { get; set; }
+    }
+
+    public interface IHaveSettings : IResourceInterface
+    {
+        dynamic Settings { get; set; }
     }
 
     public interface IHaveStackId : IResourceInterface
@@ -4659,11 +4689,6 @@ namespace Humidifier.Interfaces
         dynamic QueueId { get; set; }
     }
 
-    public interface IHaveIdentityCenterInstanceArn : IResourceInterface
-    {
-        dynamic IdentityCenterInstanceArn { get; set; }
-    }
-
     public interface IHaveServiceId : IResourceInterface
     {
         dynamic ServiceId { get; set; }
@@ -4744,11 +4769,6 @@ namespace Humidifier.Interfaces
         dynamic SnapshotRetentionLimit { get; set; }
     }
 
-    public interface IHaveScheme : IResourceInterface
-    {
-        dynamic Scheme { get; set; }
-    }
-
     public interface IHaveLoadBalancerName : IResourceInterface
     {
         dynamic LoadBalancerName { get; set; }
@@ -4814,14 +4834,14 @@ namespace Humidifier.Interfaces
         dynamic Users { get; set; }
     }
 
+    public interface IHavePreset : IResourceInterface
+    {
+        dynamic Preset { get; set; }
+    }
+
     public interface IHaveChannelArn : IResourceInterface
     {
         dynamic ChannelArn { get; set; }
-    }
-
-    public interface IHaveIdentityStoreId : IResourceInterface
-    {
-        dynamic IdentityStoreId { get; set; }
     }
 
     public interface IHaveMetricType : IResourceInterface
@@ -4864,6 +4884,11 @@ namespace Humidifier.Interfaces
         dynamic TemplateDescription { get; set; }
     }
 
+    public interface IHaveRetentionPeriodInDays : IResourceInterface
+    {
+        dynamic RetentionPeriodInDays { get; set; }
+    }
+
     public interface IHaveShape : IResourceInterface
     {
         dynamic Shape { get; set; }
@@ -4887,6 +4912,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultAuthenticationMethod : IResourceInterface
     {
         dynamic DefaultAuthenticationMethod { get; set; }
+    }
+
+    public interface IHaveSegmentId : IResourceInterface
+    {
+        dynamic SegmentId { get; set; }
     }
 
     public interface IHaveLayout : IResourceInterface
@@ -4932,11 +4962,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAlgorithmName : IResourceInterface
     {
         dynamic AlgorithmName { get; set; }
-    }
-
-    public interface IHaveConfigurationType : IResourceInterface
-    {
-        dynamic ConfigurationType { get; set; }
     }
 
     public interface IHaveActive : IResourceInterface
@@ -5139,6 +5164,11 @@ namespace Humidifier.Interfaces
         dynamic HttpEndpoint { get; set; }
     }
 
+    public interface IHaveRequirement : IResourceInterface
+    {
+        dynamic Requirement { get; set; }
+    }
+
     public interface IHaveBCMDashboardTypesDateTimeRangeTimeRange : IResourceInterface
     {
         Humidifier.BCM.DashboardTypes.DateTimeRange TimeRange { get; set; }
@@ -5214,6 +5244,11 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.MemoryTypes.RecordExpirySpecification RecordExpirySpecification { get; set; }
     }
 
+    public interface IHaveClientAuthenticationMethod : IResourceInterface
+    {
+        dynamic ClientAuthenticationMethod { get; set; }
+    }
+
     public interface IHaveReadCapacityUnits : IResourceInterface
     {
         dynamic ReadCapacityUnits { get; set; }
@@ -5247,6 +5282,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTotal : IResourceInterface
     {
         dynamic Total { get; set; }
+    }
+
+    public interface IHaveMetricId : IResourceInterface
+    {
+        dynamic MetricId { get; set; }
     }
 
     public interface IHaveDay : IResourceInterface
@@ -5302,6 +5342,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTopic : IResourceInterface
     {
         dynamic Topic { get; set; }
+    }
+
+    public interface IHaveTimestamp : IResourceInterface
+    {
+        dynamic Timestamp { get; set; }
     }
 
     public interface IHaveReportLevel : IResourceInterface
@@ -5462,6 +5507,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInputLossAction : IResourceInterface
     {
         dynamic InputLossAction { get; set; }
+    }
+
+    public interface IHaveCodec : IResourceInterface
+    {
+        dynamic Codec { get; set; }
     }
 
     public interface IHaveIncludeIframeOnlyStream : IResourceInterface
@@ -5644,6 +5694,11 @@ namespace Humidifier.Interfaces
         dynamic TemplateArn { get; set; }
     }
 
+    public interface IHaveKeyAlgorithm : IResourceInterface
+    {
+        dynamic KeyAlgorithm { get; set; }
+    }
+
     public interface IHaveRetentionInDays : IResourceInterface
     {
         dynamic RetentionInDays { get; set; }
@@ -5774,19 +5829,9 @@ namespace Humidifier.Interfaces
         dynamic StreamViewType { get; set; }
     }
 
-    public interface IHaveAliasName : IResourceInterface
-    {
-        dynamic AliasName { get; set; }
-    }
-
     public interface IHaveAppInstanceArn : IResourceInterface
     {
         dynamic AppInstanceArn { get; set; }
-    }
-
-    public interface IHaveSettings : IResourceInterface
-    {
-        dynamic Settings { get; set; }
     }
 
     public interface IHaveTemplateURL : IResourceInterface
@@ -5817,6 +5862,11 @@ namespace Humidifier.Interfaces
     public interface IHaveRepositoryDescription : IResourceInterface
     {
         dynamic RepositoryDescription { get; set; }
+    }
+
+    public interface IHaveOwnerId : IResourceInterface
+    {
+        dynamic OwnerId { get; set; }
     }
 
     public interface IHaveResourceName : IResourceInterface
@@ -6164,6 +6214,11 @@ namespace Humidifier.Interfaces
         dynamic StatementId { get; set; }
     }
 
+    public interface IHaveRetentionDays : IResourceInterface
+    {
+        dynamic RetentionDays { get; set; }
+    }
+
     public interface IHaveProject : IResourceInterface
     {
         dynamic Project { get; set; }
@@ -6227,11 +6282,6 @@ namespace Humidifier.Interfaces
     public interface IHaveRoleName : IResourceInterface
     {
         dynamic RoleName { get; set; }
-    }
-
-    public interface IHavePreset : IResourceInterface
-    {
-        dynamic Preset { get; set; }
     }
 
     public interface IHaveCertificateMode : IResourceInterface
@@ -6364,6 +6414,11 @@ namespace Humidifier.Interfaces
         dynamic TimeDelaySeconds { get; set; }
     }
 
+    public interface IHaveAudiences : IResourceInterface
+    {
+        dynamic Audiences { get; set; }
+    }
+
     public interface IHaveGraphIdentifier : IResourceInterface
     {
         dynamic GraphIdentifier { get; set; }
@@ -6387,6 +6442,16 @@ namespace Humidifier.Interfaces
     public interface IHaveVpcArn : IResourceInterface
     {
         dynamic VpcArn { get; set; }
+    }
+
+    public interface IHaveLicenseModel : IResourceInterface
+    {
+        dynamic LicenseModel { get; set; }
+    }
+
+    public interface IHaveOdbNetworkId : IResourceInterface
+    {
+        dynamic OdbNetworkId { get; set; }
     }
 
     public interface IHaveReferenceArn : IResourceInterface
@@ -6477,11 +6542,6 @@ namespace Humidifier.Interfaces
     public interface IHaveConfidenceThreshold : IResourceInterface
     {
         dynamic ConfidenceThreshold { get; set; }
-    }
-
-    public interface IHaveIpv4Address : IResourceInterface
-    {
-        dynamic Ipv4Address { get; set; }
     }
 
     public interface IHaveSecurityGroupId : IResourceInterface
@@ -6684,6 +6744,11 @@ namespace Humidifier.Interfaces
         dynamic OrganizationalUnitDistinguishedName { get; set; }
     }
 
+    public interface IHaveScriptLocation : IResourceInterface
+    {
+        dynamic ScriptLocation { get; set; }
+    }
+
     public interface IHaveScaleOutCooldown : IResourceInterface
     {
         dynamic ScaleOutCooldown { get; set; }
@@ -6714,11 +6779,6 @@ namespace Humidifier.Interfaces
         dynamic MaxLength { get; set; }
     }
 
-    public interface IHaveRequirement : IResourceInterface
-    {
-        dynamic Requirement { get; set; }
-    }
-
     public interface IHaveListOfBCMDashboardTypesGroupDefinitionGroupBy : IResourceInterface
     {
         List<Humidifier.BCM.DashboardTypes.GroupDefinition> GroupBy { get; set; }
@@ -6732,6 +6792,36 @@ namespace Humidifier.Interfaces
     public interface IHaveBCMDashboardTypesExpressionFilter : IResourceInterface
     {
         Humidifier.BCM.DashboardTypes.Expression Filter { get; set; }
+    }
+
+    public interface IHaveLogBackupFrequencyInMinutes : IResourceInterface
+    {
+        dynamic LogBackupFrequencyInMinutes { get; set; }
+    }
+
+    public interface IHaveFullBackupAfterScheduleExpression : IResourceInterface
+    {
+        dynamic FullBackupAfterScheduleExpression { get; set; }
+    }
+
+    public interface IHaveFullBackupAfterDays : IResourceInterface
+    {
+        dynamic FullBackupAfterDays { get; set; }
+    }
+
+    public interface IHaveScriptPath : IResourceInterface
+    {
+        dynamic ScriptPath { get; set; }
+    }
+
+    public interface IHaveScriptParams : IResourceInterface
+    {
+        dynamic ScriptParams { get; set; }
+    }
+
+    public interface IHaveBackupConsistency : IResourceInterface
+    {
+        dynamic BackupConsistency { get; set; }
     }
 
     public interface IHaveQuantity : IResourceInterface
@@ -6789,6 +6879,11 @@ namespace Humidifier.Interfaces
         dynamic URI { get; set; }
     }
 
+    public interface IHaveSelectionMode : IResourceInterface
+    {
+        dynamic SelectionMode { get; set; }
+    }
+
     public interface IHaveExamples : IResourceInterface
     {
         dynamic Examples { get; set; }
@@ -6827,11 +6922,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDisabled : IResourceInterface
     {
         dynamic Disabled { get; set; }
-    }
-
-    public interface IHaveClientAuthenticationMethod : IResourceInterface
-    {
-        dynamic ClientAuthenticationMethod { get; set; }
     }
 
     public interface IHaveResult : IResourceInterface
@@ -6959,6 +7049,26 @@ namespace Humidifier.Interfaces
         dynamic TestS3Uri { get; set; }
     }
 
+    public interface IHaveConnectAnalyticsDashboardTypesStringConditionStringCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.StringCondition StringCondition { get; set; }
+    }
+
+    public interface IHaveDisplayProperties : IResourceInterface
+    {
+        dynamic DisplayProperties { get; set; }
+    }
+
+    public interface IHaveMetricAlias : IResourceInterface
+    {
+        dynamic MetricAlias { get; set; }
+    }
+
+    public interface IHaveFilterKeyType : IResourceInterface
+    {
+        dynamic FilterKeyType { get; set; }
+    }
+
     public interface IHaveConnectEvaluationFormTypesEvaluationFormQuestionAutomationAnswerSourceAnswerSource : IResourceInterface
     {
         Humidifier.Connect.EvaluationFormTypes.EvaluationFormQuestionAutomationAnswerSource AnswerSource { get; set; }
@@ -6967,6 +7077,11 @@ namespace Humidifier.Interfaces
     public interface IHaveMinutes : IResourceInterface
     {
         dynamic Minutes { get; set; }
+    }
+
+    public interface IHaveInputName : IResourceInterface
+    {
+        dynamic InputName { get; set; }
     }
 
     public interface IHaveAgentlessConfig : IResourceInterface
@@ -7017,6 +7132,11 @@ namespace Humidifier.Interfaces
     public interface IHaveHostName : IResourceInterface
     {
         dynamic HostName { get; set; }
+    }
+
+    public interface IHaveSubscriptionId : IResourceInterface
+    {
+        dynamic SubscriptionId { get; set; }
     }
 
     public interface IHaveTokenValue : IResourceInterface
@@ -7334,6 +7454,11 @@ namespace Humidifier.Interfaces
         dynamic RateControlMode { get; set; }
     }
 
+    public interface IHaveStrength : IResourceInterface
+    {
+        dynamic Strength { get; set; }
+    }
+
     public interface IHaveFramerateNumerator : IResourceInterface
     {
         dynamic FramerateNumerator { get; set; }
@@ -7394,11 +7519,6 @@ namespace Humidifier.Interfaces
         dynamic Scte35Pid { get; set; }
     }
 
-    public interface IHaveCodec : IResourceInterface
-    {
-        dynamic Codec { get; set; }
-    }
-
     public interface IHavePageNumber : IResourceInterface
     {
         dynamic PageNumber { get; set; }
@@ -7449,9 +7569,19 @@ namespace Humidifier.Interfaces
         dynamic FeatureName { get; set; }
     }
 
+    public interface IHaveNegated : IResourceInterface
+    {
+        dynamic Negated { get; set; }
+    }
+
     public interface IHaveRuleArn : IResourceInterface
     {
         dynamic RuleArn { get; set; }
+    }
+
+    public interface IHaveCloneType : IResourceInterface
+    {
+        dynamic CloneType { get; set; }
     }
 
     public interface IHaveSubjectKey : IResourceInterface
@@ -7814,11 +7944,6 @@ namespace Humidifier.Interfaces
         Humidifier.WAFv2.WebACLTypes.CustomRequestHandling CustomRequestHandling { get; set; }
     }
 
-    public interface IHaveKeyAlgorithm : IResourceInterface
-    {
-        dynamic KeyAlgorithm { get; set; }
-    }
-
     public interface IHaveRegistryId : IResourceInterface
     {
         dynamic RegistryId { get; set; }
@@ -7829,9 +7954,19 @@ namespace Humidifier.Interfaces
         dynamic EnvironmentRoleArn { get; set; }
     }
 
+    public interface IHaveIntegrationArn : IResourceInterface
+    {
+        dynamic IntegrationArn { get; set; }
+    }
+
     public interface IHaveComponentType : IResourceInterface
     {
         dynamic ComponentType { get; set; }
+    }
+
+    public interface IHaveOverrides : IResourceInterface
+    {
+        dynamic Overrides { get; set; }
     }
 
     public interface IHaveDomainNameArn : IResourceInterface
@@ -8149,11 +8284,6 @@ namespace Humidifier.Interfaces
         dynamic Authentication { get; set; }
     }
 
-    public interface IHaveOwnerId : IResourceInterface
-    {
-        dynamic OwnerId { get; set; }
-    }
-
     public interface IHaveIdentityProviderName : IResourceInterface
     {
         dynamic IdentityProviderName { get; set; }
@@ -8167,6 +8297,16 @@ namespace Humidifier.Interfaces
     public interface IHaveModelKmsKeyId : IResourceInterface
     {
         dynamic ModelKmsKeyId { get; set; }
+    }
+
+    public interface IHaveTemplateVersion : IResourceInterface
+    {
+        dynamic TemplateVersion { get; set; }
+    }
+
+    public interface IHaveConnectInstanceId : IResourceInterface
+    {
+        dynamic ConnectInstanceId { get; set; }
     }
 
     public interface IHaveManifest : IResourceInterface
@@ -8199,6 +8339,11 @@ namespace Humidifier.Interfaces
         dynamic AllowMajorVersionUpgrade { get; set; }
     }
 
+    public interface IHaveRecoveryPeriodInDays : IResourceInterface
+    {
+        dynamic RecoveryPeriodInDays { get; set; }
+    }
+
     public interface IHaveAssetType : IResourceInterface
     {
         dynamic AssetType { get; set; }
@@ -8222,6 +8367,11 @@ namespace Humidifier.Interfaces
     public interface IHaveGroupType : IResourceInterface
     {
         dynamic GroupType { get; set; }
+    }
+
+    public interface IHaveUserCreatedDesignationId : IResourceInterface
+    {
+        dynamic UserCreatedDesignationId { get; set; }
     }
 
     public interface IHaveMaxWorkerCount : IResourceInterface
@@ -8299,6 +8449,11 @@ namespace Humidifier.Interfaces
         dynamic ClientVpnEndpointId { get; set; }
     }
 
+    public interface IHaveDnsServers : IResourceInterface
+    {
+        dynamic DnsServers { get; set; }
+    }
+
     public interface IHaveValidFrom : IResourceInterface
     {
         dynamic ValidFrom { get; set; }
@@ -8362,6 +8517,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSpreadLevel : IResourceInterface
     {
         dynamic SpreadLevel { get; set; }
+    }
+
+    public interface IHavePartitionCount : IResourceInterface
+    {
+        dynamic PartitionCount { get; set; }
     }
 
     public interface IHaveDestinationPrefixListId : IResourceInterface
@@ -8554,11 +8714,6 @@ namespace Humidifier.Interfaces
         dynamic WorkflowName { get; set; }
     }
 
-    public interface IHaveRetentionDays : IResourceInterface
-    {
-        dynamic RetentionDays { get; set; }
-    }
-
     public interface IHaveSegment : IResourceInterface
     {
         dynamic Segment { get; set; }
@@ -8679,6 +8834,11 @@ namespace Humidifier.Interfaces
         dynamic MemorySize { get; set; }
     }
 
+    public interface IHaveIsDisabled : IResourceInterface
+    {
+        dynamic IsDisabled { get; set; }
+    }
+
     public interface IHaveSizeInGb : IResourceInterface
     {
         dynamic SizeInGb { get; set; }
@@ -8779,11 +8939,6 @@ namespace Humidifier.Interfaces
         dynamic OriginEndpointName { get; set; }
     }
 
-    public interface IHaveAudiences : IResourceInterface
-    {
-        dynamic Audiences { get; set; }
-    }
-
     public interface IHaveLiveSourceName : IResourceInterface
     {
         dynamic LiveSourceName { get; set; }
@@ -8849,14 +9004,19 @@ namespace Humidifier.Interfaces
         dynamic NotificationConfigurationArn { get; set; }
     }
 
-    public interface IHaveLicenseModel : IResourceInterface
+    public interface IHaveDbName : IResourceInterface
     {
-        dynamic LicenseModel { get; set; }
+        dynamic DbName { get; set; }
     }
 
-    public interface IHaveOdbNetworkId : IResourceInterface
+    public interface IHaveCpuCoreCount : IResourceInterface
     {
-        dynamic OdbNetworkId { get; set; }
+        dynamic CpuCoreCount { get; set; }
+    }
+
+    public interface IHaveComputeCount : IResourceInterface
+    {
+        dynamic ComputeCount { get; set; }
     }
 
     public interface IHaveCustomDomainName : IResourceInterface
@@ -8989,6 +9149,11 @@ namespace Humidifier.Interfaces
         dynamic SnapshotArn { get; set; }
     }
 
+    public interface IHaveSharingEnabled : IResourceInterface
+    {
+        dynamic SharingEnabled { get; set; }
+    }
+
     public interface IHaveTagValue : IResourceInterface
     {
         dynamic TagValue { get; set; }
@@ -9012,6 +9177,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultStorageClass : IResourceInterface
     {
         dynamic DefaultStorageClass { get; set; }
+    }
+
+    public interface IHaveIpv4Address : IResourceInterface
+    {
+        dynamic Ipv4Address { get; set; }
     }
 
     public interface IHaveVectorBucketArn : IResourceInterface
@@ -9077,11 +9247,6 @@ namespace Humidifier.Interfaces
     public interface IHaveModelPackageName : IResourceInterface
     {
         dynamic ModelPackageName { get; set; }
-    }
-
-    public interface IHaveMonitoringScheduleName : IResourceInterface
-    {
-        dynamic MonitoringScheduleName { get; set; }
     }
 
     public interface IHaveMaxPayloadInMB : IResourceInterface
@@ -9274,11 +9439,6 @@ namespace Humidifier.Interfaces
         dynamic SampleSize { get; set; }
     }
 
-    public interface IHaveRetentionPeriodInDays : IResourceInterface
-    {
-        dynamic RetentionPeriodInDays { get; set; }
-    }
-
     public interface IHaveDynDicOfRegionDatabaseClusterArns : IResourceInterface
     {
         Dictionary<string, dynamic> RegionDatabaseClusterArns { get; set; }
@@ -9419,6 +9579,11 @@ namespace Humidifier.Interfaces
         dynamic MaxAge { get; set; }
     }
 
+    public interface IHaveTenantIdentifier : IResourceInterface
+    {
+        dynamic TenantIdentifier { get; set; }
+    }
+
     public interface IHaveRedirectUri : IResourceInterface
     {
         dynamic RedirectUri { get; set; }
@@ -9487,11 +9652,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAppIdClientRegex : IResourceInterface
     {
         dynamic AppIdClientRegex { get; set; }
-    }
-
-    public interface IHaveScriptLocation : IResourceInterface
-    {
-        dynamic ScriptLocation { get; set; }
     }
 
     public interface IHaveListOfApplicationAutoScalingScalingPolicyTypesPredictiveScalingMetricDataQueryMetricDataQueries : IResourceInterface
@@ -9709,11 +9869,6 @@ namespace Humidifier.Interfaces
         dynamic NumberOfResults { get; set; }
     }
 
-    public interface IHaveSelectionMode : IResourceInterface
-    {
-        dynamic SelectionMode { get; set; }
-    }
-
     public interface IHaveLatency : IResourceInterface
     {
         dynamic Latency { get; set; }
@@ -9807,6 +9962,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAllowedAdditionalAnalyses : IResourceInterface
     {
         dynamic AllowedAdditionalAnalyses { get; set; }
+    }
+
+    public interface IHaveAnalysisTemplateArn : IResourceInterface
+    {
+        dynamic AnalysisTemplateArn { get; set; }
     }
 
     public interface IHaveResultFormat : IResourceInterface
@@ -10004,6 +10164,26 @@ namespace Humidifier.Interfaces
         dynamic ResourceTypesScope { get; set; }
     }
 
+    public interface IHaveAWSIdentityArn : IResourceInterface
+    {
+        dynamic AWSIdentityArn { get; set; }
+    }
+
+    public interface IHaveConnectUserArn : IResourceInterface
+    {
+        dynamic ConnectUserArn { get; set; }
+    }
+
+    public interface IHaveMetricFilterKey : IResourceInterface
+    {
+        dynamic MetricFilterKey { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesStringConditionStringCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.StringCondition StringCondition { get; set; }
+    }
+
     public interface IHaveAttributeValue : IResourceInterface
     {
         dynamic AttributeValue { get; set; }
@@ -10089,6 +10269,11 @@ namespace Humidifier.Interfaces
         dynamic EncodingType { get; set; }
     }
 
+    public interface IHaveActionId : IResourceInterface
+    {
+        dynamic ActionId { get; set; }
+    }
+
     public interface IHaveLaunchStatus : IResourceInterface
     {
         dynamic LaunchStatus { get; set; }
@@ -10122,11 +10307,6 @@ namespace Humidifier.Interfaces
     public interface IHaveOperatorAppRoleArn : IResourceInterface
     {
         dynamic OperatorAppRoleArn { get; set; }
-    }
-
-    public interface IHaveSubscriptionId : IResourceInterface
-    {
-        dynamic SubscriptionId { get; set; }
     }
 
     public interface IHaveTools : IResourceInterface
@@ -10302,6 +10482,11 @@ namespace Humidifier.Interfaces
     public interface IHaveRegistryArn : IResourceInterface
     {
         dynamic RegistryArn { get; set; }
+    }
+
+    public interface IHaveRepairAction : IResourceInterface
+    {
+        dynamic RepairAction { get; set; }
     }
 
     public interface IHaveDynDicOfConfigurationProperties : IResourceInterface
@@ -10499,11 +10684,6 @@ namespace Humidifier.Interfaces
         dynamic AuditResults { get; set; }
     }
 
-    public interface IHaveTimestamp : IResourceInterface
-    {
-        dynamic Timestamp { get; set; }
-    }
-
     public interface IHaveTargetIntervalSeconds : IResourceInterface
     {
         dynamic TargetIntervalSeconds { get; set; }
@@ -10544,6 +10724,11 @@ namespace Humidifier.Interfaces
         Humidifier.InspectorV2.CisScanConfigurationTypes.Time StartTime { get; set; }
     }
 
+    public interface IHavestateToken : IResourceInterface
+    {
+        dynamic stateToken { get; set; }
+    }
+
     public interface IHaveAzureRegions : IResourceInterface
     {
         dynamic AzureRegions { get; set; }
@@ -10577,11 +10762,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMetricNamespace : IResourceInterface
     {
         dynamic MetricNamespace { get; set; }
-    }
-
-    public interface IHaveInputName : IResourceInterface
-    {
-        dynamic InputName { get; set; }
     }
 
     public interface IHaveNumberOfDays : IResourceInterface
@@ -10844,11 +11024,6 @@ namespace Humidifier.Interfaces
         dynamic LookAheadRateControl { get; set; }
     }
 
-    public interface IHaveStrength : IResourceInterface
-    {
-        dynamic Strength { get; set; }
-    }
-
     public interface IHaveKlvBehavior : IResourceInterface
     {
         dynamic KlvBehavior { get; set; }
@@ -11044,6 +11219,11 @@ namespace Humidifier.Interfaces
         Humidifier.MediaTailor.FunctionTypes.HttpRequestCacheConfiguration Cache { get; set; }
     }
 
+    public interface IHaveRunCondition : IResourceInterface
+    {
+        dynamic RunCondition { get; set; }
+    }
+
     public interface IHaveAddressDefinition : IResourceInterface
     {
         dynamic AddressDefinition { get; set; }
@@ -11052,6 +11232,11 @@ namespace Humidifier.Interfaces
     public interface IHaveKeyword : IResourceInterface
     {
         dynamic Keyword { get; set; }
+    }
+
+    public interface IHaveSourceAutonomousDatabaseId : IResourceInterface
+    {
+        dynamic SourceAutonomousDatabaseId { get; set; }
     }
 
     public interface IHavevalue : IResourceInterface
@@ -12714,6 +12899,11 @@ namespace Humidifier.Interfaces
         dynamic SearchString { get; set; }
     }
 
+    public interface IHaveIpv6 : IResourceInterface
+    {
+        dynamic Ipv6 { get; set; }
+    }
+
     public interface IHaveDaysAfterInitiation : IResourceInterface
     {
         dynamic DaysAfterInitiation { get; set; }
@@ -12732,6 +12922,11 @@ namespace Humidifier.Interfaces
     public interface IHaveS3BucketTypesNotificationFilterFilter : IResourceInterface
     {
         Humidifier.S3.BucketTypes.NotificationFilter Filter { get; set; }
+    }
+
+    public interface IHavePartitionDateSource : IResourceInterface
+    {
+        dynamic PartitionDateSource { get; set; }
     }
 
     public interface IHaveSSES3 : IResourceInterface
@@ -12802,6 +12997,11 @@ namespace Humidifier.Interfaces
     public interface IHaveProblemType : IResourceInterface
     {
         dynamic ProblemType { get; set; }
+    }
+
+    public interface IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig : IResourceInterface
+    {
+        Humidifier.SageMaker.ClusterTypes.DeploymentConfig DeploymentConfig { get; set; }
     }
 
     public interface IHavePostAnalyticsProcessorSourceUri : IResourceInterface
@@ -12877,11 +13077,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataId : IResourceInterface
     {
         dynamic DataId { get; set; }
-    }
-
-    public interface IHaveNegated : IResourceInterface
-    {
-        dynamic Negated { get; set; }
     }
 
     public interface IHaveWAFv2RuleGroupTypesForwardedIPConfigurationForwardedIPConfig : IResourceInterface
@@ -12994,11 +13189,6 @@ namespace Humidifier.Interfaces
         dynamic EnvironmentRolePermissionMode { get; set; }
     }
 
-    public interface IHaveIntegrationArn : IResourceInterface
-    {
-        dynamic IntegrationArn { get; set; }
-    }
-
     public interface IHaveEnvironmentArn : IResourceInterface
     {
         dynamic EnvironmentArn { get; set; }
@@ -13017,11 +13207,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMapOfAmplifyUIBuilderComponentTypesComponentEventEvents : IResourceInterface
     {
         Dictionary<string, Humidifier.AmplifyUIBuilder.ComponentTypes.ComponentEvent> Events { get; set; }
-    }
-
-    public interface IHaveOverrides : IResourceInterface
-    {
-        dynamic Overrides { get; set; }
     }
 
     public interface IHaveListOfAmplifyUIBuilderComponentTypesComponentChildChildren : IResourceInterface
@@ -13409,6 +13594,16 @@ namespace Humidifier.Interfaces
         dynamic RestoreTestingPlanName { get; set; }
     }
 
+    public interface IHaveEnvironmentType : IResourceInterface
+    {
+        dynamic EnvironmentType { get; set; }
+    }
+
+    public interface IHaveApplianceArn : IResourceInterface
+    {
+        dynamic ApplianceArn { get; set; }
+    }
+
     public interface IHaveBatchJobDefinitionTypesEksPropertiesEksProperties : IResourceInterface
     {
         Humidifier.Batch.JobDefinitionTypes.EksProperties EksProperties { get; set; }
@@ -13492,6 +13687,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreConfigurationBundleTypesVersionCreatedBySourceCreatedBy : IResourceInterface
     {
         Humidifier.BedrockAgentCore.ConfigurationBundleTypes.VersionCreatedBySource CreatedBy { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityTemplateArn : IResourceInterface
+    {
+        dynamic WorkloadIdentityTemplateArn { get; set; }
     }
 
     public interface IHaveTargetVersion : IResourceInterface
@@ -13664,6 +13864,11 @@ namespace Humidifier.Interfaces
         dynamic TypeVersionArn { get; set; }
     }
 
+    public interface IHaveTypeArn : IResourceInterface
+    {
+        dynamic TypeArn { get; set; }
+    }
+
     public interface IHaveSchemaHandlerPackage : IResourceInterface
     {
         dynamic SchemaHandlerPackage { get; set; }
@@ -13704,6 +13909,11 @@ namespace Humidifier.Interfaces
         dynamic TerminationProtectionEnabled { get; set; }
     }
 
+    public interface IHaveMultiRegionEnabled : IResourceInterface
+    {
+        dynamic MultiRegionEnabled { get; set; }
+    }
+
     public interface IHaveListOfCloudWatchAlarmTypesDimensionDimensions : IResourceInterface
     {
         List<Humidifier.CloudWatch.AlarmTypes.Dimension> Dimensions { get; set; }
@@ -13739,14 +13949,14 @@ namespace Humidifier.Interfaces
         dynamic DomainOwner { get; set; }
     }
 
-    public interface IHaveServerType : IResourceInterface
-    {
-        dynamic ServerType { get; set; }
-    }
-
     public interface IHaveHostArn : IResourceInterface
     {
         dynamic HostArn { get; set; }
+    }
+
+    public interface IHaveProviderEndpoint : IResourceInterface
+    {
+        dynamic ProviderEndpoint { get; set; }
     }
 
     public interface IHaveDeploymentConfigName : IResourceInterface
@@ -13824,6 +14034,26 @@ namespace Humidifier.Interfaces
         dynamic ExcludedAccounts { get; set; }
     }
 
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDataSegmentDataSegments : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.DataSegment> DataSegments { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterOptionFilterOptions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.FilterOption> FilterOptions { get; set; }
+    }
+
+    public interface IHavePresentation : IResourceInterface
+    {
+        dynamic Presentation { get; set; }
+    }
+
+    public interface IHaveContactFlowId : IResourceInterface
+    {
+        dynamic ContactFlowId { get; set; }
+    }
+
     public interface IHaveContactFlowModuleId : IResourceInterface
     {
         dynamic ContactFlowModuleId { get; set; }
@@ -13889,14 +14119,19 @@ namespace Humidifier.Interfaces
         Humidifier.DLM.LifecyclePolicyTypes.Exclusions Exclusions { get; set; }
     }
 
-    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetCrossRegionCopyTargets : IResourceInterface
+    public interface IHaveDLMLifecyclePolicyTypesCrossRegionCopyConfigurationCrossRegionCopyConfiguration : IResourceInterface
     {
-        List<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget> CrossRegionCopyTargets { get; set; }
+        Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyConfiguration CrossRegionCopyConfiguration { get; set; }
     }
 
     public interface IHaveRetainInterval : IResourceInterface
     {
         dynamic RetainInterval { get; set; }
+    }
+
+    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetCrossRegionCopyTargets : IResourceInterface
+    {
+        List<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget> CrossRegionCopyTargets { get; set; }
     }
 
     public interface IHaveCertificatePem : IResourceInterface
@@ -13942,6 +14177,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetInstanceTypeRightSizingMethod : IResourceInterface
     {
         dynamic TargetInstanceTypeRightSizingMethod { get; set; }
+    }
+
+    public interface IHaveRecoveryMode : IResourceInterface
+    {
+        dynamic RecoveryMode { get; set; }
     }
 
     public interface IHaveCopyPrivateIp : IResourceInterface
@@ -14289,9 +14529,9 @@ namespace Humidifier.Interfaces
         dynamic ServerCertificateArn { get; set; }
     }
 
-    public interface IHaveDnsServers : IResourceInterface
+    public interface IHaveNtpServers : IResourceInterface
     {
-        dynamic DnsServers { get; set; }
+        dynamic NtpServers { get; set; }
     }
 
     public interface IHaveExcessCapacityTerminationPolicy : IResourceInterface
@@ -14412,11 +14652,6 @@ namespace Humidifier.Interfaces
     public interface IHaveEnaQueueCount : IResourceInterface
     {
         dynamic EnaQueueCount { get; set; }
-    }
-
-    public interface IHavePartitionCount : IResourceInterface
-    {
-        dynamic PartitionCount { get; set; }
     }
 
     public interface IHaveCoreNetworkArn : IResourceInterface
@@ -14949,6 +15184,11 @@ namespace Humidifier.Interfaces
         dynamic ProfileDescription { get; set; }
     }
 
+    public interface IHaveMaxSigninSessionDuration : IResourceInterface
+    {
+        dynamic MaxSigninSessionDuration { get; set; }
+    }
+
     public interface IHavePermissionsBoundary : IResourceInterface
     {
         dynamic PermissionsBoundary { get; set; }
@@ -14957,6 +15197,26 @@ namespace Humidifier.Interfaces
     public interface IHaveSamlMetadataDocument : IResourceInterface
     {
         dynamic SamlMetadataDocument { get; set; }
+    }
+
+    public interface IHaveResourceScope : IResourceInterface
+    {
+        dynamic ResourceScope { get; set; }
+    }
+
+    public interface IHavePathPattern : IResourceInterface
+    {
+        dynamic PathPattern { get; set; }
+    }
+
+    public interface IHaveAttestationPolicy : IResourceInterface
+    {
+        dynamic AttestationPolicy { get; set; }
+    }
+
+    public interface IHavePathPrefix : IResourceInterface
+    {
+        dynamic PathPrefix { get; set; }
     }
 
     public interface IHaveContainerFormat : IResourceInterface
@@ -15199,6 +15459,11 @@ namespace Humidifier.Interfaces
         dynamic Handler { get; set; }
     }
 
+    public interface IHaveLayerName : IResourceInterface
+    {
+        dynamic LayerName { get; set; }
+    }
+
     public interface IHaveLicenseInfo : IResourceInterface
     {
         dynamic LicenseInfo { get; set; }
@@ -15307,6 +15572,16 @@ namespace Humidifier.Interfaces
     public interface IHaveClientSubnets : IResourceInterface
     {
         dynamic ClientSubnets { get; set; }
+    }
+
+    public interface IHaveDagS3Path : IResourceInterface
+    {
+        dynamic DagS3Path { get; set; }
+    }
+
+    public interface IHaveSourceBucketArn : IResourceInterface
+    {
+        dynamic SourceBucketArn { get; set; }
     }
 
     public interface IHaveJobType : IResourceInterface
@@ -15484,6 +15759,16 @@ namespace Humidifier.Interfaces
         dynamic IsSensitiveEventsSubscribed { get; set; }
     }
 
+    public interface IHaveDataStorageSizeInTBs : IResourceInterface
+    {
+        dynamic DataStorageSizeInTBs { get; set; }
+    }
+
+    public interface IHaveOpenMode : IResourceInterface
+    {
+        dynamic OpenMode { get; set; }
+    }
+
     public interface IHaveCloudExadataInfrastructureId : IResourceInterface
     {
         dynamic CloudExadataInfrastructureId { get; set; }
@@ -15497,11 +15782,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMemorySizeInGBs : IResourceInterface
     {
         dynamic MemorySizeInGBs { get; set; }
-    }
-
-    public interface IHaveCpuCoreCount : IResourceInterface
-    {
-        dynamic CpuCoreCount { get; set; }
     }
 
     public interface IHaveSshPublicKeys : IResourceInterface
@@ -15794,6 +16074,11 @@ namespace Humidifier.Interfaces
         dynamic Replace { get; set; }
     }
 
+    public interface IHavePermissionArn : IResourceInterface
+    {
+        dynamic PermissionArn { get; set; }
+    }
+
     public interface IHaveSources : IResourceInterface
     {
         dynamic Sources { get; set; }
@@ -15939,11 +16224,6 @@ namespace Humidifier.Interfaces
         dynamic DefaultIamRoleArn { get; set; }
     }
 
-    public interface IHaveDbName : IResourceInterface
-    {
-        dynamic DbName { get; set; }
-    }
-
     public interface IHaveListOfRedshiftServerlessWorkgroupTypesConfigParameterConfigParameters : IResourceInterface
     {
         List<Humidifier.RedshiftServerless.WorkgroupTypes.ConfigParameter> ConfigParameters { get; set; }
@@ -15972,11 +16252,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataLocationConstraint : IResourceInterface
     {
         dynamic DataLocationConstraint { get; set; }
-    }
-
-    public interface IHaveSharingEnabled : IResourceInterface
-    {
-        dynamic SharingEnabled { get; set; }
     }
 
     public interface IHaveCriticality : IResourceInterface
@@ -16087,6 +16362,16 @@ namespace Humidifier.Interfaces
     public interface IHaveResourcePolicy : IResourceInterface
     {
         dynamic ResourcePolicy { get; set; }
+    }
+
+    public interface IHaveContactListName : IResourceInterface
+    {
+        dynamic ContactListName { get; set; }
+    }
+
+    public interface IHaveFromEmailAddress : IResourceInterface
+    {
+        dynamic FromEmailAddress { get; set; }
     }
 
     public interface IHaveScalingMode : IResourceInterface
@@ -16252,6 +16537,11 @@ namespace Humidifier.Interfaces
     public interface IHaveApprovalDescription : IResourceInterface
     {
         dynamic ApprovalDescription { get; set; }
+    }
+
+    public interface IHaveMonitoringScheduleName : IResourceInterface
+    {
+        dynamic MonitoringScheduleName { get; set; }
     }
 
     public interface IHaveEnableManagedSpotTraining : IResourceInterface
@@ -16782,11 +17072,6 @@ namespace Humidifier.Interfaces
     public interface IHaveNumberValue : IResourceInterface
     {
         dynamic NumberValue { get; set; }
-    }
-
-    public interface IHaveTenantIdentifier : IResourceInterface
-    {
-        dynamic TenantIdentifier { get; set; }
     }
 
     public interface IHaveTenantDisplayName : IResourceInterface
@@ -17369,6 +17654,61 @@ namespace Humidifier.Interfaces
         dynamic Formats { get; set; }
     }
 
+    public interface IHaveSubnetMask : IResourceInterface
+    {
+        dynamic SubnetMask { get; set; }
+    }
+
+    public interface IHaveIsCopyOnlyFull : IResourceInterface
+    {
+        dynamic IsCopyOnlyFull { get; set; }
+    }
+
+    public interface IHaveBackupStreamCount : IResourceInterface
+    {
+        dynamic BackupStreamCount { get; set; }
+    }
+
+    public interface IHaveAllowUnencryptedDataTransfer : IResourceInterface
+    {
+        dynamic AllowUnencryptedDataTransfer { get; set; }
+    }
+
+    public interface IHaveLogRetentionOnHostInHours : IResourceInterface
+    {
+        dynamic LogRetentionOnHostInHours { get; set; }
+    }
+
+    public interface IHaveBackupNodeHostName : IResourceInterface
+    {
+        dynamic BackupNodeHostName { get; set; }
+    }
+
+    public interface IHaveBackupChannelCount : IResourceInterface
+    {
+        dynamic BackupChannelCount { get; set; }
+    }
+
+    public interface IHaveContinueBackupOnScriptFailure : IResourceInterface
+    {
+        dynamic ContinueBackupOnScriptFailure { get; set; }
+    }
+
+    public interface IHaveMinFreeDatastoreSpaceForBackupGB : IResourceInterface
+    {
+        dynamic MinFreeDatastoreSpaceForBackupGB { get; set; }
+    }
+
+    public interface IHaveMinFreeDatastoreSpaceForBackupPercentage : IResourceInterface
+    {
+        dynamic MinFreeDatastoreSpaceForBackupPercentage { get; set; }
+    }
+
+    public interface IHaveMaxConcurrentStreamsPerDatastore : IResourceInterface
+    {
+        dynamic MaxConcurrentStreamsPerDatastore { get; set; }
+    }
+
     public interface IHaveReservationGroupArn : IResourceInterface
     {
         dynamic ReservationGroupArn { get; set; }
@@ -17429,6 +17769,11 @@ namespace Humidifier.Interfaces
         Humidifier.Batch.JobDefinitionTypes.NetworkConfiguration NetworkConfiguration { get; set; }
     }
 
+    public interface IHaveIam : IResourceInterface
+    {
+        dynamic Iam { get; set; }
+    }
+
     public interface IHaveAccessPointId : IResourceInterface
     {
         dynamic AccessPointId { get; set; }
@@ -17462,6 +17807,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBatchJobDefinitionTypesEksSeccompProfileSeccompProfile : IResourceInterface
     {
         Humidifier.Batch.JobDefinitionTypes.EksSeccompProfile SeccompProfile { get; set; }
+    }
+
+    public interface IHaveMedium : IResourceInterface
+    {
+        dynamic Medium { get; set; }
     }
 
     public interface IHaveSharedMemorySize : IResourceInterface
@@ -17764,6 +18114,11 @@ namespace Humidifier.Interfaces
         dynamic CredentialProviderArn { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreEvaluatorTypesPromptCachingConfigurationPromptCachingConfig : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration PromptCachingConfig { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreEvaluatorTypesEvaluatorModelConfigModelConfig : IResourceInterface
     {
         Humidifier.BedrockAgentCore.EvaluatorTypes.EvaluatorModelConfig ModelConfig { get; set; }
@@ -17859,6 +18214,11 @@ namespace Humidifier.Interfaces
         dynamic MessagesCount { get; set; }
     }
 
+    public interface IHaveAgentRuntimeArn : IResourceInterface
+    {
+        dynamic AgentRuntimeArn { get; set; }
+    }
+
     public interface IHaveInputSchema : IResourceInterface
     {
         dynamic InputSchema { get; set; }
@@ -17882,6 +18242,11 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides : IResourceInterface
     {
         List<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.PrivateEndpointOverride> PrivateEndpointOverrides { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenRefreshConfigTokenRefreshConfig : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenRefreshConfig TokenRefreshConfig { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig : IResourceInterface
@@ -18184,11 +18549,6 @@ namespace Humidifier.Interfaces
         dynamic ManageResourcePolicies { get; set; }
     }
 
-    public interface IHaveAnalysisTemplateArn : IResourceInterface
-    {
-        dynamic AnalysisTemplateArn { get; set; }
-    }
-
     public interface IHaveBudget : IResourceInterface
     {
         dynamic Budget { get; set; }
@@ -18484,6 +18844,11 @@ namespace Humidifier.Interfaces
         Humidifier.CodePipeline.PipelineTypes.GitBranchFilterCriteria Branches { get; set; }
     }
 
+    public interface IHaveMatchType : IResourceInterface
+    {
+        dynamic MatchType { get; set; }
+    }
+
     public interface IHaveReplyToEmailAddress : IResourceInterface
     {
         dynamic ReplyToEmailAddress { get; set; }
@@ -18614,6 +18979,11 @@ namespace Humidifier.Interfaces
         dynamic RecordingFrequency { get; set; }
     }
 
+    public interface IHaveClientIdentifier : IResourceInterface
+    {
+        dynamic ClientIdentifier { get; set; }
+    }
+
     public interface IHaveWorkloadIdentityPoolProvider : IResourceInterface
     {
         dynamic WorkloadIdentityPoolProvider { get; set; }
@@ -18629,6 +18999,51 @@ namespace Humidifier.Interfaces
         dynamic OrganizationConfigRuleTriggerTypes { get; set; }
     }
 
+    public interface IHaveConnectAnalyticsDashboardTypesBooleanConditionBooleanCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.BooleanCondition BooleanCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesNumberConditionNumberCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.NumberCondition NumberCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesFilterCriteriaFilters : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria Filters { get; set; }
+    }
+
+    public interface IHaveDefaultResourceType : IResourceInterface
+    {
+        dynamic DefaultResourceType { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesSortOrderSortOrder : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.SortOrder SortOrder { get; set; }
+    }
+
+    public interface IHaveMetricExpression : IResourceInterface
+    {
+        dynamic MetricExpression { get; set; }
+    }
+
+    public interface IHaveDropLastGrouping : IResourceInterface
+    {
+        dynamic DropLastGrouping { get; set; }
+    }
+
+    public interface IHaveMetricFilterValues : IResourceInterface
+    {
+        dynamic MetricFilterValues { get; set; }
+    }
+
+    public interface IHaveThresholdValue : IResourceInterface
+    {
+        dynamic ThresholdValue { get; set; }
+    }
+
     public interface IHaveDataTable : IResourceInterface
     {
         dynamic DataTable { get; set; }
@@ -18642,6 +19057,11 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectEvaluationFormTypesEvaluationFormSectionSection : IResourceInterface
     {
         Humidifier.Connect.EvaluationFormTypes.EvaluationFormSection Section { get; set; }
+    }
+
+    public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementConditionCondition : IResourceInterface
+    {
+        Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementCondition Condition { get; set; }
     }
 
     public interface IHaveIsExcludedFromScoring : IResourceInterface
@@ -19014,11 +19434,6 @@ namespace Humidifier.Interfaces
         dynamic DateFormat { get; set; }
     }
 
-    public interface IHaveActionId : IResourceInterface
-    {
-        dynamic ActionId { get; set; }
-    }
-
     public interface IHaveSourceServerID : IResourceInterface
     {
         dynamic SourceServerID { get; set; }
@@ -19077,6 +19492,11 @@ namespace Humidifier.Interfaces
     public interface IHaveRamBytes : IResourceInterface
     {
         dynamic RamBytes { get; set; }
+    }
+
+    public interface IHaveSeconds : IResourceInterface
+    {
+        dynamic Seconds { get; set; }
     }
 
     public interface IHaveHeaderRow : IResourceInterface
@@ -19269,6 +19689,11 @@ namespace Humidifier.Interfaces
         List<Humidifier.DataZone.DataSourceTypes.RelationalFilterConfiguration> RelationalFilterConfigurations { get; set; }
     }
 
+    public interface IHaveEnvironmentBlueprintId : IResourceInterface
+    {
+        dynamic EnvironmentBlueprintId { get; set; }
+    }
+
     public interface IHaveStandbyWorkerCount : IResourceInterface
     {
         dynamic StandbyWorkerCount { get; set; }
@@ -19317,6 +19742,11 @@ namespace Humidifier.Interfaces
     public interface IHaveThroughputMiB : IResourceInterface
     {
         dynamic ThroughputMiB { get; set; }
+    }
+
+    public interface IHaveRootPrefix : IResourceInterface
+    {
+        dynamic RootPrefix { get; set; }
     }
 
     public interface IHaveRenderingTaskBuffer : IResourceInterface
@@ -19427,11 +19857,6 @@ namespace Humidifier.Interfaces
     public interface IHaveApproximateCreationDateTimePrecision : IResourceInterface
     {
         dynamic ApproximateCreationDateTimePrecision { get; set; }
-    }
-
-    public interface IHaveRecoveryPeriodInDays : IResourceInterface
-    {
-        dynamic RecoveryPeriodInDays { get; set; }
     }
 
     public interface IHaveProjectionType : IResourceInterface
@@ -19717,11 +20142,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAttachmentId : IResourceInterface
     {
         dynamic AttachmentId { get; set; }
-    }
-
-    public interface IHaveAssociationId : IResourceInterface
-    {
-        dynamic AssociationId { get; set; }
     }
 
     public interface IHaveEC2SpotFleetTypesInstanceRequirementsRequestInstanceRequirements : IResourceInterface
@@ -20034,16 +20454,6 @@ namespace Humidifier.Interfaces
         dynamic InternalUserDatabaseEnabled { get; set; }
     }
 
-    public interface IHaveCustomEndpoint : IResourceInterface
-    {
-        dynamic CustomEndpoint { get; set; }
-    }
-
-    public interface IHaveCustomEndpointCertificateArn : IResourceInterface
-    {
-        dynamic CustomEndpointCertificateArn { get; set; }
-    }
-
     public interface IHaveCustomEndpointEnabled : IResourceInterface
     {
         dynamic CustomEndpointEnabled { get; set; }
@@ -20052,6 +20462,16 @@ namespace Humidifier.Interfaces
     public interface IHaveEnforceHTTPS : IResourceInterface
     {
         dynamic EnforceHTTPS { get; set; }
+    }
+
+    public interface IHaveCustomEndpointCertificateArn : IResourceInterface
+    {
+        dynamic CustomEndpointCertificateArn { get; set; }
+    }
+
+    public interface IHaveCustomEndpoint : IResourceInterface
+    {
+        dynamic CustomEndpoint { get; set; }
     }
 
     public interface IHaveTLSSecurityPolicy : IResourceInterface
@@ -20064,19 +20484,9 @@ namespace Humidifier.Interfaces
         dynamic EBSEnabled { get; set; }
     }
 
-    public interface IHaveDedicatedMasterCount : IResourceInterface
+    public interface IHaveWarmEnabled : IResourceInterface
     {
-        dynamic DedicatedMasterCount { get; set; }
-    }
-
-    public interface IHaveDedicatedMasterEnabled : IResourceInterface
-    {
-        dynamic DedicatedMasterEnabled { get; set; }
-    }
-
-    public interface IHaveDedicatedMasterType : IResourceInterface
-    {
-        dynamic DedicatedMasterType { get; set; }
+        dynamic WarmEnabled { get; set; }
     }
 
     public interface IHaveWarmCount : IResourceInterface
@@ -20084,9 +20494,14 @@ namespace Humidifier.Interfaces
         dynamic WarmCount { get; set; }
     }
 
-    public interface IHaveWarmEnabled : IResourceInterface
+    public interface IHaveDedicatedMasterEnabled : IResourceInterface
     {
-        dynamic WarmEnabled { get; set; }
+        dynamic DedicatedMasterEnabled { get; set; }
+    }
+
+    public interface IHaveDedicatedMasterCount : IResourceInterface
+    {
+        dynamic DedicatedMasterCount { get; set; }
     }
 
     public interface IHaveWarmType : IResourceInterface
@@ -20097,6 +20512,11 @@ namespace Humidifier.Interfaces
     public interface IHaveZoneAwarenessEnabled : IResourceInterface
     {
         dynamic ZoneAwarenessEnabled { get; set; }
+    }
+
+    public interface IHaveDedicatedMasterType : IResourceInterface
+    {
+        dynamic DedicatedMasterType { get; set; }
     }
 
     public interface IHaveMasterUserARN : IResourceInterface
@@ -20202,6 +20622,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSplitWeight : IResourceInterface
     {
         dynamic SplitWeight { get; set; }
+    }
+
+    public interface IHaveStartAfter : IResourceInterface
+    {
+        dynamic StartAfter { get; set; }
     }
 
     public interface IHaveFirewallDeploymentModel : IResourceInterface
@@ -20649,6 +21074,36 @@ namespace Humidifier.Interfaces
         Humidifier.GroundStation.DataflowEndpointGroupV2Types.UplinkDataflowDetails DataflowDetails { get; set; }
     }
 
+    public interface IHaveSubjectTypeSourceKey : IResourceInterface
+    {
+        dynamic SubjectTypeSourceKey { get; set; }
+    }
+
+    public interface IHaveSubjectTypeValue : IResourceInterface
+    {
+        dynamic SubjectTypeValue { get; set; }
+    }
+
+    public interface IHaveSubjectSourceKey : IResourceInterface
+    {
+        dynamic SubjectSourceKey { get; set; }
+    }
+
+    public interface IHaveSourceKey : IResourceInterface
+    {
+        dynamic SourceKey { get; set; }
+    }
+
+    public interface IHaveTargetKey : IResourceInterface
+    {
+        dynamic TargetKey { get; set; }
+    }
+
+    public interface IHaveJwksUri : IResourceInterface
+    {
+        dynamic JwksUri { get; set; }
+    }
+
     public interface IHaveTargetSegmentDurationSeconds : IResourceInterface
     {
         dynamic TargetSegmentDurationSeconds { get; set; }
@@ -20742,6 +21197,26 @@ namespace Humidifier.Interfaces
     public interface IHaveIsPublic : IResourceInterface
     {
         dynamic IsPublic { get; set; }
+    }
+
+    public interface IHaveinstanceUrl : IResourceInterface
+    {
+        dynamic instanceUrl { get; set; }
+    }
+
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesCodeSecurityIntegrationVpcConfigurationvpcConfiguration : IResourceInterface
+    {
+        Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CodeSecurityIntegrationVpcConfiguration vpcConfiguration { get; set; }
+    }
+
+    public interface IHavecode : IResourceInterface
+    {
+        dynamic code { get; set; }
+    }
+
+    public interface IHaveinstallationId : IResourceInterface
+    {
+        dynamic installationId { get; set; }
     }
 
     public interface IHaveAwsConfigConnectorArn : IResourceInterface
@@ -21074,6 +21549,11 @@ namespace Humidifier.Interfaces
         dynamic BlockSizeBytes { get; set; }
     }
 
+    public interface IHaveTableWildcard : IResourceInterface
+    {
+        dynamic TableWildcard { get; set; }
+    }
+
     public interface IHaveProvisionedConcurrentExecutions : IResourceInterface
     {
         dynamic ProvisionedConcurrentExecutions { get; set; }
@@ -21304,11 +21784,6 @@ namespace Humidifier.Interfaces
         List<Humidifier.LicenseManager.LicenseAssetRuleSetTypes.MatchingRuleStatement> MatchingRuleStatements { get; set; }
     }
 
-    public interface IHaveHealthStatus : IResourceInterface
-    {
-        dynamic HealthStatus { get; set; }
-    }
-
     public interface IHaveVariable : IResourceInterface
     {
         dynamic Variable { get; set; }
@@ -21382,6 +21857,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEnabledInBroker : IResourceInterface
     {
         dynamic EnabledInBroker { get; set; }
+    }
+
+    public interface IHaveStartUrl : IResourceInterface
+    {
+        dynamic StartUrl { get; set; }
     }
 
     public interface IHaveBuckets : IResourceInterface
@@ -21552,6 +22032,26 @@ namespace Humidifier.Interfaces
     public interface IHaveWarning : IResourceInterface
     {
         dynamic Warning { get; set; }
+    }
+
+    public interface IHaveInitialOffset : IResourceInterface
+    {
+        dynamic InitialOffset { get; set; }
+    }
+
+    public interface IHaveFrequencyMode : IResourceInterface
+    {
+        dynamic FrequencyMode { get; set; }
+    }
+
+    public interface IHaveSceneCut : IResourceInterface
+    {
+        dynamic SceneCut { get; set; }
+    }
+
+    public interface IHaveEmbeddingFrequency : IResourceInterface
+    {
+        dynamic EmbeddingFrequency { get; set; }
     }
 
     public interface IHaveMetadataControl : IResourceInterface
@@ -22084,6 +22584,11 @@ namespace Humidifier.Interfaces
         dynamic ExcludeEventTypes { get; set; }
     }
 
+    public interface IHavePublishOptInEventTypes : IResourceInterface
+    {
+        dynamic PublishOptInEventTypes { get; set; }
+    }
+
     public interface IHaveManifestEndpointPrefix : IResourceInterface
     {
         dynamic ManifestEndpointPrefix { get; set; }
@@ -22137,6 +22642,26 @@ namespace Humidifier.Interfaces
     public interface IHaveIntegerListOfProtocols : IResourceInterface
     {
         List<int> Protocols { get; set; }
+    }
+
+    public interface IHaveExternalIdType : IResourceInterface
+    {
+        dynamic ExternalIdType { get; set; }
+    }
+
+    public interface IHaveSourceAutonomousDatabaseArn : IResourceInterface
+    {
+        dynamic SourceAutonomousDatabaseArn { get; set; }
+    }
+
+    public interface IHaveIsReplicateAutomaticBackups : IResourceInterface
+    {
+        dynamic IsReplicateAutomaticBackups { get; set; }
+    }
+
+    public interface IHaveIntegerListOfCloneTableSpaceList : IResourceInterface
+    {
+        List<int> CloneTableSpaceList { get; set; }
     }
 
     public interface IHaveAwsIntegration : IResourceInterface
@@ -22287,6 +22812,16 @@ namespace Humidifier.Interfaces
     public interface IHaveSecretVersion : IResourceInterface
     {
         dynamic SecretVersion { get; set; }
+    }
+
+    public interface IHaveChecksum : IResourceInterface
+    {
+        dynamic Checksum { get; set; }
+    }
+
+    public interface IHaveS3VersionId : IResourceInterface
+    {
+        dynamic S3VersionId { get; set; }
     }
 
     public interface IHaveScaleDownIdleTimeInSeconds : IResourceInterface
@@ -23519,6 +24054,11 @@ namespace Humidifier.Interfaces
         dynamic StatusType { get; set; }
     }
 
+    public interface IHaveS3TableNamespace : IResourceInterface
+    {
+        dynamic S3TableNamespace { get; set; }
+    }
+
     public interface IHaveCreationDate : IResourceInterface
     {
         dynamic CreationDate { get; set; }
@@ -23599,11 +24139,6 @@ namespace Humidifier.Interfaces
         dynamic RecordSetId { get; set; }
     }
 
-    public interface IHaveIpv6 : IResourceInterface
-    {
-        dynamic Ipv6 { get; set; }
-    }
-
     public interface IHaveConfigurationState : IResourceInterface
     {
         dynamic ConfigurationState { get; set; }
@@ -23652,11 +24187,6 @@ namespace Humidifier.Interfaces
     public interface IHaveTransitionInDays : IResourceInterface
     {
         dynamic TransitionInDays { get; set; }
-    }
-
-    public interface IHavePartitionDateSource : IResourceInterface
-    {
-        dynamic PartitionDateSource { get; set; }
     }
 
     public interface IHaveObjectSizeGreaterThan : IResourceInterface
@@ -23744,6 +24274,16 @@ namespace Humidifier.Interfaces
         Humidifier.S3Tables.StorageLensTypes.EncryptionConfiguration Encryption { get; set; }
     }
 
+    public interface IHaveTargetPrefix : IResourceInterface
+    {
+        dynamic TargetPrefix { get; set; }
+    }
+
+    public interface IHaveTargetBucket : IResourceInterface
+    {
+        dynamic TargetBucket { get; set; }
+    }
+
     public interface IHaveSseType : IResourceInterface
     {
         dynamic SseType { get; set; }
@@ -23787,6 +24327,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSmtpReplyCode : IResourceInterface
     {
         dynamic SmtpReplyCode { get; set; }
+    }
+
+    public interface IHaveRetryTimeMinutes : IResourceInterface
+    {
+        dynamic RetryTimeMinutes { get; set; }
     }
 
     public interface IHaveAddressLists : IResourceInterface
@@ -23847,11 +24392,6 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetAttributeName : IResourceInterface
     {
         dynamic TargetAttributeName { get; set; }
-    }
-
-    public interface IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig : IResourceInterface
-    {
-        Humidifier.SageMaker.ClusterTypes.DeploymentConfig DeploymentConfig { get; set; }
     }
 
     public interface IHaveListOfSageMakerClusterTypesClusterInstanceStorageConfigInstanceStorageConfigs : IResourceInterface
@@ -24847,6 +25387,11 @@ namespace Humidifier.Interfaces
     public interface IHaveKeyStorageSecurityStandard : IResourceInterface
     {
         dynamic KeyStorageSecurityStandard { get; set; }
+    }
+
+    public interface IHaveACMPCACertificateAuthorityTypesServiceAffiliationServiceAffiliation : IResourceInterface
+    {
+        Humidifier.ACMPCA.CertificateAuthorityTypes.ServiceAffiliation ServiceAffiliation { get; set; }
     }
 
     public interface IHaveACMPCACertificateAuthorityTypesSubjectSubject : IResourceInterface
@@ -26879,16 +27424,6 @@ namespace Humidifier.Interfaces
         dynamic FrameworkId { get; set; }
     }
 
-    public interface IHaveListOfAuditManagerAssessmentFrameworkTypesControlSetControlSets : IResourceInterface
-    {
-        List<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSet> ControlSets { get; set; }
-    }
-
-    public interface IHaveComplianceType : IResourceInterface
-    {
-        dynamic ComplianceType { get; set; }
-    }
-
     public interface IHaveListOfAutoScalingAutoScalingGroupTypesLifecycleHookSpecificationLifecycleHookSpecificationList : IResourceInterface
     {
         List<Humidifier.AutoScaling.AutoScalingGroupTypes.LifecycleHookSpecification> LifecycleHookSpecificationList { get; set; }
@@ -27312,6 +27847,66 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfBackupTieringConfigurationTypesResourceSelectionResourceSelection : IResourceInterface
     {
         List<Humidifier.Backup.TieringConfigurationTypes.ResourceSelection> ResourceSelection { get; set; }
+    }
+
+    public interface IHaveApplianceName : IResourceInterface
+    {
+        dynamic ApplianceName { get; set; }
+    }
+
+    public interface IHaveApplianceIamRoleArn : IResourceInterface
+    {
+        dynamic ApplianceIamRoleArn { get; set; }
+    }
+
+    public interface IHaveNodeFaultTolerance : IResourceInterface
+    {
+        dynamic NodeFaultTolerance { get; set; }
+    }
+
+    public interface IHaveBackupExternalApplianceTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
+    {
+        Humidifier.BackupExternal.ApplianceTypes.NetworkConfiguration NetworkConfiguration { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesResourceTargetConfigurationsTargetConfiguration : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.ResourceTargetConfigurations TargetConfiguration { get; set; }
+    }
+
+    public interface IHaveSecretConfigurationArn : IResourceInterface
+    {
+        dynamic SecretConfigurationArn { get; set; }
+    }
+
+    public interface IHaveAutoDeleteNotFoundTargetsAfterDays : IResourceInterface
+    {
+        dynamic AutoDeleteNotFoundTargetsAfterDays { get; set; }
+    }
+
+    public interface IHaveTargetTagKeysToSync : IResourceInterface
+    {
+        dynamic TargetTagKeysToSync { get; set; }
+    }
+
+    public interface IHaveTagListOfTargetTagsOnCreate : IResourceInterface
+    {
+        List<Humidifier.Tag> TargetTagsOnCreate { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesResourceProviderConfigurationProviderConfiguration : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.ResourceProviderConfiguration ProviderConfiguration { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesResourceTargetConfigurationTargetConfiguration : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.ResourceTargetConfiguration TargetConfiguration { get; set; }
+    }
+
+    public interface IHaveTargetConfigurationSource : IResourceInterface
+    {
+        dynamic TargetConfigurationSource { get; set; }
     }
 
     public interface IHaveGatewayDisplayName : IResourceInterface
@@ -28169,6 +28764,11 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.PolicyTypes.PolicyDefinition Definition { get; set; }
     }
 
+    public interface IHaveMapOfBedrockAgentCorePolicyEngineTypesPolicyInformationProviderConfigurationPolicyInformationProviderConfiguration : IResourceInterface
+    {
+        Dictionary<string, Humidifier.BedrockAgentCore.PolicyEngineTypes.PolicyInformationProviderConfiguration> PolicyInformationProviderConfiguration { get; set; }
+    }
+
     public interface IHaveBedrockAgentCorePolicyGenerationTypesResourceResource : IResourceInterface
     {
         Humidifier.BedrockAgentCore.PolicyGenerationTypes.Resource Resource { get; set; }
@@ -28184,14 +28784,14 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleConfiguration LifecycleConfiguration { get; set; }
     }
 
+    public interface IHaveListOfBedrockAgentCoreRuntimeTypesCpuConfigurationCpuConfigurations : IResourceInterface
+    {
+        List<Humidifier.BedrockAgentCore.RuntimeTypes.CpuConfiguration> CpuConfigurations { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesAgentRuntimeArtifactAgentRuntimeArtifact : IResourceInterface
     {
         Humidifier.BedrockAgentCore.RuntimeTypes.AgentRuntimeArtifact AgentRuntimeArtifact { get; set; }
-    }
-
-    public interface IHaveProtocolConfiguration : IResourceInterface
-    {
-        dynamic ProtocolConfiguration { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesRuntimeHooksConfigurationHooksConfiguration : IResourceInterface
@@ -28199,14 +28799,19 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.RuntimeTypes.RuntimeHooksConfiguration HooksConfiguration { get; set; }
     }
 
-    public interface IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration : IResourceInterface
+    public interface IHaveProtocolConfiguration : IResourceInterface
     {
-        Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration RequestHeaderConfiguration { get; set; }
+        dynamic ProtocolConfiguration { get; set; }
     }
 
     public interface IHaveListOfBedrockAgentCoreRuntimeTypesFilesystemConfigurationFilesystemConfigurations : IResourceInterface
     {
         List<Humidifier.BedrockAgentCore.RuntimeTypes.FilesystemConfiguration> FilesystemConfigurations { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration RequestHeaderConfiguration { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
@@ -29204,11 +29809,6 @@ namespace Humidifier.Interfaces
         dynamic LogBucket { get; set; }
     }
 
-    public interface IHaveTypeArn : IResourceInterface
-    {
-        dynamic TypeArn { get; set; }
-    }
-
     public interface IHaveConfigurationAlias : IResourceInterface
     {
         dynamic ConfigurationAlias { get; set; }
@@ -29559,11 +30159,6 @@ namespace Humidifier.Interfaces
         List<Humidifier.CloudTrail.EventDataStoreTypes.AdvancedEventSelector> AdvancedEventSelectors { get; set; }
     }
 
-    public interface IHaveMultiRegionEnabled : IResourceInterface
-    {
-        dynamic MultiRegionEnabled { get; set; }
-    }
-
     public interface IHaveFederationEnabled : IResourceInterface
     {
         dynamic FederationEnabled { get; set; }
@@ -29744,9 +30339,9 @@ namespace Humidifier.Interfaces
         Humidifier.CloudWatch.AnomalyDetectorTypes.MetricCharacteristics MetricCharacteristics { get; set; }
     }
 
-    public interface IHaveCloudWatchAnomalyDetectorTypesConfigurationConfiguration : IResourceInterface
+    public interface IHaveCloudWatchAnomalyDetectorTypesMetricConfigurationConfiguration : IResourceInterface
     {
-        Humidifier.CloudWatch.AnomalyDetectorTypes.Configuration Configuration { get; set; }
+        Humidifier.CloudWatch.AnomalyDetectorTypes.MetricConfiguration Configuration { get; set; }
     }
 
     public interface IHaveCloudWatchAnomalyDetectorTypesMetricMathAnomalyDetectorMetricMathAnomalyDetector : IResourceInterface
@@ -29909,6 +30504,11 @@ namespace Humidifier.Interfaces
         List<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector> IncludeFilters { get; set; }
     }
 
+    public interface IHaveEnableTagEnrichment : IResourceInterface
+    {
+        dynamic EnableTagEnrichment { get; set; }
+    }
+
     public interface IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorExcludeFilters : IResourceInterface
     {
         List<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector> ExcludeFilters { get; set; }
@@ -29952,11 +30552,6 @@ namespace Humidifier.Interfaces
     public interface IHaveFleetServiceRole : IResourceInterface
     {
         dynamic FleetServiceRole { get; set; }
-    }
-
-    public interface IHaveEnvironmentType : IResourceInterface
-    {
-        dynamic EnvironmentType { get; set; }
     }
 
     public interface IHaveOverflowBehavior : IResourceInterface
@@ -30079,6 +30674,11 @@ namespace Humidifier.Interfaces
         dynamic DeleteReports { get; set; }
     }
 
+    public interface IHaveServerType : IResourceInterface
+    {
+        dynamic ServerType { get; set; }
+    }
+
     public interface IHaveListOfCodeCommitRepositoryTypesRepositoryTriggerTriggers : IResourceInterface
     {
         List<Humidifier.CodeCommit.RepositoryTypes.RepositoryTrigger> Triggers { get; set; }
@@ -30087,11 +30687,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCodeCommitRepositoryTypesCodeCode : IResourceInterface
     {
         Humidifier.CodeCommit.RepositoryTypes.Code Code { get; set; }
-    }
-
-    public interface IHaveProviderEndpoint : IResourceInterface
-    {
-        dynamic ProviderEndpoint { get; set; }
     }
 
     public interface IHaveCodeConnectionsHostTypesVpcConfigurationVpcConfiguration : IResourceInterface
@@ -30192,6 +30787,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeploymentGroupName : IResourceInterface
     {
         dynamic DeploymentGroupName { get; set; }
+    }
+
+    public interface IHaveCodeDeployDeploymentGroupTypesDeploymentQueueDeploymentQueue : IResourceInterface
+    {
+        Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue DeploymentQueue { get; set; }
     }
 
     public interface IHaveListOfCodeDeployDeploymentGroupTypesTagFilterOnPremisesInstanceTagFilters : IResourceInterface
@@ -30564,6 +31164,11 @@ namespace Humidifier.Interfaces
         Humidifier.Cognito.UserPoolTypes.AccountRecoverySetting AccountRecoverySetting { get; set; }
     }
 
+    public interface IHaveCognitoUserPoolTypesAcrConfigurationAcrConfiguration : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolTypes.AcrConfiguration AcrConfiguration { get; set; }
+    }
+
     public interface IHaveCognitoUserPoolTypesVerificationMessageTemplateVerificationMessageTemplate : IResourceInterface
     {
         Humidifier.Cognito.UserPoolTypes.VerificationMessageTemplate VerificationMessageTemplate { get; set; }
@@ -30684,6 +31289,11 @@ namespace Humidifier.Interfaces
         dynamic AllowedOAuthScopes { get; set; }
     }
 
+    public interface IHavePublishSecretsInAWSSecretsManager : IResourceInterface
+    {
+        dynamic PublishSecretsInAWSSecretsManager { get; set; }
+    }
+
     public interface IHaveCognitoUserPoolClientTypesTokenValidityUnitsTokenValidityUnits : IResourceInterface
     {
         Humidifier.Cognito.UserPoolClientTypes.TokenValidityUnits TokenValidityUnits { get; set; }
@@ -30779,6 +31389,11 @@ namespace Humidifier.Interfaces
         Dictionary<string, dynamic> AttributeMapping { get; set; }
     }
 
+    public interface IHaveCognitoUserPoolIdentityProviderTypesAcrMappingAcrMapping : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolIdentityProviderTypes.AcrMapping AcrMapping { get; set; }
+    }
+
     public interface IHaveDynDicOfProviderDetails : IResourceInterface
     {
         Dictionary<string, dynamic> ProviderDetails { get; set; }
@@ -30867,11 +31482,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfCognitoUserPoolUserTypesAttributeTypeUserAttributes : IResourceInterface
     {
         List<Humidifier.Cognito.UserPoolUserTypes.AttributeType> UserAttributes { get; set; }
-    }
-
-    public interface IHaveIdentityId : IResourceInterface
-    {
-        dynamic IdentityId { get; set; }
     }
 
     public interface IHaveDocumentClassifierArn : IResourceInterface
@@ -31069,9 +31679,9 @@ namespace Humidifier.Interfaces
         Humidifier.Config.ConfigurationRecorderTypes.RecordingMode RecordingMode { get; set; }
     }
 
-    public interface IHaveListOfConfigConformancePackTypesConformancePackInputParameterConformancePackInputParameters : IResourceInterface
+    public interface IHaveConformancePackInputParameters : IResourceInterface
     {
-        List<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter> ConformancePackInputParameters { get; set; }
+        dynamic ConformancePackInputParameters { get; set; }
     }
 
     public interface IHaveConfigConformancePackTypesScopeScope : IResourceInterface
@@ -31189,6 +31799,26 @@ namespace Humidifier.Interfaces
         dynamic DisplayOrder { get; set; }
     }
 
+    public interface IHaveConnectAnalyticsDashboardTypesDashboardFilterCriteriaFilters : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardWidgetWidgets : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.DashboardWidget> Widgets { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricConfigurationMetricConfiguration : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.MetricConfiguration MetricConfiguration { get; set; }
+    }
+
+    public interface IHaveContactFlowVersion : IResourceInterface
+    {
+        dynamic ContactFlowVersion { get; set; }
+    }
+
     public interface IHaveConnectContactFlowModuleTypesExternalInvocationConfigurationExternalInvocationConfiguration : IResourceInterface
     {
         Humidifier.Connect.ContactFlowModuleTypes.ExternalInvocationConfiguration ExternalInvocationConfiguration { get; set; }
@@ -31197,11 +31827,6 @@ namespace Humidifier.Interfaces
     public interface IHaveContactFlowModuleVersion : IResourceInterface
     {
         dynamic ContactFlowModuleVersion { get; set; }
-    }
-
-    public interface IHaveContactFlowId : IResourceInterface
-    {
-        dynamic ContactFlowId { get; set; }
     }
 
     public interface IHaveTargetAccountId : IResourceInterface
@@ -31509,6 +32134,11 @@ namespace Humidifier.Interfaces
         dynamic SelfAssignContactFlowArn { get; set; }
     }
 
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerConfigurationSyntheticCustomerConfiguration : IResourceInterface
+    {
+        Humidifier.Connect.TestCaseTypes.SyntheticCustomerConfiguration SyntheticCustomerConfiguration { get; set; }
+    }
+
     public interface IHaveConnectTestCaseTypesEntryPointEntryPoint : IResourceInterface
     {
         Humidifier.Connect.TestCaseTypes.EntryPoint EntryPoint { get; set; }
@@ -31664,14 +32294,19 @@ namespace Humidifier.Interfaces
         Humidifier.ConnectCampaignsV2.CampaignTypes.CommunicationTimeConfig CommunicationTimeConfig { get; set; }
     }
 
-    public interface IHaveConnectInstanceId : IResourceInterface
-    {
-        dynamic ConnectInstanceId { get; set; }
-    }
-
     public interface IHaveConnectCampaignsV2CampaignTypesSourceSource : IResourceInterface
     {
         Humidifier.ConnectCampaignsV2.CampaignTypes.Source Source { get; set; }
+    }
+
+    public interface IHaveDynDicOfObjectTypeNames : IResourceInterface
+    {
+        Dictionary<string, dynamic> ObjectTypeNames { get; set; }
+    }
+
+    public interface IHaveConnectCampaignsV2InstanceOnboardingTypesEncryptionConfigEncryptionConfig : IResourceInterface
+    {
+        Humidifier.ConnectCampaignsV2.InstanceOnboardingTypes.EncryptionConfig EncryptionConfig { get; set; }
     }
 
     public interface IHaveBaselineVersion : IResourceInterface
@@ -31927,6 +32562,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultPolicy : IResourceInterface
     {
         dynamic DefaultPolicy { get; set; }
+    }
+
+    public interface IHavePolicyClass : IResourceInterface
+    {
+        dynamic PolicyClass { get; set; }
     }
 
     public interface IHaveDLMLifecyclePolicyTypesPolicyDetailsPolicyDetails : IResourceInterface
@@ -32259,9 +32899,24 @@ namespace Humidifier.Interfaces
         dynamic KmsEncryptionKey { get; set; }
     }
 
+    public interface IHaveDSQLClusterTypesSourceSource : IResourceInterface
+    {
+        Humidifier.DSQL.ClusterTypes.Source Source { get; set; }
+    }
+
     public interface IHaveDSQLClusterTypesMultiRegionPropertiesMultiRegionProperties : IResourceInterface
     {
         Humidifier.DSQL.ClusterTypes.MultiRegionProperties MultiRegionProperties { get; set; }
+    }
+
+    public interface IHaveOrdering : IResourceInterface
+    {
+        dynamic Ordering { get; set; }
+    }
+
+    public interface IHaveDSQLStreamTypesTargetDefinitionTargetDefinition : IResourceInterface
+    {
+        Humidifier.DSQL.StreamTypes.TargetDefinition TargetDefinition { get; set; }
     }
 
     public interface IHaveDataBrewDatasetTypesInputInput : IResourceInterface
@@ -33174,6 +33829,11 @@ namespace Humidifier.Interfaces
         dynamic ShardCapacity { get; set; }
     }
 
+    public interface IHaveBackupName : IResourceInterface
+    {
+        dynamic BackupName { get; set; }
+    }
+
     public interface IHaveExportType : IResourceInterface
     {
         dynamic ExportType { get; set; }
@@ -33477,11 +34137,6 @@ namespace Humidifier.Interfaces
     public interface IHaveNetbiosNameServers : IResourceInterface
     {
         dynamic NetbiosNameServers { get; set; }
-    }
-
-    public interface IHaveNtpServers : IResourceInterface
-    {
-        dynamic NtpServers { get; set; }
     }
 
     public interface IHaveIpv6AddressPreferredLeaseTime : IResourceInterface
@@ -33789,16 +34444,6 @@ namespace Humidifier.Interfaces
         dynamic PropagateTagsToVolumeOnCreation { get; set; }
     }
 
-    public interface IHaveListOfEC2InstanceTypesElasticGpuSpecificationElasticGpuSpecifications : IResourceInterface
-    {
-        List<Humidifier.EC2.InstanceTypes.ElasticGpuSpecification> ElasticGpuSpecifications { get; set; }
-    }
-
-    public interface IHaveListOfEC2InstanceTypesElasticInferenceAcceleratorElasticInferenceAccelerators : IResourceInterface
-    {
-        List<Humidifier.EC2.InstanceTypes.ElasticInferenceAccelerator> ElasticInferenceAccelerators { get; set; }
-    }
-
     public interface IHaveListOfEC2InstanceTypesVolumeVolumes : IResourceInterface
     {
         List<Humidifier.EC2.InstanceTypes.Volume> Volumes { get; set; }
@@ -34104,9 +34749,9 @@ namespace Humidifier.Interfaces
         dynamic RouteServerEndpointId { get; set; }
     }
 
-    public interface IHaveIpv4CidrBlock : IResourceInterface
+    public interface IHaveMaxRules : IResourceInterface
     {
-        dynamic Ipv4CidrBlock { get; set; }
+        dynamic MaxRules { get; set; }
     }
 
     public interface IHaveListOfEC2SecurityGroupTypesIngressSecurityGroupIngress : IResourceInterface
@@ -34434,6 +35079,11 @@ namespace Humidifier.Interfaces
         dynamic VpcLatticeExclusionInput { get; set; }
     }
 
+    public interface IHaveGlobalAcceleratorExclusionInput : IResourceInterface
+    {
+        dynamic GlobalAcceleratorExclusionInput { get; set; }
+    }
+
     public interface IHaveNatGatewayExclusionInput : IResourceInterface
     {
         dynamic NatGatewayExclusionInput { get; set; }
@@ -34449,14 +35099,19 @@ namespace Humidifier.Interfaces
         dynamic VirtualPrivateGatewayExclusionInput { get; set; }
     }
 
-    public interface IHaveInternetGatewayExclusionInput : IResourceInterface
-    {
-        dynamic InternetGatewayExclusionInput { get; set; }
-    }
-
     public interface IHaveLambdaExclusionInput : IResourceInterface
     {
         dynamic LambdaExclusionInput { get; set; }
+    }
+
+    public interface IHaveApiGatewayV2ExclusionInput : IResourceInterface
+    {
+        dynamic ApiGatewayV2ExclusionInput { get; set; }
+    }
+
+    public interface IHaveInternetGatewayExclusionInput : IResourceInterface
+    {
+        dynamic InternetGatewayExclusionInput { get; set; }
     }
 
     public interface IHaveServiceRegion : IResourceInterface
@@ -34747,6 +35402,16 @@ namespace Humidifier.Interfaces
     public interface IHaveAutoEnableIO : IResourceInterface
     {
         dynamic AutoEnableIO { get; set; }
+    }
+
+    public interface IHaveEC2VolumeTypesMultiAvailabilityZoneConfigurationMultiAvailabilityZoneConfiguration : IResourceInterface
+    {
+        Humidifier.EC2.VolumeTypes.MultiAvailabilityZoneConfiguration MultiAvailabilityZoneConfiguration { get; set; }
+    }
+
+    public interface IHaveTrimOnAttach : IResourceInterface
+    {
+        dynamic TrimOnAttach { get; set; }
     }
 
     public interface IHaveSourceVolumeId : IResourceInterface
@@ -36214,6 +36879,16 @@ namespace Humidifier.Interfaces
         dynamic HealthCheckEnabled { get; set; }
     }
 
+    public interface IHaveQuicCidEncryptionEnabled : IResourceInterface
+    {
+        dynamic QuicCidEncryptionEnabled { get; set; }
+    }
+
+    public interface IHaveElasticLoadBalancingV2TargetGroupTypesQuicCidEncryptionQuicCidEncryption : IResourceInterface
+    {
+        Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption QuicCidEncryption { get; set; }
+    }
+
     public interface IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetGroupAttributeTargetGroupAttributes : IResourceInterface
     {
         List<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetGroupAttribute> TargetGroupAttributes { get; set; }
@@ -36239,26 +36914,6 @@ namespace Humidifier.Interfaces
         List<Humidifier.ElasticLoadBalancingV2.TrustStoreRevocationTypes.RevocationContent> RevocationContents { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesAdvancedSecurityOptionsInputAdvancedSecurityOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.AdvancedSecurityOptionsInput AdvancedSecurityOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesCognitoOptionsCognitoOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.CognitoOptions CognitoOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesDomainEndpointOptionsDomainEndpointOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.DomainEndpointOptions DomainEndpointOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesEBSOptionsEBSOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.EBSOptions EBSOptions { get; set; }
-    }
-
     public interface IHaveElasticsearchDomainTypesElasticsearchClusterConfigElasticsearchClusterConfig : IResourceInterface
     {
         Humidifier.Elasticsearch.DomainTypes.ElasticsearchClusterConfig ElasticsearchClusterConfig { get; set; }
@@ -36269,19 +36924,9 @@ namespace Humidifier.Interfaces
         dynamic ElasticsearchVersion { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesEncryptionAtRestOptionsEncryptionAtRestOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.EncryptionAtRestOptions EncryptionAtRestOptions { get; set; }
-    }
-
     public interface IHaveMapOfElasticsearchDomainTypesLogPublishingOptionLogPublishingOptions : IResourceInterface
     {
         Dictionary<string, Humidifier.Elasticsearch.DomainTypes.LogPublishingOption> LogPublishingOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesNodeToNodeEncryptionOptionsNodeToNodeEncryptionOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.NodeToNodeEncryptionOptions NodeToNodeEncryptionOptions { get; set; }
     }
 
     public interface IHaveElasticsearchDomainTypesSnapshotOptionsSnapshotOptions : IResourceInterface
@@ -36292,6 +36937,36 @@ namespace Humidifier.Interfaces
     public interface IHaveElasticsearchDomainTypesVPCOptionsVPCOptions : IResourceInterface
     {
         Humidifier.Elasticsearch.DomainTypes.VPCOptions VPCOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesNodeToNodeEncryptionOptionsNodeToNodeEncryptionOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.NodeToNodeEncryptionOptions NodeToNodeEncryptionOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesDomainEndpointOptionsDomainEndpointOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.DomainEndpointOptions DomainEndpointOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesCognitoOptionsCognitoOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.CognitoOptions CognitoOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesAdvancedSecurityOptionsInputAdvancedSecurityOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.AdvancedSecurityOptionsInput AdvancedSecurityOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesEBSOptionsEBSOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.EBSOptions EBSOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesEncryptionAtRestOptionsEncryptionAtRestOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.EncryptionAtRestOptions EncryptionAtRestOptions { get; set; }
     }
 
     public interface IHaveEntries : IResourceInterface
@@ -38069,6 +38744,11 @@ namespace Humidifier.Interfaces
         dynamic ThumbprintList { get; set; }
     }
 
+    public interface IHaveIAMOIDCProviderTypesContextProviderContextProvider : IResourceInterface
+    {
+        Humidifier.IAM.OIDCProviderTypes.ContextProvider ContextProvider { get; set; }
+    }
+
     public interface IHaveMaxSessionDuration : IResourceInterface
     {
         dynamic MaxSessionDuration { get; set; }
@@ -38097,6 +38777,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAssertionEncryptionMode : IResourceInterface
     {
         dynamic AssertionEncryptionMode { get; set; }
+    }
+
+    public interface IHaveIAMSAMLProviderTypesContextProviderContextProvider : IResourceInterface
+    {
+        Humidifier.IAM.SAMLProviderTypes.ContextProvider ContextProvider { get; set; }
     }
 
     public interface IHaveListOfIAMSAMLProviderTypesSAMLPrivateKeyPrivateKeyList : IResourceInterface
@@ -38137,6 +38822,26 @@ namespace Humidifier.Interfaces
     public interface IHaveVirtualMfaDeviceName : IResourceInterface
     {
         dynamic VirtualMfaDeviceName { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesOutboundSignersOutboundSigners : IResourceInterface
+    {
+        Humidifier.IAM.WorkloadIdentityProviderTypes.OutboundSigners OutboundSigners { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityDomain : IResourceInterface
+    {
+        dynamic WorkloadIdentityDomain { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityProviderArn : IResourceInterface
+    {
+        dynamic WorkloadIdentityProviderArn { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityTemplateTypesTemplateDefinitionTemplateDefinition : IResourceInterface
+    {
+        Humidifier.IAM.WorkloadIdentityTemplateTypes.TemplateDefinition TemplateDefinition { get; set; }
     }
 
     public interface IHaveIVSAdConfigurationTypesPostRollConfigurationPostRollConfiguration : IResourceInterface
@@ -40159,14 +40864,14 @@ namespace Humidifier.Interfaces
         dynamic AllowExternalDataFiltering { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesExternalDataFilteringAllowListExternalDataFilteringAllowList : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalExternalDataFilteringAllowList : IResourceInterface
     {
-        Humidifier.LakeFormation.DataLakeSettingsTypes.ExternalDataFilteringAllowList ExternalDataFilteringAllowList { get; set; }
+        List<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal> ExternalDataFilteringAllowList { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesCreateTableDefaultPermissionsCreateTableDefaultPermissions : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateTableDefaultPermissions : IResourceInterface
     {
-        Humidifier.LakeFormation.DataLakeSettingsTypes.CreateTableDefaultPermissions CreateTableDefaultPermissions { get; set; }
+        List<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions> CreateTableDefaultPermissions { get; set; }
     }
 
     public interface IHaveMutationType : IResourceInterface
@@ -40174,19 +40879,19 @@ namespace Humidifier.Interfaces
         dynamic MutationType { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesReadOnlyAdminsReadOnlyAdmins : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalReadOnlyAdmins : IResourceInterface
     {
-        Humidifier.LakeFormation.DataLakeSettingsTypes.ReadOnlyAdmins ReadOnlyAdmins { get; set; }
+        List<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal> ReadOnlyAdmins { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesAdminsAdmins : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalAdmins : IResourceInterface
     {
-        Humidifier.LakeFormation.DataLakeSettingsTypes.Admins Admins { get; set; }
+        List<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal> Admins { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesCreateDatabaseDefaultPermissionsCreateDatabaseDefaultPermissions : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateDatabaseDefaultPermissions : IResourceInterface
     {
-        Humidifier.LakeFormation.DataLakeSettingsTypes.CreateDatabaseDefaultPermissions CreateDatabaseDefaultPermissions { get; set; }
+        List<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions> CreateDatabaseDefaultPermissions { get; set; }
     }
 
     public interface IHaveAuthorizedSessionTagValueList : IResourceInterface
@@ -40497,11 +41202,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCompatibleRuntimes : IResourceInterface
     {
         dynamic CompatibleRuntimes { get; set; }
-    }
-
-    public interface IHaveLayerName : IResourceInterface
-    {
-        dynamic LayerName { get; set; }
     }
 
     public interface IHaveLambdaLayerVersionTypesContentContent : IResourceInterface
@@ -40894,16 +41594,6 @@ namespace Humidifier.Interfaces
         dynamic SubscriptionProviderSource { get; set; }
     }
 
-    public interface IHaveIdentityProviderArn : IResourceInterface
-    {
-        dynamic IdentityProviderArn { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesLicenseServerSettingsLicenseServerSettings : IResourceInterface
-    {
-        Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.LicenseServerSettings LicenseServerSettings { get; set; }
-    }
-
     public interface IHaveContactProtocols : IResourceInterface
     {
         dynamic ContactProtocols { get; set; }
@@ -40962,11 +41652,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLightsailContainerTypesContainerServiceDeploymentContainerServiceDeployment : IResourceInterface
     {
         Humidifier.Lightsail.ContainerTypes.ContainerServiceDeployment ContainerServiceDeployment { get; set; }
-    }
-
-    public interface IHaveIsDisabled : IResourceInterface
-    {
-        dynamic IsDisabled { get; set; }
     }
 
     public interface IHavePower : IResourceInterface
@@ -41689,11 +42374,6 @@ namespace Humidifier.Interfaces
         dynamic StartupScriptS3ObjectVersion { get; set; }
     }
 
-    public interface IHaveDagS3Path : IResourceInterface
-    {
-        dynamic DagS3Path { get; set; }
-    }
-
     public interface IHaveMWAAEnvironmentTypesLoggingConfigurationLoggingConfiguration : IResourceInterface
     {
         Humidifier.MWAA.EnvironmentTypes.LoggingConfiguration LoggingConfiguration { get; set; }
@@ -41704,9 +42384,19 @@ namespace Humidifier.Interfaces
         dynamic WebserverAccessMode { get; set; }
     }
 
+    public interface IHaveMapOfMWAAEnvironmentTypesTeamConfigTeams : IResourceInterface
+    {
+        Dictionary<string, Humidifier.MWAA.EnvironmentTypes.TeamConfig> Teams { get; set; }
+    }
+
     public interface IHaveMWAAEnvironmentTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
     {
         Humidifier.MWAA.EnvironmentTypes.NetworkConfiguration NetworkConfiguration { get; set; }
+    }
+
+    public interface IHaveMWAAEnvironmentTypesIdentityCenterConfigurationIdentityCenterConfiguration : IResourceInterface
+    {
+        Humidifier.MWAA.EnvironmentTypes.IdentityCenterConfiguration IdentityCenterConfiguration { get; set; }
     }
 
     public interface IHaveMaxWorkers : IResourceInterface
@@ -41742,11 +42432,6 @@ namespace Humidifier.Interfaces
     public interface IHaveRequirementsS3ObjectVersion : IResourceInterface
     {
         dynamic RequirementsS3ObjectVersion { get; set; }
-    }
-
-    public interface IHaveSourceBucketArn : IResourceInterface
-    {
-        dynamic SourceBucketArn { get; set; }
     }
 
     public interface IHavePluginsS3ObjectVersion : IResourceInterface
@@ -42199,6 +42884,11 @@ namespace Humidifier.Interfaces
         Humidifier.MediaLive.ChannelTypes.MaintenanceCreateSettings Maintenance { get; set; }
     }
 
+    public interface IHaveMediaLiveChannelTypesJpegXsInputSpecificationJpegXsInputSpecification : IResourceInterface
+    {
+        Humidifier.MediaLive.ChannelTypes.JpegXsInputSpecification JpegXsInputSpecification { get; set; }
+    }
+
     public interface IHaveMediaLiveChannelTypesEncoderSettingsEncoderSettings : IResourceInterface
     {
         Humidifier.MediaLive.ChannelTypes.EncoderSettings EncoderSettings { get; set; }
@@ -42622,6 +43312,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorFunctionTypesSequentialExecutorConfigurationSequentialExecutorConfiguration : IResourceInterface
     {
         Humidifier.MediaTailor.FunctionTypes.SequentialExecutorConfiguration SequentialExecutorConfiguration { get; set; }
+    }
+
+    public interface IHaveMediaTailorFunctionTypesHlsTagProcessorConfigurationHlsTagProcessorConfiguration : IResourceInterface
+    {
+        Humidifier.MediaTailor.FunctionTypes.HlsTagProcessorConfiguration HlsTagProcessorConfiguration { get; set; }
+    }
+
+    public interface IHaveMediaTailorFunctionTypesDashNodeProcessorConfigurationDashNodeProcessorConfiguration : IResourceInterface
+    {
+        Humidifier.MediaTailor.FunctionTypes.DashNodeProcessorConfiguration DashNodeProcessorConfiguration { get; set; }
     }
 
     public interface IHaveMediaTailorFunctionTypesVastRequestConfigurationVastRequestConfiguration : IResourceInterface
@@ -43259,6 +43959,171 @@ namespace Humidifier.Interfaces
         dynamic WorkflowDefinitionName { get; set; }
     }
 
+    public interface IHaveDataStorageSizeInGBs : IResourceInterface
+    {
+        dynamic DataStorageSizeInGBs { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesLongTermBackupScheduleLongTermBackupSchedule : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.LongTermBackupSchedule LongTermBackupSchedule { get; set; }
+    }
+
+    public interface IHaveAdminPasswordSource : IResourceInterface
+    {
+        dynamic AdminPasswordSource { get; set; }
+    }
+
+    public interface IHaveBackupRetentionPeriodInDays : IResourceInterface
+    {
+        dynamic BackupRetentionPeriodInDays { get; set; }
+    }
+
+    public interface IHaveDatabaseEdition : IResourceInterface
+    {
+        dynamic DatabaseEdition { get; set; }
+    }
+
+    public interface IHaveAllowlistedIps : IResourceInterface
+    {
+        dynamic AllowlistedIps { get; set; }
+    }
+
+    public interface IHavePermissionLevel : IResourceInterface
+    {
+        dynamic PermissionLevel { get; set; }
+    }
+
+    public interface IHaveIsBackupRetentionLocked : IResourceInterface
+    {
+        dynamic IsBackupRetentionLocked { get; set; }
+    }
+
+    public interface IHaveStandbyAllowlistedIps : IResourceInterface
+    {
+        dynamic StandbyAllowlistedIps { get; set; }
+    }
+
+    public interface IHaveLocalAdgAutoFailoverMaxDataLossLimit : IResourceInterface
+    {
+        dynamic LocalAdgAutoFailoverMaxDataLossLimit { get; set; }
+    }
+
+    public interface IHaveResourcePoolLeaderId : IResourceInterface
+    {
+        dynamic ResourcePoolLeaderId { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesDatabaseToolDbToolsDetails : IResourceInterface
+    {
+        List<Humidifier.ODB.AutonomousDatabaseTypes.DatabaseTool> DbToolsDetails { get; set; }
+    }
+
+    public interface IHaveDbVersion : IResourceInterface
+    {
+        dynamic DbVersion { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesEncryptionKeyConfigurationEncryptionKeyConfiguration : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.EncryptionKeyConfiguration EncryptionKeyConfiguration { get; set; }
+    }
+
+    public interface IHaveIsMtlsConnectionRequired : IResourceInterface
+    {
+        dynamic IsMtlsConnectionRequired { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesScheduledOperationDetailsScheduledOperations : IResourceInterface
+    {
+        List<Humidifier.ODB.AutonomousDatabaseTypes.ScheduledOperationDetails> ScheduledOperations { get; set; }
+    }
+
+    public interface IHaveDbWorkload : IResourceInterface
+    {
+        dynamic DbWorkload { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesCustomerContactCustomerContactsToSendToOCI : IResourceInterface
+    {
+        List<Humidifier.ODB.AutonomousDatabaseTypes.CustomerContact> CustomerContactsToSendToOCI { get; set; }
+    }
+
+    public interface IHavePrivateEndpointLabel : IResourceInterface
+    {
+        dynamic PrivateEndpointLabel { get; set; }
+    }
+
+    public interface IHaveCharacterSet : IResourceInterface
+    {
+        dynamic CharacterSet { get; set; }
+    }
+
+    public interface IHaveEncryptionKeyProvider : IResourceInterface
+    {
+        dynamic EncryptionKeyProvider { get; set; }
+    }
+
+    public interface IHaveNcharacterSet : IResourceInterface
+    {
+        dynamic NcharacterSet { get; set; }
+    }
+
+    public interface IHaveByolComputeCountLimit : IResourceInterface
+    {
+        dynamic ByolComputeCountLimit { get; set; }
+    }
+
+    public interface IHaveStandbyAllowlistedIpsSource : IResourceInterface
+    {
+        dynamic StandbyAllowlistedIpsSource { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesResourcePoolSummaryResourcePoolSummary : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.ResourcePoolSummary ResourcePoolSummary { get; set; }
+    }
+
+    public interface IHaveIsAutoScalingEnabled : IResourceInterface
+    {
+        dynamic IsAutoScalingEnabled { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesAdminPasswordSourceConfigurationAdminPasswordSourceConfiguration : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.AdminPasswordSourceConfiguration AdminPasswordSourceConfiguration { get; set; }
+    }
+
+    public interface IHaveAutonomousMaintenanceScheduleType : IResourceInterface
+    {
+        dynamic AutonomousMaintenanceScheduleType { get; set; }
+    }
+
+    public interface IHavePrivateEndpointIp : IResourceInterface
+    {
+        dynamic PrivateEndpointIp { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesSourceConfigurationSourceConfiguration : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.SourceConfiguration SourceConfiguration { get; set; }
+    }
+
+    public interface IHaveIsLocalDataGuardEnabled : IResourceInterface
+    {
+        dynamic IsLocalDataGuardEnabled { get; set; }
+    }
+
+    public interface IHaveIsAutoScalingForStorageEnabled : IResourceInterface
+    {
+        dynamic IsAutoScalingForStorageEnabled { get; set; }
+    }
+
+    public interface IHaveAutonomousDatabaseId : IResourceInterface
+    {
+        dynamic AutonomousDatabaseId { get; set; }
+    }
+
     public interface IHaveListOfODBCloudAutonomousVmClusterTypesIamRoleIamRoles : IResourceInterface
     {
         List<Humidifier.ODB.CloudAutonomousVmClusterTypes.IamRole> IamRoles { get; set; }
@@ -43329,11 +44194,6 @@ namespace Humidifier.Interfaces
         Humidifier.ODB.CloudExadataInfrastructureTypes.MaintenanceWindow MaintenanceWindow { get; set; }
     }
 
-    public interface IHaveComputeCount : IResourceInterface
-    {
-        dynamic ComputeCount { get; set; }
-    }
-
     public interface IHaveODBCloudVmClusterTypesDataCollectionOptionsDataCollectionOptions : IResourceInterface
     {
         Humidifier.ODB.CloudVmClusterTypes.DataCollectionOptions DataCollectionOptions { get; set; }
@@ -43347,11 +44207,6 @@ namespace Humidifier.Interfaces
     public interface IHaveSystemVersion : IResourceInterface
     {
         dynamic SystemVersion { get; set; }
-    }
-
-    public interface IHaveDataStorageSizeInTBs : IResourceInterface
-    {
-        dynamic DataStorageSizeInTBs { get; set; }
     }
 
     public interface IHaveIsLocalBackupEnabled : IResourceInterface
@@ -43502,6 +44357,16 @@ namespace Humidifier.Interfaces
     public interface IHaveOamLinkTypesLinkConfigurationLinkConfiguration : IResourceInterface
     {
         Humidifier.Oam.LinkTypes.LinkConfiguration LinkConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestTelemetryManifest : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest TelemetryManifest { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesConnectorConfigurationConnectorConfiguration : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.ConnectorConfiguration ConnectorConfiguration { get; set; }
     }
 
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesCentralizationRuleRule : IResourceInterface
@@ -44224,6 +45089,11 @@ namespace Humidifier.Interfaces
         dynamic LaunchTemplateMode { get; set; }
     }
 
+    public interface IHavePCSComputeNodeGroupTypesInstanceHealthChecksInstanceHealthChecks : IResourceInterface
+    {
+        Humidifier.PCS.ComputeNodeGroupTypes.InstanceHealthChecks InstanceHealthChecks { get; set; }
+    }
+
     public interface IHavePCSComputeNodeGroupTypesNodeLifecycleActionsNodeLifecycleActions : IResourceInterface
     {
         Humidifier.PCS.ComputeNodeGroupTypes.NodeLifecycleActions NodeLifecycleActions { get; set; }
@@ -44452,11 +45322,6 @@ namespace Humidifier.Interfaces
     public interface IHavePinpointApplicationSettingsTypesCampaignHookCampaignHook : IResourceInterface
     {
         Humidifier.Pinpoint.ApplicationSettingsTypes.CampaignHook CampaignHook { get; set; }
-    }
-
-    public interface IHaveSegmentId : IResourceInterface
-    {
-        dynamic SegmentId { get; set; }
     }
 
     public interface IHaveIsPaused : IResourceInterface
@@ -45174,6 +46039,11 @@ namespace Humidifier.Interfaces
         dynamic FlowDefinition { get; set; }
     }
 
+    public interface IHaveListOfQuickSightFlowTypesFlowTagTags : IResourceInterface
+    {
+        List<Humidifier.QuickSight.FlowTypes.FlowTag> Tags { get; set; }
+    }
+
     public interface IHaveSharingModel : IResourceInterface
     {
         dynamic SharingModel { get; set; }
@@ -45359,14 +46229,19 @@ namespace Humidifier.Interfaces
         dynamic VPCConnectionId { get; set; }
     }
 
+    public interface IHaveListOfRAMPermissionTypesPermissionTemplateParameterDeclarationPermissionTemplateParameters : IResourceInterface
+    {
+        List<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration> PermissionTemplateParameters { get; set; }
+    }
+
     public interface IHavePolicyTemplate : IResourceInterface
     {
         dynamic PolicyTemplate { get; set; }
     }
 
-    public interface IHavePermissionArn : IResourceInterface
+    public interface IHaveListOfRAMPermissionAssociationTypesPermissionTemplateParameterPermissionTemplateParameters : IResourceInterface
     {
-        dynamic PermissionArn { get; set; }
+        List<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter> PermissionTemplateParameters { get; set; }
     }
 
     public interface IHaveRAMResourceShareTypesResourceShareConfigurationResourceShareConfiguration : IResourceInterface
@@ -45377,6 +46252,11 @@ namespace Humidifier.Interfaces
     public interface IHavePermissionArns : IResourceInterface
     {
         dynamic PermissionArns { get; set; }
+    }
+
+    public interface IHaveListOfRAMResourceShareTypesPermissionArnTemplateParametersPermissionTemplateParameters : IResourceInterface
+    {
+        List<Humidifier.RAM.ResourceShareTypes.PermissionArnTemplateParameters> PermissionTemplateParameters { get; set; }
     }
 
     public interface IHaveAllowExternalPrincipals : IResourceInterface
@@ -45464,6 +46344,11 @@ namespace Humidifier.Interfaces
         dynamic EnableHttpEndpoint { get; set; }
     }
 
+    public interface IHaveEnableInternetAccessGateway : IResourceInterface
+    {
+        dynamic EnableInternetAccessGateway { get; set; }
+    }
+
     public interface IHaveClusterScalabilityType : IResourceInterface
     {
         dynamic ClusterScalabilityType { get; set; }
@@ -45472,6 +46357,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWithExpressConfiguration : IResourceInterface
     {
         dynamic WithExpressConfiguration { get; set; }
+    }
+
+    public interface IHaveEnableVPCNetworking : IResourceInterface
+    {
+        dynamic EnableVPCNetworking { get; set; }
     }
 
     public interface IHaveDBClusterInstanceClass : IResourceInterface
@@ -45802,6 +46692,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetStorageType : IResourceInterface
     {
         dynamic TargetStorageType { get; set; }
+    }
+
+    public interface IHaveDataRules : IResourceInterface
+    {
+        dynamic DataRules { get; set; }
     }
 
     public interface IHaveOptionGroupDescription : IResourceInterface
@@ -46194,6 +47089,11 @@ namespace Humidifier.Interfaces
         dynamic RedshiftIdcApplicationArn { get; set; }
     }
 
+    public interface IHaveRedshiftServerlessNamespaceTypesSystemTableIntegrationSystemTableIntegration : IResourceInterface
+    {
+        Humidifier.RedshiftServerless.NamespaceTypes.SystemTableIntegration SystemTableIntegration { get; set; }
+    }
+
     public interface IHaveSnapshotOwnerAccount : IResourceInterface
     {
         dynamic SnapshotOwnerAccount { get; set; }
@@ -46374,6 +47274,16 @@ namespace Humidifier.Interfaces
         Humidifier.ResilienceHubV2.PolicyTypes.MultiAzTargets MultiAz { get; set; }
     }
 
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesThresholdsScoreThresholds : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.Thresholds ScoreThresholds { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesSignalsSignals : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.Signals Signals { get; set; }
+    }
+
     public interface IHaveListOfResilienceHubV2ServiceTypesAssociatedSystemAssociatedSystems : IResourceInterface
     {
         List<Humidifier.ResilienceHubV2.ServiceTypes.AssociatedSystem> AssociatedSystems { get; set; }
@@ -46407,6 +47317,21 @@ namespace Humidifier.Interfaces
     public interface IHaveResilienceHubV2ServiceTypesDevOpsAgentConfigurationDevOpsAgentConfiguration : IResourceInterface
     {
         Humidifier.ResilienceHubV2.ServiceTypes.DevOpsAgentConfiguration DevOpsAgentConfiguration { get; set; }
+    }
+
+    public interface IHaveListOfResilienceHubV2TestTemplateTypesActionActions : IResourceInterface
+    {
+        List<Humidifier.ResilienceHubV2.TestTemplateTypes.Action> Actions { get; set; }
+    }
+
+    public interface IHaveTestBoundary : IResourceInterface
+    {
+        dynamic TestBoundary { get; set; }
+    }
+
+    public interface IHaveEvaluationCriteria : IResourceInterface
+    {
+        dynamic EvaluationCriteria { get; set; }
     }
 
     public interface IHaveSystemIdentifier : IResourceInterface
@@ -46504,14 +47429,14 @@ namespace Humidifier.Interfaces
         dynamic AcceptRoleSessionName { get; set; }
     }
 
-    public interface IHaveSessionPolicy : IResourceInterface
-    {
-        dynamic SessionPolicy { get; set; }
-    }
-
     public interface IHaveListOfRolesAnywhereProfileTypesAttributeMappingAttributeMappings : IResourceInterface
     {
         List<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping> AttributeMappings { get; set; }
+    }
+
+    public interface IHaveSessionPolicy : IResourceInterface
+    {
+        dynamic SessionPolicy { get; set; }
     }
 
     public interface IHaveCrlDpRevocationEnabled : IResourceInterface
@@ -46727,6 +47652,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAutodefinedReverseFlag : IResourceInterface
     {
         dynamic AutodefinedReverseFlag { get; set; }
+    }
+
+    public interface IHaveListOfRoute53ResolverResolverEndpointTypesUpdateIpAddressUpdateIpAddresses : IResourceInterface
+    {
+        List<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress> UpdateIpAddresses { get; set; }
     }
 
     public interface IHaveResolverEndpointType : IResourceInterface
@@ -47199,6 +48129,11 @@ namespace Humidifier.Interfaces
         Humidifier.S3Vectors.VectorBucketTypes.EncryptionConfiguration EncryptionConfiguration { get; set; }
     }
 
+    public interface IHaveS3VectorsVectorBucketTypesLoggingConfigurationLoggingConfiguration : IResourceInterface
+    {
+        Humidifier.S3Vectors.VectorBucketTypes.LoggingConfiguration LoggingConfiguration { get; set; }
+    }
+
     public interface IHaveSCNDataIntegrationFlowTypesDataIntegrationFlowTransformationTransformation : IResourceInterface
     {
         Humidifier.SCN.DataIntegrationFlowTypes.DataIntegrationFlowTransformation Transformation { get; set; }
@@ -47264,6 +48199,11 @@ namespace Humidifier.Interfaces
         Humidifier.SES.ConfigurationSetTypes.ArchivingOptions ArchivingOptions { get; set; }
     }
 
+    public interface IHaveSESConfigurationSetTypesContactListOptionsContactListOptions : IResourceInterface
+    {
+        Humidifier.SES.ConfigurationSetTypes.ContactListOptions ContactListOptions { get; set; }
+    }
+
     public interface IHaveSESConfigurationSetTypesDeliveryOptionsDeliveryOptions : IResourceInterface
     {
         Humidifier.SES.ConfigurationSetTypes.DeliveryOptions DeliveryOptions { get; set; }
@@ -47279,14 +48219,9 @@ namespace Humidifier.Interfaces
         List<Humidifier.SES.ContactListTypes.Topic> Topics { get; set; }
     }
 
-    public interface IHaveContactListName : IResourceInterface
+    public interface IHaveDynDicOfAttributesSchema : IResourceInterface
     {
-        dynamic ContactListName { get; set; }
-    }
-
-    public interface IHaveFromEmailAddress : IResourceInterface
-    {
-        dynamic FromEmailAddress { get; set; }
+        Dictionary<string, dynamic> AttributesSchema { get; set; }
     }
 
     public interface IHaveTemplateContent : IResourceInterface
@@ -48184,11 +49119,6 @@ namespace Humidifier.Interfaces
         Humidifier.SageMaker.AlgorithmTypes.TrainingSpecification TrainingSpecification { get; set; }
     }
 
-    public interface IHaveRecoveryMode : IResourceInterface
-    {
-        dynamic RecoveryMode { get; set; }
-    }
-
     public interface IHaveSageMakerAppTypesResourceSpecResourceSpec : IResourceInterface
     {
         Humidifier.SageMaker.AppTypes.ResourceSpec ResourceSpec { get; set; }
@@ -48974,21 +49904,6 @@ namespace Humidifier.Interfaces
         Humidifier.SageMaker.MonitoringScheduleTypes.MonitoringExecutionSummary LastMonitoringExecutionSummary { get; set; }
     }
 
-    public interface IHaveDatapointsToAlert : IResourceInterface
-    {
-        dynamic DatapointsToAlert { get; set; }
-    }
-
-    public interface IHaveEvaluationPeriod : IResourceInterface
-    {
-        dynamic EvaluationPeriod { get; set; }
-    }
-
-    public interface IHaveMonitoringAlertName : IResourceInterface
-    {
-        dynamic MonitoringAlertName { get; set; }
-    }
-
     public interface IHaveAdditionalCodeRepositories : IResourceInterface
     {
         dynamic AdditionalCodeRepositories { get; set; }
@@ -49682,6 +50597,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAutoEnableControls : IResourceInterface
     {
         dynamic AutoEnableControls { get; set; }
+    }
+
+    public interface IHaveSecurityHubPlan : IResourceInterface
+    {
+        dynamic SecurityHubPlan { get; set; }
     }
 
     public interface IHaveSecurityHubHubV2TypesNetworkScanningNetworkScanning : IResourceInterface
@@ -50384,6 +51304,11 @@ namespace Humidifier.Interfaces
         Humidifier.Timestream.InfluxDBClusterTypes.MaintenanceSchedule MaintenanceSchedule { get; set; }
     }
 
+    public interface IHaveTimestreamInfluxDBClusterTypesDeploymentConfigurationDeploymentConfiguration : IResourceInterface
+    {
+        Humidifier.Timestream.InfluxDBClusterTypes.DeploymentConfiguration DeploymentConfiguration { get; set; }
+    }
+
     public interface IHaveTimestreamInfluxDBInstanceTypesLogDeliveryConfigurationLogDeliveryConfiguration : IResourceInterface
     {
         Humidifier.Timestream.InfluxDBInstanceTypes.LogDeliveryConfiguration LogDeliveryConfiguration { get; set; }
@@ -50902,6 +51827,11 @@ namespace Humidifier.Interfaces
     public interface IHaveVpcLatticeRuleTypesMatchMatch : IResourceInterface
     {
         Humidifier.VpcLattice.RuleTypes.Match Match { get; set; }
+    }
+
+    public interface IHaveMaxRequestDurationSeconds : IResourceInterface
+    {
+        dynamic MaxRequestDurationSeconds { get; set; }
     }
 
     public interface IHaveVpcLatticeServiceTypesDnsEntryDnsEntry : IResourceInterface
@@ -51929,6 +52859,11 @@ namespace Humidifier.Interfaces
         Humidifier.ACMPCA.CertificateAuthorityTypes.CrlConfiguration CrlConfiguration { get; set; }
     }
 
+    public interface IHaveServiceAffiliationCode : IResourceInterface
+    {
+        dynamic ServiceAffiliationCode { get; set; }
+    }
+
     public interface IHaveListOfACMPCACertificateAuthorityTypesCustomAttributeCustomAttributes : IResourceInterface
     {
         List<Humidifier.ACMPCA.CertificateAuthorityTypes.CustomAttribute> CustomAttributes { get; set; }
@@ -52027,6 +52962,11 @@ namespace Humidifier.Interfaces
     public interface IHaveApiSelectionMode : IResourceInterface
     {
         dynamic ApiSelectionMode { get; set; }
+    }
+
+    public interface IHaveListOfAPIPortalProductTypesRuleFilterRuleFilters : IResourceInterface
+    {
+        List<Humidifier.APIPortal.ProductTypes.RuleFilter> RuleFilters { get; set; }
     }
 
     public interface IHaveAPIPortalProductApiPageTypesIdentifierPartsIdentifierParts : IResourceInterface
@@ -56154,11 +57094,6 @@ namespace Humidifier.Interfaces
         List<Humidifier.AuditManager.AssessmentTypes.AWSService> AwsServices { get; set; }
     }
 
-    public interface IHaveListOfAuditManagerAssessmentFrameworkTypesControlSetControlControls : IResourceInterface
-    {
-        List<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSetControl> Controls { get; set; }
-    }
-
     public interface IHaveCapacityDistributionStrategy : IResourceInterface
     {
         dynamic CapacityDistributionStrategy { get; set; }
@@ -57129,6 +58064,136 @@ namespace Humidifier.Interfaces
         dynamic TieringDownSettingsInDays { get; set; }
     }
 
+    public interface IHaveSubnetGateway : IResourceInterface
+    {
+        dynamic SubnetGateway { get; set; }
+    }
+
+    public interface IHaveSearchDomains : IResourceInterface
+    {
+        dynamic SearchDomains { get; set; }
+    }
+
+    public interface IHaveSharePath : IResourceInterface
+    {
+        dynamic SharePath { get; set; }
+    }
+
+    public interface IHaveAlternativeEndpoint : IResourceInterface
+    {
+        dynamic AlternativeEndpoint { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareVcenterConfigurationVmwareVcenter : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.VmwareVcenterConfiguration VmwareVcenter { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareEsxiConfigurationVmwareEsxi : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.VmwareEsxiConfiguration VmwareEsxi { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbClusterConfigurationOracledbCluster : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.OracledbClusterConfiguration OracledbCluster { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesNasShareConfigurationNasShare : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.NasShareConfiguration NasShare { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesMssqlServerConfigurationMssqlServer : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.MssqlServerConfiguration MssqlServer { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbServerConfigurationOracledbServer : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.OracledbServerConfiguration OracledbServer { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesServerHostConfigurationServerHost : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.ServerHostConfiguration ServerHost { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareVmTargetConfigurationVmwareVm : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.VmwareVmTargetConfiguration VmwareVm { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesNasFilesystemTargetConfigurationNasFilesystem : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.NasFilesystemTargetConfiguration NasFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbDatabaseTargetConfigurationOracledbDatabase : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.OracledbDatabaseTargetConfiguration OracledbDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesServerFilesystemTargetConfigurationServerFilesystem : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.ServerFilesystemTargetConfiguration ServerFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesMssqlDatabaseTargetConfigurationMssqlDatabase : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.MssqlDatabaseTargetConfiguration MssqlDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesPostBackupScriptPostBackupScript : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.PostBackupScript PostBackupScript { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesPreBackupScriptPreBackupScript : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceProviderTypes.PreBackupScript PreBackupScript { get; set; }
+    }
+
+    public interface IHaveMaxConcurrentVmBackups : IResourceInterface
+    {
+        dynamic MaxConcurrentVmBackups { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesVmwareVmTargetConfigurationVmwareVm : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.VmwareVmTargetConfiguration VmwareVm { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesNasFilesystemTargetConfigurationNasFilesystem : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.NasFilesystemTargetConfiguration NasFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesOracledbDatabaseTargetConfigurationOracledbDatabase : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.OracledbDatabaseTargetConfiguration OracledbDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesServerFilesystemTargetConfigurationServerFilesystem : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.ServerFilesystemTargetConfiguration ServerFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesMssqlDatabaseTargetConfigurationMssqlDatabase : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.MssqlDatabaseTargetConfiguration MssqlDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesPostBackupScriptPostBackupScript : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.PostBackupScript PostBackupScript { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesPreBackupScriptPreBackupScript : IResourceInterface
+    {
+        Humidifier.BackupExternal.ResourceTargetTypes.PreBackupScript PreBackupScript { get; set; }
+    }
+
     public interface IHaveMinuteOfHour : IResourceInterface
     {
         dynamic MinuteOfHour { get; set; }
@@ -57349,11 +58414,6 @@ namespace Humidifier.Interfaces
         Humidifier.Batch.JobDefinitionTypes.FargatePlatformConfiguration FargatePlatformConfiguration { get; set; }
     }
 
-    public interface IHaveIam : IResourceInterface
-    {
-        dynamic Iam { get; set; }
-    }
-
     public interface IHaveBatchJobDefinitionTypesEFSAuthorizationConfigAuthorizationConfig : IResourceInterface
     {
         Humidifier.Batch.JobDefinitionTypes.EFSAuthorizationConfig AuthorizationConfig { get; set; }
@@ -57417,11 +58477,6 @@ namespace Humidifier.Interfaces
     public interface IHaveSubPath : IResourceInterface
     {
         dynamic SubPath { get; set; }
-    }
-
-    public interface IHaveMedium : IResourceInterface
-    {
-        dynamic Medium { get; set; }
     }
 
     public interface IHaveSizeLimit : IResourceInterface
@@ -59844,6 +60899,11 @@ namespace Humidifier.Interfaces
         dynamic SupportedVersions { get; set; }
     }
 
+    public interface IHaveListingFailureMode : IResourceInterface
+    {
+        dynamic ListingFailureMode { get; set; }
+    }
+
     public interface IHaveSearchType : IResourceInterface
     {
         dynamic SearchType { get; set; }
@@ -60092,6 +61152,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreGatewayTargetTypesIamCredentialProviderIamCredentialProvider : IResourceInterface
     {
         Humidifier.BedrockAgentCore.GatewayTargetTypes.IamCredentialProvider IamCredentialProvider { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreGatewayTargetTypesSvidCredentialProviderSvidCredentialProvider : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.GatewayTargetTypes.SvidCredentialProvider SvidCredentialProvider { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreGatewayTargetTypesApiKeyCredentialProviderApiKeyCredentialProvider : IResourceInterface
@@ -60382,11 +61447,6 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreHarnessTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
     {
         Humidifier.BedrockAgentCore.HarnessTypes.NetworkConfiguration NetworkConfiguration { get; set; }
-    }
-
-    public interface IHaveAgentRuntimeArn : IResourceInterface
-    {
-        dynamic AgentRuntimeArn { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreHarnessTypesContainerConfigurationContainerConfiguration : IResourceInterface
@@ -60884,6 +61944,11 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenExchangeGrantTypeConfig TokenExchangeGrantTypeConfig { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfAuthenticationConfigOnBehalfOfAuthenticationConfig : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.OnBehalfOfAuthenticationConfig OnBehalfOfAuthenticationConfig { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSelfManagedLatticeResourceSelfManagedLatticeResource : IResourceInterface
     {
         Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.SelfManagedLatticeResource SelfManagedLatticeResource { get; set; }
@@ -60912,6 +61977,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesKmsKeySourceTypeKmsKeySource : IResourceInterface
     {
         Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.KmsKeySourceType KmsKeySource { get; set; }
+    }
+
+    public interface IHaveRefreshBeforeExpirySeconds : IResourceInterface
+    {
+        dynamic RefreshBeforeExpirySeconds { get; set; }
     }
 
     public interface IHaveLogGroupNamePrefixes : IResourceInterface
@@ -61209,6 +62279,16 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.PolicyTypes.CedarPolicy Cedar { get; set; }
     }
 
+    public interface IHaveBedrockAgentCorePolicyEngineTypesPolicyInformationProviderCredentialProviderCredentialProvider : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.PolicyEngineTypes.PolicyInformationProviderCredentialProvider CredentialProvider { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCorePolicyEngineTypesApiKeyCredentialProviderApiKey : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.PolicyEngineTypes.ApiKeyCredentialProvider ApiKey { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesCodeConfigurationCodeConfiguration : IResourceInterface
     {
         Humidifier.BedrockAgentCore.RuntimeTypes.CodeConfiguration CodeConfiguration { get; set; }
@@ -61244,6 +62324,21 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleHook Warmup { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreRuntimeTypesOperatingSystemConfigurationOperatingSystemConfiguration : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.RuntimeTypes.OperatingSystemConfiguration OperatingSystemConfiguration { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesS3CertificateConfigurationS3 : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.RuntimeTypes.S3CertificateConfiguration S3 { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesSecretsManagerCertificateConfigurationSecretsManager : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.RuntimeTypes.SecretsManagerCertificateConfiguration SecretsManager { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesS3LocationS3 : IResourceInterface
     {
         Humidifier.BedrockAgentCore.RuntimeTypes.S3Location S3 { get; set; }
@@ -61267,6 +62362,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreRuntimeTypesAllowedWorkloadConfigurationAllowedWorkloadConfiguration : IResourceInterface
     {
         Humidifier.BedrockAgentCore.RuntimeTypes.AllowedWorkloadConfiguration AllowedWorkloadConfiguration { get; set; }
+    }
+
+    public interface IHaveListOfBedrockAgentCoreRuntimeTypesCertificateConfigurationCertificateConfigurations : IResourceInterface
+    {
+        List<Humidifier.BedrockAgentCore.RuntimeTypes.CertificateConfiguration> CertificateConfigurations { get; set; }
     }
 
     public interface IHaveListOfBedrockAgentCoreRuntimeTypesCustomClaimValidationTypeCustomClaims : IResourceInterface
@@ -61309,9 +62409,19 @@ namespace Humidifier.Interfaces
         Humidifier.BedrockAgentCore.RuntimeTypes.HttpPostLifecycleHookAction HttpPost { get; set; }
     }
 
+    public interface IHavePrivilegeMode : IResourceInterface
+    {
+        dynamic PrivilegeMode { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesVpcConfigNetworkModeConfig : IResourceInterface
     {
         Humidifier.BedrockAgentCore.RuntimeTypes.VpcConfig NetworkModeConfig { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesLinuxOperatingSystemConfigurationLinux : IResourceInterface
+    {
+        Humidifier.BedrockAgentCore.RuntimeTypes.LinuxOperatingSystemConfiguration Linux { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesSelfManagedLatticeResourceSelfManagedLatticeResource : IResourceInterface
@@ -62659,6 +63769,11 @@ namespace Humidifier.Interfaces
         Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisSqlParameters SqlParameters { get; set; }
     }
 
+    public interface IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisJobParametersJobParameters : IResourceInterface
+    {
+        Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisJobParameters JobParameters { get; set; }
+    }
+
     public interface IHaveCleanRoomsMembershipTypesMembershipModelInferencePaymentConfigModelInference : IResourceInterface
     {
         Humidifier.CleanRooms.MembershipTypes.MembershipModelInferencePaymentConfig ModelInference { get; set; }
@@ -63262,11 +64377,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCloudFrontContinuousDeploymentPolicyTypesSingleHeaderConfigSingleHeaderConfig : IResourceInterface
     {
         Humidifier.CloudFront.ContinuousDeploymentPolicyTypes.SingleHeaderConfig SingleHeaderConfig { get; set; }
-    }
-
-    public interface IHavePathPattern : IResourceInterface
-    {
-        dynamic PathPattern { get; set; }
     }
 
     public interface IHaveWhitelistedNames : IResourceInterface
@@ -64084,6 +65194,16 @@ namespace Humidifier.Interfaces
         dynamic StateValues { get; set; }
     }
 
+    public interface IHavePeriodicSpikes : IResourceInterface
+    {
+        dynamic PeriodicSpikes { get; set; }
+    }
+
+    public interface IHaveAdaptationSpeed : IResourceInterface
+    {
+        dynamic AdaptationSpeed { get; set; }
+    }
+
     public interface IHaveMetricTimeZone : IResourceInterface
     {
         dynamic MetricTimeZone { get; set; }
@@ -64094,9 +65214,9 @@ namespace Humidifier.Interfaces
         List<Humidifier.CloudWatch.AnomalyDetectorTypes.Range> ExcludedTimeRanges { get; set; }
     }
 
-    public interface IHavePeriodicSpikes : IResourceInterface
+    public interface IHaveOutlierFilteringStrength : IResourceInterface
     {
-        dynamic PeriodicSpikes { get; set; }
+        dynamic OutlierFilteringStrength { get; set; }
     }
 
     public interface IHaveCloudWatchAnomalyDetectorTypesMetricStatMetricStat : IResourceInterface
@@ -64934,11 +66054,6 @@ namespace Humidifier.Interfaces
         dynamic ApplicationArns { get; set; }
     }
 
-    public interface IHaveMatchType : IResourceInterface
-    {
-        dynamic MatchType { get; set; }
-    }
-
     public interface IHaveClaim : IResourceInterface
     {
         dynamic Claim { get; set; }
@@ -64987,6 +66102,31 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfCognitoUserPoolTypesRecoveryOptionRecoveryMechanisms : IResourceInterface
     {
         List<Humidifier.Cognito.UserPoolTypes.RecoveryOption> RecoveryMechanisms { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel4 : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolTypes.AcrLevelConfig Level4 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel2 : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolTypes.AcrLevelConfig Level2 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel3 : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolTypes.AcrLevelConfig Level3 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel1 : IResourceInterface
+    {
+        Humidifier.Cognito.UserPoolTypes.AcrLevelConfig Level1 { get; set; }
+    }
+
+    public interface IHaveAcrValue : IResourceInterface
+    {
+        dynamic AcrValue { get; set; }
     }
 
     public interface IHaveCognitoUserPoolTypesInviteMessageTemplateInviteMessageTemplate : IResourceInterface
@@ -65212,6 +66352,26 @@ namespace Humidifier.Interfaces
     public interface IHaveCognitoUserPoolDomainTypesFailoverTypeFailover : IResourceInterface
     {
         Humidifier.Cognito.UserPoolDomainTypes.FailoverType Failover { get; set; }
+    }
+
+    public interface IHaveLevel4 : IResourceInterface
+    {
+        dynamic Level4 { get; set; }
+    }
+
+    public interface IHaveLevel2 : IResourceInterface
+    {
+        dynamic Level2 { get; set; }
+    }
+
+    public interface IHaveLevel3 : IResourceInterface
+    {
+        dynamic Level3 { get; set; }
+    }
+
+    public interface IHaveLevel1 : IResourceInterface
+    {
+        dynamic Level1 { get; set; }
     }
 
     public interface IHaveCognitoUserPoolRegionalConfigurationAttachmentTypesInboundFederationInboundFederation : IResourceInterface
@@ -65539,11 +66699,6 @@ namespace Humidifier.Interfaces
         dynamic UseOnly { get; set; }
     }
 
-    public interface IHaveClientIdentifier : IResourceInterface
-    {
-        dynamic ClientIdentifier { get; set; }
-    }
-
     public interface IHaveConfigConnectorTypesAzureConnectorConfigurationAzure : IResourceInterface
     {
         Humidifier.Config.ConnectorTypes.AzureConnectorConfiguration Azure { get; set; }
@@ -65587,6 +66742,201 @@ namespace Humidifier.Interfaces
     public interface IHaveConcurrentExecutionRatePercentage : IResourceInterface
     {
         dynamic ConcurrentExecutionRatePercentage { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardFilterCriteriaAndConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria> AndConditions { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardFilterCriteriaOrConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria> OrConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConfigurationMetricConfiguration : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.MetricConfiguration MetricConfiguration { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesTimeRangeTimeRange : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.TimeRange TimeRange { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesDataSegmentFilterCriteriaFilters : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.DataSegmentFilterCriteria Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesStringFilterCriteriaAndConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.StringFilterCriteria> AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConditionMetricCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.MetricCondition MetricCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterCriteriaOrConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria> OrConditions { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterCriteriaAndConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria> AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesTagConditionTagCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.TagCondition TagCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesWidgetMetricMetrics : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.WidgetMetric> Metrics { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesGroupingGroupings : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.Grouping> Groupings { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConfigurationOverridesOverrides : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.MetricConfigurationOverrides Overrides { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricExpressionComponentMetricExpressionComponents : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.MetricExpressionComponent> MetricExpressionComponents { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricThresholdThresholds : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.MetricThreshold> Thresholds { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricFilterV2MetricFilters : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.MetricFilterV2> MetricFilters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesTagFilterValueValues : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsDashboardTypes.TagFilterValue> Values { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricDefinitionMetricDefinition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.MetricDefinition MetricDefinition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesWidgetMetricOverridesOverrides : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsDashboardTypes.WidgetMetricOverrides Overrides { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesTimeRangeTimeRange : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.TimeRange TimeRange { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesDataSegmentFilterCriteriaFilters : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.DataSegmentFilterCriteria Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesStringFilterCriteriaAndConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.StringFilterCriteria> AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricConditionMetricCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.MetricCondition MetricCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesFilterCriteriaOrConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria> OrConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesBooleanConditionBooleanCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.BooleanCondition BooleanCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesFilterCriteriaAndConditions : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria> AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesTagConditionTagCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.TagCondition TagCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesNumberConditionNumberCondition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.NumberCondition NumberCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesWidgetMetricMetrics : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.WidgetMetric> Metrics { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesFilterCriteriaFilters : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesGroupingGroupings : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.Grouping> Groupings { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesSortOrderSortOrder : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.SortOrder SortOrder { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesDataSegmentDataSegments : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.DataSegment> DataSegments { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricExpressionComponentMetricExpressionComponents : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.MetricExpressionComponent> MetricExpressionComponents { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricThresholdThresholds : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.MetricThreshold> Thresholds { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricFilterV2MetricFilters : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.MetricFilterV2> MetricFilters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesTagFilterValueValues : IResourceInterface
+    {
+        List<Humidifier.Connect.AnalyticsWidgetTypes.TagFilterValue> Values { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricDefinitionMetricDefinition : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.MetricDefinition MetricDefinition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesWidgetMetricOverridesOverrides : IResourceInterface
+    {
+        Humidifier.Connect.AnalyticsWidgetTypes.WidgetMetricOverrides Overrides { get; set; }
     }
 
     public interface IHaveStrict : IResourceInterface
@@ -65659,11 +67009,6 @@ namespace Humidifier.Interfaces
         Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementExpression Expression { get; set; }
     }
 
-    public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementConditionCondition : IResourceInterface
-    {
-        Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementCondition Condition { get; set; }
-    }
-
     public interface IHaveListOfConnectEvaluationFormTypesEvaluationFormItemEnablementSourceValueValues : IResourceInterface
     {
         List<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementSourceValue> Values { get; set; }
@@ -65672,6 +67017,36 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementSourceSource : IResourceInterface
     {
         Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementSource Source { get; set; }
+    }
+
+    public interface IHaveSegmentAttributeKey : IResourceInterface
+    {
+        dynamic SegmentAttributeKey { get; set; }
+    }
+
+    public interface IHaveContactAttributeKey : IResourceInterface
+    {
+        dynamic ContactAttributeKey { get; set; }
+    }
+
+    public interface IHaveEvaluationMetadataField : IResourceInterface
+    {
+        dynamic EvaluationMetadataField { get; set; }
+    }
+
+    public interface IHaveAiMetricsField : IResourceInterface
+    {
+        dynamic AiMetricsField { get; set; }
+    }
+
+    public interface IHaveContactField : IResourceInterface
+    {
+        dynamic ContactField { get; set; }
+    }
+
+    public interface IHaveNumericValue : IResourceInterface
+    {
+        dynamic NumericValue { get; set; }
     }
 
     public interface IHaveFormLanguage : IResourceInterface
@@ -65822,6 +67197,11 @@ namespace Humidifier.Interfaces
     public interface IHaveContactInteractionType : IResourceInterface
     {
         dynamic ContactInteractionType { get; set; }
+    }
+
+    public interface IHaveAutomatedParticipantRole : IResourceInterface
+    {
+        dynamic AutomatedParticipantRole { get; set; }
     }
 
     public interface IHaveConnectEvaluationFormTypesEvaluationFormTextQuestionAutomationAutomation : IResourceInterface
@@ -66019,24 +67399,9 @@ namespace Humidifier.Interfaces
         dynamic HighVolumeOutBound { get; set; }
     }
 
-    public interface IHaveMetricId : IResourceInterface
-    {
-        dynamic MetricId { get; set; }
-    }
-
     public interface IHaveListOfConnectMetricTypesMetricFilterMetricFilters : IResourceInterface
     {
         List<Humidifier.Connect.MetricTypes.MetricFilter> MetricFilters { get; set; }
-    }
-
-    public interface IHaveAWSIdentityArn : IResourceInterface
-    {
-        dynamic AWSIdentityArn { get; set; }
-    }
-
-    public interface IHaveConnectUserArn : IResourceInterface
-    {
-        dynamic ConnectUserArn { get; set; }
     }
 
     public interface IHaveCalculation : IResourceInterface
@@ -66047,11 +67412,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfConnectMetricTypesCalculationComponentCalculationComponents : IResourceInterface
     {
         List<Humidifier.Connect.MetricTypes.CalculationComponent> CalculationComponents { get; set; }
-    }
-
-    public interface IHaveMetricFilterKey : IResourceInterface
-    {
-        dynamic MetricFilterKey { get; set; }
     }
 
     public interface IHaveConnectMetricTypesMetricFilterBooleanConditionBooleanCondition : IResourceInterface
@@ -66209,6 +67569,16 @@ namespace Humidifier.Interfaces
         Humidifier.Connect.RuleTypes.CaseSlaConfiguration CaseSlaConfiguration { get; set; }
     }
 
+    public interface IHaveParticipantType : IResourceInterface
+    {
+        dynamic ParticipantType { get; set; }
+    }
+
+    public interface IHaveParticipantIdentifiers : IResourceInterface
+    {
+        dynamic ParticipantIdentifiers { get; set; }
+    }
+
     public interface IHaveTargetSlaMinutes : IResourceInterface
     {
         dynamic TargetSlaMinutes { get; set; }
@@ -66272,6 +67642,11 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectRuleTypesNotificationRecipientTypeRecipient : IResourceInterface
     {
         Humidifier.Connect.RuleTypes.NotificationRecipientType Recipient { get; set; }
+    }
+
+    public interface IHaveConnectRuleTypesAutoEvaluationParticipantSelectionParticipantSelection : IResourceInterface
+    {
+        Humidifier.Connect.RuleTypes.AutoEvaluationParticipantSelection ParticipantSelection { get; set; }
     }
 
     public interface IHaveEvaluationFormArn : IResourceInterface
@@ -66344,9 +67719,89 @@ namespace Humidifier.Interfaces
         Humidifier.Connect.TestCaseTypes.VoiceCallEntryPointParameters VoiceCallEntryPointParameters { get; set; }
     }
 
+    public interface IHaveInputValue : IResourceInterface
+    {
+        dynamic InputValue { get; set; }
+    }
+
+    public interface IHaveMaxTurns : IResourceInterface
+    {
+        dynamic MaxTurns { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerPersonaPersona : IResourceInterface
+    {
+        Humidifier.Connect.TestCaseTypes.SyntheticCustomerPersona Persona { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerScenarioScenario : IResourceInterface
+    {
+        Humidifier.Connect.TestCaseTypes.SyntheticCustomerScenario Scenario { get; set; }
+    }
+
+    public interface IHaveVoiceEngine : IResourceInterface
+    {
+        dynamic VoiceEngine { get; set; }
+    }
+
+    public interface IHaveDomainKnowledge : IResourceInterface
+    {
+        dynamic DomainKnowledge { get; set; }
+    }
+
+    public interface IHaveCooperativeness : IResourceInterface
+    {
+        dynamic Cooperativeness { get; set; }
+    }
+
+    public interface IHaveCommunicationStyle : IResourceInterface
+    {
+        dynamic CommunicationStyle { get; set; }
+    }
+
+    public interface IHaveVoice : IResourceInterface
+    {
+        dynamic Voice { get; set; }
+    }
+
+    public interface IHaveEmotionalState : IResourceInterface
+    {
+        dynamic EmotionalState { get; set; }
+    }
+
+    public interface IHaveGoal : IResourceInterface
+    {
+        dynamic Goal { get; set; }
+    }
+
+    public interface IHaveListOfConnectTestCaseTypesScenarioKnownInputKnownInputs : IResourceInterface
+    {
+        List<Humidifier.Connect.TestCaseTypes.ScenarioKnownInput> KnownInputs { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesScenarioStopConditionsStopConditions : IResourceInterface
+    {
+        Humidifier.Connect.TestCaseTypes.ScenarioStopConditions StopConditions { get; set; }
+    }
+
+    public interface IHaveInitialQuery : IResourceInterface
+    {
+        dynamic InitialQuery { get; set; }
+    }
+
+    public interface IHaveExpectedOutcome : IResourceInterface
+    {
+        dynamic ExpectedOutcome { get; set; }
+    }
+
     public interface IHaveSourcePhoneNumber : IResourceInterface
     {
         dynamic SourcePhoneNumber { get; set; }
+    }
+
+    public interface IHaveTranscriptionLanguageCodes : IResourceInterface
+    {
+        dynamic TranscriptionLanguageCodes { get; set; }
     }
 
     public interface IHaveAfterContactWorkMode : IResourceInterface
@@ -67559,6 +69014,16 @@ namespace Humidifier.Interfaces
         Humidifier.DLM.LifecyclePolicyTypes.EncryptionConfiguration EncryptionConfiguration { get; set; }
     }
 
+    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetDestinations : IResourceInterface
+    {
+        List<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget> Destinations { get; set; }
+    }
+
+    public interface IHaveDLMLifecyclePolicyTypesCopyIntervalCopyInterval : IResourceInterface
+    {
+        Humidifier.DLM.LifecyclePolicyTypes.CopyInterval CopyInterval { get; set; }
+    }
+
     public interface IHaveDLMLifecyclePolicyTypesCrossRegionCopyDeprecateRuleDeprecateRule : IResourceInterface
     {
         Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyDeprecateRule DeprecateRule { get; set; }
@@ -68532,6 +69997,36 @@ namespace Humidifier.Interfaces
     public interface IHaveWitnessRegion : IResourceInterface
     {
         dynamic WitnessRegion { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesPointInTimeTargetTarget : IResourceInterface
+    {
+        Humidifier.DSQL.ClusterTypes.PointInTimeTarget Target { get; set; }
+    }
+
+    public interface IHaveSourceClusterIdentifier : IResourceInterface
+    {
+        dynamic SourceClusterIdentifier { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesTimespecTimespec : IResourceInterface
+    {
+        Humidifier.DSQL.ClusterTypes.Timespec Timespec { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesPointInTimeSourcePointInTime : IResourceInterface
+    {
+        Humidifier.DSQL.ClusterTypes.PointInTimeSource PointInTime { get; set; }
+    }
+
+    public interface IHaveNanoseconds : IResourceInterface
+    {
+        dynamic Nanoseconds { get; set; }
+    }
+
+    public interface IHaveDSQLStreamTypesKinesisTargetDefinitionKinesis : IResourceInterface
+    {
+        Humidifier.DSQL.StreamTypes.KinesisTargetDefinition Kinesis { get; set; }
     }
 
     public interface IHaveDatabaseTableName : IResourceInterface
@@ -69804,6 +71299,16 @@ namespace Humidifier.Interfaces
         dynamic EnvironmentConfigurationName { get; set; }
     }
 
+    public interface IHaveDataZoneProjectTypesEnvironmentResolvedAccountEnvironmentResolvedAccount : IResourceInterface
+    {
+        Humidifier.DataZone.ProjectTypes.EnvironmentResolvedAccount EnvironmentResolvedAccount { get; set; }
+    }
+
+    public interface IHaveSourceAccountPoolId : IResourceInterface
+    {
+        dynamic SourceAccountPoolId { get; set; }
+    }
+
     public interface IHaveDataZoneProjectTypesMemberMember : IResourceInterface
     {
         Humidifier.DataZone.ProjectTypes.Member Member { get; set; }
@@ -69817,11 +71322,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataZoneProjectProfileTypesAwsAccountAwsAccount : IResourceInterface
     {
         Humidifier.DataZone.ProjectProfileTypes.AwsAccount AwsAccount { get; set; }
-    }
-
-    public interface IHaveEnvironmentBlueprintId : IResourceInterface
-    {
-        dynamic EnvironmentBlueprintId { get; set; }
     }
 
     public interface IHaveDataZoneProjectProfileTypesEnvironmentConfigurationParametersDetailsConfigurationParameters : IResourceInterface
@@ -69939,9 +71439,19 @@ namespace Humidifier.Interfaces
         dynamic ScriptBody { get; set; }
     }
 
+    public interface IHaveDeadlineFleetTypesRegionSelectionConfigurationRegionSelection : IResourceInterface
+    {
+        Humidifier.Deadline.FleetTypes.RegionSelectionConfiguration RegionSelection { get; set; }
+    }
+
     public interface IHaveLastUsedTtlHours : IResourceInterface
     {
         dynamic LastUsedTtlHours { get; set; }
+    }
+
+    public interface IHaveListOfDeadlineFleetTypesRegionConfigurationRegions : IResourceInterface
+    {
+        List<Humidifier.Deadline.FleetTypes.RegionConfiguration> Regions { get; set; }
     }
 
     public interface IHaveDeadlineFleetTypesPersistentVolumeConfigurationPersistentVolumeConfiguration : IResourceInterface
@@ -69952,6 +71462,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeadlineFleetTypesServiceManagedEc2InstanceMarketOptionsInstanceMarketOptions : IResourceInterface
     {
         Humidifier.Deadline.FleetTypes.ServiceManagedEc2InstanceMarketOptions InstanceMarketOptions { get; set; }
+    }
+
+    public interface IHaveDeadlineFleetTypesMultiRegionConfigurationMultiRegionConfiguration : IResourceInterface
+    {
+        Humidifier.Deadline.FleetTypes.MultiRegionConfiguration MultiRegionConfiguration { get; set; }
     }
 
     public interface IHaveDeadlineFleetTypesServiceManagedEc2InstanceCapabilitiesInstanceCapabilities : IResourceInterface
@@ -69989,9 +71504,9 @@ namespace Humidifier.Interfaces
         dynamic ResourceConfigurationArns { get; set; }
     }
 
-    public interface IHaveRootPrefix : IResourceInterface
+    public interface IHaveDeadlineQueueTypesMultiRegionJobAttachmentSettingsMultiRegionSettings : IResourceInterface
     {
-        dynamic RootPrefix { get; set; }
+        Humidifier.Deadline.QueueTypes.MultiRegionJobAttachmentSettings MultiRegionSettings { get; set; }
     }
 
     public interface IHaveRunAs : IResourceInterface
@@ -70007,6 +71522,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeadlineQueueTypesWindowsUserWindows : IResourceInterface
     {
         Humidifier.Deadline.QueueTypes.WindowsUser Windows { get; set; }
+    }
+
+    public interface IHaveListOfDeadlineQueueTypesRegionalJobAttachmentSettingRegions : IResourceInterface
+    {
+        List<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting> Regions { get; set; }
     }
 
     public interface IHaveDeadlineQueueTypesPriorityBalancedSchedulingConfigurationPriorityBalanced : IResourceInterface
@@ -72024,6 +73544,11 @@ namespace Humidifier.Interfaces
         Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion VpcLattice { get; set; }
     }
 
+    public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionGlobalAccelerator : IResourceInterface
+    {
+        Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion GlobalAccelerator { get; set; }
+    }
+
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcPeering : IResourceInterface
     {
         Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion VpcPeering { get; set; }
@@ -72047,6 +73572,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionNatGateway : IResourceInterface
     {
         Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion NatGateway { get; set; }
+    }
+
+    public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionApiGatewayV2 : IResourceInterface
+    {
+        Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion ApiGatewayV2 { get; set; }
     }
 
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionLambda : IResourceInterface
@@ -72094,6 +73624,16 @@ namespace Humidifier.Interfaces
         dynamic BgpLogOutputFormat { get; set; }
     }
 
+    public interface IHaveListOfEC2VPNConnectionTypesAdditionalKeyExchangeMethodsRequestListValueKeyExchangeMethods : IResourceInterface
+    {
+        List<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue> KeyExchangeMethods { get; set; }
+    }
+
+    public interface IHaveAdditionalKeyExchangeRound : IResourceInterface
+    {
+        dynamic AdditionalKeyExchangeRound { get; set; }
+    }
+
     public interface IHaveEC2VPNConnectionTypesCloudwatchLogOptionsSpecificationCloudwatchLogOptions : IResourceInterface
     {
         Humidifier.EC2.VPNConnectionTypes.CloudwatchLogOptionsSpecification CloudwatchLogOptions { get; set; }
@@ -72119,9 +73659,9 @@ namespace Humidifier.Interfaces
         dynamic StartupAction { get; set; }
     }
 
-    public interface IHaveJsonListOfPhase2AdditionalKeyExchanges : IResourceInterface
+    public interface IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase2AdditionalKeyExchanges : IResourceInterface
     {
-        List<dynamic> Phase2AdditionalKeyExchanges { get; set; }
+        List<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification> Phase2AdditionalKeyExchanges { get; set; }
     }
 
     public interface IHaveTunnelInsideCidr : IResourceInterface
@@ -72164,9 +73704,9 @@ namespace Humidifier.Interfaces
         dynamic DPDTimeoutAction { get; set; }
     }
 
-    public interface IHaveJsonListOfPhase1AdditionalKeyExchanges : IResourceInterface
+    public interface IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase1AdditionalKeyExchanges : IResourceInterface
     {
-        List<dynamic> Phase1AdditionalKeyExchanges { get; set; }
+        List<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification> Phase1AdditionalKeyExchanges { get; set; }
     }
 
     public interface IHavePhase2LifetimeSeconds : IResourceInterface
@@ -72259,9 +73799,24 @@ namespace Humidifier.Interfaces
         dynamic PublicSigningKeyEndpoint { get; set; }
     }
 
+    public interface IHaveListOfEC2VolumeTypesStandbyAvailabilityZoneStandbyAvailabilityZones : IResourceInterface
+    {
+        List<Humidifier.EC2.VolumeTypes.StandbyAvailabilityZone> StandbyAvailabilityZones { get; set; }
+    }
+
+    public interface IHaveForceDetachStandby : IResourceInterface
+    {
+        dynamic ForceDetachStandby { get; set; }
+    }
+
     public interface IHaveCategories : IResourceInterface
     {
         dynamic Categories { get; set; }
+    }
+
+    public interface IHaveLogoImageBlob : IResourceInterface
+    {
+        dynamic LogoImageBlob { get; set; }
     }
 
     public interface IHaveListOfECRRegistryScanningConfigurationTypesRepositoryFilterRepositoryFilters : IResourceInterface
@@ -73374,11 +74929,6 @@ namespace Humidifier.Interfaces
         Humidifier.ECS.TaskDefinitionTypes.NvidiaMpsAllocation NvidiaMps { get; set; }
     }
 
-    public interface IHaveAttestationPolicy : IResourceInterface
-    {
-        dynamic AttestationPolicy { get; set; }
-    }
-
     public interface IHaveECSTaskDefinitionTypesEFSVolumeConfigurationEFSVolumeConfiguration : IResourceInterface
     {
         Humidifier.ECS.TaskDefinitionTypes.EFSVolumeConfiguration EFSVolumeConfiguration { get; set; }
@@ -73787,11 +75337,6 @@ namespace Humidifier.Interfaces
     public interface IHaveNodeUnhealthyReason : IResourceInterface
     {
         dynamic NodeUnhealthyReason { get; set; }
-    }
-
-    public interface IHaveRepairAction : IResourceInterface
-    {
-        dynamic RepairAction { get; set; }
     }
 
     public interface IHaveMinRepairWaitTimeMins : IResourceInterface
@@ -75004,6 +76549,11 @@ namespace Humidifier.Interfaces
         dynamic IgnoreClientCertificateExpiry { get; set; }
     }
 
+    public interface IHaveListOfElasticLoadBalancingV2ListenerTypesClientCertificateIdentityFilterClientCertificateIdentityFilters : IResourceInterface
+    {
+        List<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter> ClientCertificateIdentityFilters { get; set; }
+    }
+
     public interface IHaveElasticLoadBalancingV2ListenerRuleTypesFixedResponseConfigFixedResponseConfig : IResourceInterface
     {
         Humidifier.ElasticLoadBalancingV2.ListenerRuleTypes.FixedResponseConfig FixedResponseConfig { get; set; }
@@ -75124,6 +76674,11 @@ namespace Humidifier.Interfaces
         dynamic PrivateIPv4Address { get; set; }
     }
 
+    public interface IHaveSecretStatus : IResourceInterface
+    {
+        dynamic SecretStatus { get; set; }
+    }
+
     public interface IHaveQuicServerId : IResourceInterface
     {
         dynamic QuicServerId { get; set; }
@@ -75144,14 +76699,14 @@ namespace Humidifier.Interfaces
         Humidifier.Elasticsearch.DomainTypes.MasterUserOptions MasterUserOptions { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesColdStorageOptionsColdStorageOptions : IResourceInterface
-    {
-        Humidifier.Elasticsearch.DomainTypes.ColdStorageOptions ColdStorageOptions { get; set; }
-    }
-
     public interface IHaveElasticsearchDomainTypesZoneAwarenessConfigZoneAwarenessConfig : IResourceInterface
     {
         Humidifier.Elasticsearch.DomainTypes.ZoneAwarenessConfig ZoneAwarenessConfig { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesColdStorageOptionsColdStorageOptions : IResourceInterface
+    {
+        Humidifier.Elasticsearch.DomainTypes.ColdStorageOptions ColdStorageOptions { get; set; }
     }
 
     public interface IHaveElementalInferenceFeedTypesDataSourceConfigurationDataSourceConfiguration : IResourceInterface
@@ -75907,11 +77462,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDynDicOfTargets : IResourceInterface
     {
         Dictionary<string, dynamic> Targets { get; set; }
-    }
-
-    public interface IHaveStartAfter : IResourceInterface
-    {
-        dynamic StartAfter { get; set; }
     }
 
     public interface IHaveEmptyTargetResolutionMode : IResourceInterface
@@ -78269,11 +79819,6 @@ namespace Humidifier.Interfaces
         dynamic Nanos { get; set; }
     }
 
-    public interface IHaveSeconds : IResourceInterface
-    {
-        dynamic Seconds { get; set; }
-    }
-
     public interface IHaveAuthorizationStrategy : IResourceInterface
     {
         dynamic AuthorizationStrategy { get; set; }
@@ -78309,9 +79854,74 @@ namespace Humidifier.Interfaces
         Humidifier.HealthLake.FHIRDatastoreTypes.KmsEncryptionConfig KmsEncryptionConfig { get; set; }
     }
 
+    public interface IHaveListOfIAMOIDCProviderTypesContextProviderKeyDefinitionKeyDefinitionList : IResourceInterface
+    {
+        List<Humidifier.IAM.OIDCProviderTypes.ContextProviderKeyDefinition> KeyDefinitionList { get; set; }
+    }
+
+    public interface IHaveListOfIAMSAMLProviderTypesContextProviderKeyDefinitionKeyDefinitionList : IResourceInterface
+    {
+        List<Humidifier.IAM.SAMLProviderTypes.ContextProviderKeyDefinition> KeyDefinitionList { get; set; }
+    }
+
     public interface IHavePasswordResetRequired : IResourceInterface
     {
         dynamic PasswordResetRequired { get; set; }
+    }
+
+    public interface IHaveOidcIssuerUri : IResourceInterface
+    {
+        dynamic OidcIssuerUri { get; set; }
+    }
+
+    public interface IHaveOidcDiscoveryUri : IResourceInterface
+    {
+        dynamic OidcDiscoveryUri { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesX509X509 : IResourceInterface
+    {
+        Humidifier.IAM.WorkloadIdentityProviderTypes.X509 X509 { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesJwtVerifierJWT : IResourceInterface
+    {
+        Humidifier.IAM.WorkloadIdentityProviderTypes.JwtVerifier JWT { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesX509VerifierX509 : IResourceInterface
+    {
+        Humidifier.IAM.WorkloadIdentityProviderTypes.X509Verifier X509 { get; set; }
+    }
+
+    public interface IHaveListOfIAMWorkloadIdentityProviderTypesX509SignerSigners : IResourceInterface
+    {
+        List<Humidifier.IAM.WorkloadIdentityProviderTypes.X509Signer> Signers { get; set; }
+    }
+
+    public interface IHaveSigningDelayInHours : IResourceInterface
+    {
+        dynamic SigningDelayInHours { get; set; }
+    }
+
+    public interface IHaveCertificateAuthorityId : IResourceInterface
+    {
+        dynamic CertificateAuthorityId { get; set; }
+    }
+
+    public interface IHaveBundleEndpointUrl : IResourceInterface
+    {
+        dynamic BundleEndpointUrl { get; set; }
+    }
+
+    public interface IHaveTemplateDefinitionArn : IResourceInterface
+    {
+        dynamic TemplateDefinitionArn { get; set; }
+    }
+
+    public interface IHaveMapOfIAMWorkloadIdentityTemplateTypesReplacementValuesItemsReplacementValues : IResourceInterface
+    {
+        Dictionary<string, Humidifier.IAM.WorkloadIdentityTemplateTypes.ReplacementValuesItems> ReplacementValues { get; set; }
     }
 
     public interface IHavePlaybackConfigurationArn : IResourceInterface
@@ -78779,9 +80389,44 @@ namespace Humidifier.Interfaces
         dynamic OneTime { get; set; }
     }
 
+    public interface IHavetlsCertificate : IResourceInterface
+    {
+        dynamic tlsCertificate { get; set; }
+    }
+
+    public interface IHavesecurityGroups : IResourceInterface
+    {
+        dynamic securityGroups { get; set; }
+    }
+
+    public interface IHavecodeConnectionsHostArn : IResourceInterface
+    {
+        dynamic codeConnectionsHostArn { get; set; }
+    }
+
+    public interface IHavevpcId : IResourceInterface
+    {
+        dynamic vpcId { get; set; }
+    }
+
+    public interface IHavevpcEndpointId : IResourceInterface
+    {
+        dynamic vpcEndpointId { get; set; }
+    }
+
+    public interface IHavesubnetIds : IResourceInterface
+    {
+        dynamic subnetIds { get; set; }
+    }
+
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesCreateGitLabSelfManagedIntegrationDetailgitlabSelfManaged : IResourceInterface
     {
         Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CreateGitLabSelfManagedIntegrationDetail gitlabSelfManaged { get; set; }
+    }
+
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesCreateGitHubEnterpriseIntegrationDetailgithubEnterprise : IResourceInterface
+    {
+        Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CreateGitHubEnterpriseIntegrationDetail githubEnterprise { get; set; }
     }
 
     public interface IHaveaccessToken : IResourceInterface
@@ -78789,9 +80434,9 @@ namespace Humidifier.Interfaces
         dynamic accessToken { get; set; }
     }
 
-    public interface IHaveinstanceUrl : IResourceInterface
+    public interface IHavemanifestCode : IResourceInterface
     {
-        dynamic instanceUrl { get; set; }
+        dynamic manifestCode { get; set; }
     }
 
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitLabSelfManagedIntegrationDetailgitlabSelfManaged : IResourceInterface
@@ -78799,19 +80444,24 @@ namespace Humidifier.Interfaces
         Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitLabSelfManagedIntegrationDetail gitlabSelfManaged { get; set; }
     }
 
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubEnterpriseServerIntegrationDetailgithubEnterpriseServer : IResourceInterface
+    {
+        Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubEnterpriseServerIntegrationDetail githubEnterpriseServer { get; set; }
+    }
+
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubIntegrationDetailgithub : IResourceInterface
     {
         Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubIntegrationDetail github { get; set; }
     }
 
-    public interface IHavecode : IResourceInterface
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesGitHubEnterpriseServerAppRegistrationDetailappRegistration : IResourceInterface
     {
-        dynamic code { get; set; }
+        Humidifier.InspectorV2.CodeSecurityIntegrationTypes.GitHubEnterpriseServerAppRegistrationDetail appRegistration { get; set; }
     }
 
-    public interface IHaveinstallationId : IResourceInterface
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubEnterpriseServerAppInstallationDetailappInstallation : IResourceInterface
     {
-        dynamic installationId { get; set; }
+        Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubEnterpriseServerAppInstallationDetail appInstallation { get; set; }
     }
 
     public interface IHaveauthCode : IResourceInterface
@@ -79124,6 +80774,16 @@ namespace Humidifier.Interfaces
         Humidifier.InspectorV2.FilterTypes.StringFilter FilePath { get; set; }
     }
 
+    public interface IHaveInspectorV2FilterTypesRuntimeReachabilityReasonFilterRuntimeReachabilityReason : IResourceInterface
+    {
+        Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityReasonFilter RuntimeReachabilityReason { get; set; }
+    }
+
+    public interface IHaveInspectorV2FilterTypesRuntimeReachabilityFilterRuntimeReachability : IResourceInterface
+    {
+        Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityFilter RuntimeReachability { get; set; }
+    }
+
     public interface IHaveInspectorV2FilterTypesStringFilterArchitecture : IResourceInterface
     {
         Humidifier.InspectorV2.FilterTypes.StringFilter Architecture { get; set; }
@@ -79142,6 +80802,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInspectorV2FilterTypesStringFilterSourceLayerHash : IResourceInterface
     {
         Humidifier.InspectorV2.FilterTypes.StringFilter SourceLayerHash { get; set; }
+    }
+
+    public interface IHaveInspectorV2FilterTypesPurlQualifierFilterPurlQualifier : IResourceInterface
+    {
+        Humidifier.InspectorV2.FilterTypes.PurlQualifierFilter PurlQualifier { get; set; }
     }
 
     public interface IHaveInspectorV2FilterTypesStringFilterSourceLambdaLayerArn : IResourceInterface
@@ -82684,11 +84349,6 @@ namespace Humidifier.Interfaces
         Humidifier.LakeFormation.PermissionsTypes.TableWithColumnsResource TableWithColumnsResource { get; set; }
     }
 
-    public interface IHaveLakeFormationPermissionsTypesTableWildcardTableWildcard : IResourceInterface
-    {
-        Humidifier.LakeFormation.PermissionsTypes.TableWildcard TableWildcard { get; set; }
-    }
-
     public interface IHaveLakeFormationPermissionsTypesColumnWildcardColumnWildcard : IResourceInterface
     {
         Humidifier.LakeFormation.PermissionsTypes.ColumnWildcard ColumnWildcard { get; set; }
@@ -82737,11 +84397,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLakeFormationPrincipalPermissionsTypesCatalogResourceCatalog : IResourceInterface
     {
         Humidifier.LakeFormation.PrincipalPermissionsTypes.CatalogResource Catalog { get; set; }
-    }
-
-    public interface IHaveTableWildcard : IResourceInterface
-    {
-        dynamic TableWildcard { get; set; }
     }
 
     public interface IHaveLakeFormationPrincipalPermissionsTypesColumnWildcardColumnWildcard : IResourceInterface
@@ -84069,31 +85724,6 @@ namespace Humidifier.Interfaces
         dynamic ReportEndDate { get; set; }
     }
 
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesSecretsManagerCredentialsProviderSecretsManagerCredentialsProvider : IResourceInterface
-    {
-        Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.SecretsManagerCredentialsProvider SecretsManagerCredentialsProvider { get; set; }
-    }
-
-    public interface IHaveProvisioningStatus : IResourceInterface
-    {
-        dynamic ProvisioningStatus { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesServerSettingsServerSettings : IResourceInterface
-    {
-        Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.ServerSettings ServerSettings { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesCredentialsProviderRdsSalCredentialsProvider : IResourceInterface
-    {
-        Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.CredentialsProvider RdsSalCredentialsProvider { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesRdsSalSettingsRdsSalSettings : IResourceInterface
-    {
-        Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.RdsSalSettings RdsSalSettings { get; set; }
-    }
-
     public interface IHaveAllowPublicOverrides : IResourceInterface
     {
         dynamic AllowPublicOverrides { get; set; }
@@ -84922,6 +86552,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTotalApplications : IResourceInterface
     {
         dynamic TotalApplications { get; set; }
+    }
+
+    public interface IHaveHealthStatus : IResourceInterface
+    {
+        dynamic HealthStatus { get; set; }
     }
 
     public interface IHaveMPAApprovalTeamTypesMofNApprovalStrategyMofN : IResourceInterface
@@ -86184,14 +87819,39 @@ namespace Humidifier.Interfaces
         Humidifier.MediaConnect.RouterOutputTypes.SecretsManagerEndpointEncryptionConfiguration SecretsManager { get; set; }
     }
 
+    public interface IHaveSwitchingMode : IResourceInterface
+    {
+        dynamic SwitchingMode { get; set; }
+    }
+
+    public interface IHaveMediaConnectRouterOutputTypesFabricSwitchingConfigurationSwitchingConfiguration : IResourceInterface
+    {
+        Humidifier.MediaConnect.RouterOutputTypes.FabricSwitchingConfiguration SwitchingConfiguration { get; set; }
+    }
+
     public interface IHaveRecoveryLatencyMode : IResourceInterface
     {
         dynamic RecoveryLatencyMode { get; set; }
     }
 
+    public interface IHaveImmediate : IResourceInterface
+    {
+        dynamic Immediate { get; set; }
+    }
+
+    public interface IHaveMediaConnectRouterOutputTypesKeyFrameFabricSwitchingConfigurationKeyFrame : IResourceInterface
+    {
+        Humidifier.MediaConnect.RouterOutputTypes.KeyFrameFabricSwitchingConfiguration KeyFrame { get; set; }
+    }
+
     public interface IHaveMediaConnectRouterOutputTypesFlowTransitEncryptionKeyConfigurationEncryptionKeyConfiguration : IResourceInterface
     {
         Humidifier.MediaConnect.RouterOutputTypes.FlowTransitEncryptionKeyConfiguration EncryptionKeyConfiguration { get; set; }
+    }
+
+    public interface IHaveKeyFrameWaitMilliseconds : IResourceInterface
+    {
+        dynamic KeyFrameWaitMilliseconds { get; set; }
     }
 
     public interface IHaveMediaConnectRouterOutputTypesPreferredDayTimeMaintenanceConfigurationPreferredDayTime : IResourceInterface
@@ -86424,19 +88084,19 @@ namespace Humidifier.Interfaces
         dynamic Spec { get; set; }
     }
 
-    public interface IHaveSceneCut : IResourceInterface
-    {
-        dynamic SceneCut { get; set; }
-    }
-
-    public interface IHaveEmbeddingFrequency : IResourceInterface
-    {
-        dynamic EmbeddingFrequency { get; set; }
-    }
-
     public interface IHaveTargetPsnr : IResourceInterface
     {
         dynamic TargetPsnr { get; set; }
+    }
+
+    public interface IHavePsnrLf : IResourceInterface
+    {
+        dynamic PsnrLf { get; set; }
+    }
+
+    public interface IHavePsnrHf : IResourceInterface
+    {
+        dynamic PsnrHf { get; set; }
     }
 
     public interface IHaveDrcProfile : IResourceInterface
@@ -86914,6 +88574,11 @@ namespace Humidifier.Interfaces
         Humidifier.MediaLive.ChannelTypes.Scte27DvbSubSourceSettings Scte27SourceSettings { get; set; }
     }
 
+    public interface IHaveMediaLiveChannelTypesWebvttSourceSettingsWebvttSourceSettings : IResourceInterface
+    {
+        Humidifier.MediaLive.ChannelTypes.WebvttSourceSettings WebvttSourceSettings { get; set; }
+    }
+
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsAribSourceSettings : IResourceInterface
     {
         Humidifier.MediaLive.ChannelTypes.EmptyConfigurationSettings AribSourceSettings { get; set; }
@@ -86977,6 +88642,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWatermarkIdLength : IResourceInterface
     {
         dynamic WatermarkIdLength { get; set; }
+    }
+
+    public interface IHaveMediaLiveChannelTypesAbWatermarkingVmaskProfileVmaskProfile : IResourceInterface
+    {
+        Humidifier.MediaLive.ChannelTypes.AbWatermarkingVmaskProfile VmaskProfile { get; set; }
     }
 
     public interface IHaveListOfMediaLiveChannelTypesOutputLocationRefAdditionalDestinationsAlternateDestinations : IResourceInterface
@@ -87132,6 +88802,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaLiveChannelTypesEmbeddedCaptionPositionSettingsPosition : IResourceInterface
     {
         Humidifier.MediaLive.ChannelTypes.EmbeddedCaptionPositionSettings Position { get; set; }
+    }
+
+    public interface IHaveCaptionServiceChannel : IResourceInterface
+    {
+        dynamic CaptionServiceChannel { get; set; }
+    }
+
+    public interface IHaveEmbeddedMode : IResourceInterface
+    {
+        dynamic EmbeddedMode { get; set; }
     }
 
     public interface IHaveScte20Detection : IResourceInterface
@@ -87387,6 +89067,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSyntax : IResourceInterface
     {
         dynamic Syntax { get; set; }
+    }
+
+    public interface IHaveMediaLiveChannelTypesDolbyVision84SettingsDolbyVision84Settings : IResourceInterface
+    {
+        Humidifier.MediaLive.ChannelTypes.DolbyVision84Settings DolbyVision84Settings { get; set; }
     }
 
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsDolbyVision81Settings : IResourceInterface
@@ -87979,9 +89664,19 @@ namespace Humidifier.Interfaces
         Humidifier.MediaLive.ChannelTypes.MotionGraphicsSettings MotionGraphicsSettings { get; set; }
     }
 
+    public interface IHaveListOfMediaLiveChannelTypesMotionGraphicsOverlayMotionGraphicsOverlays : IResourceInterface
+    {
+        List<Humidifier.MediaLive.ChannelTypes.MotionGraphicsOverlay> MotionGraphicsOverlays { get; set; }
+    }
+
     public interface IHaveMotionGraphicsInsertion : IResourceInterface
     {
         dynamic MotionGraphicsInsertion { get; set; }
+    }
+
+    public interface IHaveVideoDescriptionNames : IResourceInterface
+    {
+        dynamic VideoDescriptionNames { get; set; }
     }
 
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsHtmlMotionGraphicsSettings : IResourceInterface
@@ -88589,6 +90284,16 @@ namespace Humidifier.Interfaces
         List<Humidifier.MediaLive.InputTypes.MulticastSource> Sources { get; set; }
     }
 
+    public interface IHaveSecondaryUrl : IResourceInterface
+    {
+        dynamic SecondaryUrl { get; set; }
+    }
+
+    public interface IHaveSecondarySourceIp : IResourceInterface
+    {
+        dynamic SecondarySourceIp { get; set; }
+    }
+
     public interface IHaveListOfMediaLiveInputTypesRouterDestinationSettingsDestinations : IResourceInterface
     {
         List<Humidifier.MediaLive.InputTypes.RouterDestinationSettings> Destinations { get; set; }
@@ -88657,11 +90362,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDnsAddresses : IResourceInterface
     {
         dynamic DnsAddresses { get; set; }
-    }
-
-    public interface IHaveSubnetMask : IResourceInterface
-    {
-        dynamic SubnetMask { get; set; }
     }
 
     public interface IHaveInputResolution : IResourceInterface
@@ -89279,9 +90979,14 @@ namespace Humidifier.Interfaces
         dynamic TargetService { get; set; }
     }
 
-    public interface IHaveRunCondition : IResourceInterface
+    public interface IHaveNodeFilter : IResourceInterface
     {
-        dynamic RunCondition { get; set; }
+        dynamic NodeFilter { get; set; }
+    }
+
+    public interface IHaveTagFilter : IResourceInterface
+    {
+        dynamic TagFilter { get; set; }
     }
 
     public interface IHaveTtlMinimumSeconds : IResourceInterface
@@ -89307,11 +91012,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorPlaybackConfigurationTypesVastResponseVastResponse : IResourceInterface
     {
         Humidifier.MediaTailor.PlaybackConfigurationTypes.VastResponse VastResponse { get; set; }
-    }
-
-    public interface IHavePublishOptInEventTypes : IResourceInterface
-    {
-        dynamic PublishOptInEventTypes { get; set; }
     }
 
     public interface IHaveMaxConcurrentAdsRequests : IResourceInterface
@@ -89357,11 +91057,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorPlaybackConfigurationTypesClientSideBeaconingConfigurationClientSide : IResourceInterface
     {
         Humidifier.MediaTailor.PlaybackConfigurationTypes.ClientSideBeaconingConfiguration ClientSide { get; set; }
-    }
-
-    public interface IHaveStartUrl : IResourceInterface
-    {
-        dynamic StartUrl { get; set; }
     }
 
     public interface IHaveEndUrl : IResourceInterface
@@ -89689,9 +91384,19 @@ namespace Humidifier.Interfaces
         dynamic VectorSearchDimension { get; set; }
     }
 
+    public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributePredicateAttributeFilters : IResourceInterface
+    {
+        List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate> AttributeFilters { get; set; }
+    }
+
     public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeAttributeFilters : IResourceInterface
     {
         List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute> AttributeFilters { get; set; }
+    }
+
+    public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeFilterGroupAttributeFilterGroups : IResourceInterface
+    {
+        List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup> AttributeFilterGroups { get; set; }
     }
 
     public interface IHavePrivateIps : IResourceInterface
@@ -90139,6 +91844,176 @@ namespace Humidifier.Interfaces
         dynamic NotificationHubStatusReason { get; set; }
     }
 
+    public interface IHaveOrdsVersion : IResourceInterface
+    {
+        dynamic OrdsVersion { get; set; }
+    }
+
+    public interface IHaveApexVersion : IResourceInterface
+    {
+        dynamic ApexVersion { get; set; }
+    }
+
+    public interface IHaveHigh : IResourceInterface
+    {
+        dynamic High { get; set; }
+    }
+
+    public interface IHaveLow : IResourceInterface
+    {
+        dynamic Low { get; set; }
+    }
+
+    public interface IHaveDedicated : IResourceInterface
+    {
+        dynamic Dedicated { get; set; }
+    }
+
+    public interface IHaveMongoDbUrl : IResourceInterface
+    {
+        dynamic MongoDbUrl { get; set; }
+    }
+
+    public interface IHaveMachineLearningNotebookUrl : IResourceInterface
+    {
+        dynamic MachineLearningNotebookUrl { get; set; }
+    }
+
+    public interface IHaveOrdsUrl : IResourceInterface
+    {
+        dynamic OrdsUrl { get; set; }
+    }
+
+    public interface IHaveApexUrl : IResourceInterface
+    {
+        dynamic ApexUrl { get; set; }
+    }
+
+    public interface IHaveGraphStudioUrl : IResourceInterface
+    {
+        dynamic GraphStudioUrl { get; set; }
+    }
+
+    public interface IHaveSqlDevWebUrl : IResourceInterface
+    {
+        dynamic SqlDevWebUrl { get; set; }
+    }
+
+    public interface IHaveTimeOfAutoRefreshStart : IResourceInterface
+    {
+        dynamic TimeOfAutoRefreshStart { get; set; }
+    }
+
+    public interface IHaveRefreshableMode : IResourceInterface
+    {
+        dynamic RefreshableMode { get; set; }
+    }
+
+    public interface IHaveAutoRefreshFrequencyInSeconds : IResourceInterface
+    {
+        dynamic AutoRefreshFrequencyInSeconds { get; set; }
+    }
+
+    public interface IHaveAutoRefreshPointLagInSeconds : IResourceInterface
+    {
+        dynamic AutoRefreshPointLagInSeconds { get; set; }
+    }
+
+    public interface IHaveRemoteDisasterRecoveryType : IResourceInterface
+    {
+        dynamic RemoteDisasterRecoveryType { get; set; }
+    }
+
+    public interface IHaveLagTimeInSeconds : IResourceInterface
+    {
+        dynamic LagTimeInSeconds { get; set; }
+    }
+
+    public interface IHaveMaxIdleTimeInMinutes : IResourceInterface
+    {
+        dynamic MaxIdleTimeInMinutes { get; set; }
+    }
+
+    public interface IHaveIsSnapshotStandby : IResourceInterface
+    {
+        dynamic IsSnapshotStandby { get; set; }
+    }
+
+    public interface IHaveDisasterRecoveryType : IResourceInterface
+    {
+        dynamic DisasterRecoveryType { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesAwsEncryptionKeyConfigurationAwsEncryptionKey : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.AwsEncryptionKeyConfiguration AwsEncryptionKey { get; set; }
+    }
+
+    public interface IHaveRepeatCadence : IResourceInterface
+    {
+        dynamic RepeatCadence { get; set; }
+    }
+
+    public interface IHaveTimeOfBackup : IResourceInterface
+    {
+        dynamic TimeOfBackup { get; set; }
+    }
+
+    public interface IHaveUseLatestAvailableBackupTimestamp : IResourceInterface
+    {
+        dynamic UseLatestAvailableBackupTimestamp { get; set; }
+    }
+
+    public interface IHavePoolSize : IResourceInterface
+    {
+        dynamic PoolSize { get; set; }
+    }
+
+    public interface IHaveAutonomousDatabaseBackupId : IResourceInterface
+    {
+        dynamic AutonomousDatabaseBackupId { get; set; }
+    }
+
+    public interface IHaveScheduledStopTime : IResourceInterface
+    {
+        dynamic ScheduledStopTime { get; set; }
+    }
+
+    public interface IHaveScheduledStartTime : IResourceInterface
+    {
+        dynamic ScheduledStartTime { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesRestoreFromBackupConfigurationRestoreFromBackup : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.RestoreFromBackupConfiguration RestoreFromBackup { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCrossRegionDataGuardConfigurationCrossRegionDataGuard : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.CrossRegionDataGuardConfiguration CrossRegionDataGuard { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCrossRegionDisasterRecoveryConfigurationCrossRegionDisasterRecovery : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.CrossRegionDisasterRecoveryConfiguration CrossRegionDisasterRecovery { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesDatabaseCloneConfigurationDatabaseClone : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.DatabaseCloneConfiguration DatabaseClone { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesPointInTimeRestoreConfigurationPointInTimeRestore : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.PointInTimeRestoreConfiguration PointInTimeRestore { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCloneToRefreshableConfigurationCloneToRefreshable : IResourceInterface
+    {
+        Humidifier.ODB.AutonomousDatabaseTypes.CloneToRefreshableConfiguration CloneToRefreshable { get; set; }
+    }
+
     public interface IHaveCustomActionTimeoutInMins : IResourceInterface
     {
         dynamic CustomActionTimeoutInMins { get; set; }
@@ -90299,6 +92174,96 @@ namespace Humidifier.Interfaces
         Humidifier.Oam.LinkTypes.LinkFilter MetricConfiguration { get; set; }
     }
 
+    public interface IHaveStorageAccountIds : IResourceInterface
+    {
+        dynamic StorageAccountIds { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesCustomerManagedCustomerManaged : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged CustomerManaged { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAwsManagedAwsManaged : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged AwsManaged { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureFlowLogsInfrastructureFlowLogs : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure FlowLogs { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureEventHubConfigurationEventHubs : IResourceInterface
+    {
+        List<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureEventHubConfiguration> EventHubs { get; set; }
+    }
+
+    public interface IHaveResourceIds : IResourceInterface
+    {
+        dynamic ResourceIds { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureSubscriptionScopeSubscriptions : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AzureSubscriptionScope Subscriptions { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesTagFilterTagFilters : IResourceInterface
+    {
+        List<Humidifier.ObservabilityAdmin.ConnectorTypes.TagFilter> TagFilters { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureResourceIdScopeResources : IResourceInterface
+    {
+        List<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureResourceIdScope> Resources { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureScopeScope : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AzureScope Scope { get; set; }
+    }
+
+    public interface IHaveTelemetryTypes : IResourceInterface
+    {
+        dynamic TelemetryTypes { get; set; }
+    }
+
+    public interface IHaveIds : IResourceInterface
+    {
+        dynamic Ids { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureConnectorConfigurationAzure : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AzureConnectorConfiguration Azure { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureFlowLogStorageAccountScopeStorageAccounts : IResourceInterface
+    {
+        List<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogStorageAccountScope> StorageAccounts { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestInfrastructureInfrastructure : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure Infrastructure { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestSourceSource : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource Source { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureInfrastructureAzure : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.ConnectorTypes.AzureInfrastructure Azure { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureScopeItemAzure : IResourceInterface
+    {
+        List<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureScopeItem> Azure { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesCentralizationRuleDestinationDestination : IResourceInterface
     {
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.CentralizationRuleDestination Destination { get; set; }
@@ -90309,6 +92274,11 @@ namespace Humidifier.Interfaces
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.CentralizationRuleSource Source { get; set; }
     }
 
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationProfilesConfigurationDestinationProfilesConfiguration : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationProfilesConfiguration DestinationProfilesConfiguration { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationLogsConfigurationDestinationLogsConfiguration : IResourceInterface
     {
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationLogsConfiguration DestinationLogsConfiguration { get; set; }
@@ -90317,6 +92287,11 @@ namespace Humidifier.Interfaces
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationMetricsConfigurationDestinationMetricsConfiguration : IResourceInterface
     {
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationMetricsConfiguration DestinationMetricsConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceProfilesConfigurationSourceProfilesConfiguration : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.SourceProfilesConfiguration SourceProfilesConfiguration { get; set; }
     }
 
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceMetricsConfigurationSourceMetricsConfiguration : IResourceInterface
@@ -90344,6 +92319,11 @@ namespace Humidifier.Interfaces
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.TagPropagationConfiguration TagPropagationConfiguration { get; set; }
     }
 
+    public interface IHaveLogGroupDeletionProtection : IResourceInterface
+    {
+        dynamic LogGroupDeletionProtection { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsBackupConfigurationBackupConfiguration : IResourceInterface
     {
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.LogsBackupConfiguration BackupConfiguration { get; set; }
@@ -90352,6 +92332,11 @@ namespace Humidifier.Interfaces
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesMetricsBackupConfigurationBackupConfiguration : IResourceInterface
     {
         Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.MetricsBackupConfiguration BackupConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesProfilesBackupConfigurationBackupConfiguration : IResourceInterface
+    {
+        Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.ProfilesBackupConfiguration BackupConfiguration { get; set; }
     }
 
     public interface IHaveLogGroupNamePattern : IResourceInterface
@@ -90367,6 +92352,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEncryptionConflictResolutionStrategy : IResourceInterface
     {
         dynamic EncryptionConflictResolutionStrategy { get; set; }
+    }
+
+    public interface IHaveCentralizeWithDataProtection : IResourceInterface
+    {
+        dynamic CentralizeWithDataProtection { get; set; }
     }
 
     public interface IHaveEncryptedLogGroupStrategy : IResourceInterface
@@ -90387,6 +92377,11 @@ namespace Humidifier.Interfaces
     public interface IHaveMetricsSelectionCriteria : IResourceInterface
     {
         dynamic MetricsSelectionCriteria { get; set; }
+    }
+
+    public interface IHaveProfilesSelectionCriteria : IResourceInterface
+    {
+        dynamic ProfilesSelectionCriteria { get; set; }
     }
 
     public interface IHaveTagConflictResolutionStrategy : IResourceInterface
@@ -91489,6 +93484,11 @@ namespace Humidifier.Interfaces
         dynamic PublicIpAddress { get; set; }
     }
 
+    public interface IHavePCSClusterTypesJobSubmitScriptSourceScriptSource : IResourceInterface
+    {
+        Humidifier.PCS.ClusterTypes.JobSubmitScriptSource ScriptSource { get; set; }
+    }
+
     public interface IHavePCSClusterTypesJwtKeyJwtKey : IResourceInterface
     {
         Humidifier.PCS.ClusterTypes.JwtKey JwtKey { get; set; }
@@ -91502,6 +93502,11 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfPCSClusterTypesSlurmdbdCustomSettingSlurmdbdCustomSettings : IResourceInterface
     {
         List<Humidifier.PCS.ClusterTypes.SlurmdbdCustomSetting> SlurmdbdCustomSettings { get; set; }
+    }
+
+    public interface IHaveListOfPCSClusterTypesJobSubmitPluginJobSubmitPlugins : IResourceInterface
+    {
+        List<Humidifier.PCS.ClusterTypes.JobSubmitPlugin> JobSubmitPlugins { get; set; }
     }
 
     public interface IHaveListOfPCSClusterTypesCgroupCustomSettingCgroupCustomSettings : IResourceInterface
@@ -91527,6 +93532,21 @@ namespace Humidifier.Interfaces
     public interface IHavePCSClusterTypesSlurmRestSlurmRest : IResourceInterface
     {
         Humidifier.PCS.ClusterTypes.SlurmRest SlurmRest { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesDeepHealthCheckOnStartOnStart : IResourceInterface
+    {
+        Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthCheckOnStart OnStart { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesHealthMonitoringHealthMonitoring : IResourceInterface
+    {
+        Humidifier.PCS.ComputeNodeGroupTypes.HealthMonitoring HealthMonitoring { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesDeepHealthChecksDeepHealthChecks : IResourceInterface
+    {
+        Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthChecks DeepHealthChecks { get; set; }
     }
 
     public interface IHaveScriptCachingPolicy : IResourceInterface
@@ -91562,16 +93582,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfPCSComputeNodeGroupTypesNodeLifecycleScriptNodeReady : IResourceInterface
     {
         List<Humidifier.PCS.ComputeNodeGroupTypes.NodeLifecycleScript> NodeReady { get; set; }
-    }
-
-    public interface IHaveChecksum : IResourceInterface
-    {
-        dynamic Checksum { get; set; }
-    }
-
-    public interface IHaveS3VersionId : IResourceInterface
-    {
-        dynamic S3VersionId { get; set; }
     }
 
     public interface IHaveGresCustomSettings : IResourceInterface
@@ -105409,6 +107419,11 @@ namespace Humidifier.Interfaces
         Humidifier.QuickSight.TopicV2Types.DataSetRelationEndpoint Right { get; set; }
     }
 
+    public interface IHaveListOfRAMResourceShareTypesPermissionTemplateParameterPermissionTemplateParameters : IResourceInterface
+    {
+        List<Humidifier.RAM.ResourceShareTypes.PermissionTemplateParameter> PermissionTemplateParameters { get; set; }
+    }
+
     public interface IHaveExclusiveAccountAccess : IResourceInterface
     {
         dynamic ExclusiveAccountAccess { get; set; }
@@ -105512,6 +107527,26 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetMember : IResourceInterface
     {
         dynamic TargetMember { get; set; }
+    }
+
+    public interface IHaveReplicationLagMilliseconds : IResourceInterface
+    {
+        dynamic ReplicationLagMilliseconds { get; set; }
+    }
+
+    public interface IHaveTablesDropped : IResourceInterface
+    {
+        dynamic TablesDropped { get; set; }
+    }
+
+    public interface IHaveTablesReplicating : IResourceInterface
+    {
+        dynamic TablesReplicating { get; set; }
+    }
+
+    public interface IHaveTablesErrored : IResourceInterface
+    {
+        dynamic TablesErrored { get; set; }
     }
 
     public interface IHaveOptionVersion : IResourceInterface
@@ -105642,11 +107677,6 @@ namespace Humidifier.Interfaces
     public interface IHavePathExact : IResourceInterface
     {
         dynamic PathExact { get; set; }
-    }
-
-    public interface IHavePathPrefix : IResourceInterface
-    {
-        dynamic PathPrefix { get; set; }
     }
 
     public interface IHaveQueryStringExists : IResourceInterface
@@ -105924,11 +107954,6 @@ namespace Humidifier.Interfaces
         dynamic EnabledAll { get; set; }
     }
 
-    public interface IHaveS3TableNamespace : IResourceInterface
-    {
-        dynamic S3TableNamespace { get; set; }
-    }
-
     public interface IHaveDynDicOfLastIngestionTimes : IResourceInterface
     {
         Dictionary<string, dynamic> LastIngestionTimes { get; set; }
@@ -105952,6 +107977,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDestinationKmsKeyId : IResourceInterface
     {
         dynamic DestinationKmsKeyId { get; set; }
+    }
+
+    public interface IHaveSystemTables : IResourceInterface
+    {
+        dynamic SystemTables { get; set; }
     }
 
     public interface IHaveListOfRedshiftServerlessWorkgroupTypesVpcEndpointVpcEndpoints : IResourceInterface
@@ -106142,6 +108172,61 @@ namespace Humidifier.Interfaces
     public interface IHaveTimeBetweenBackupsInMinutes : IResourceInterface
     {
         dynamic TimeBetweenBackupsInMinutes { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeFindingSeverityFailureModeFindingSeverity : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeFindingSeverity FailureModeFindingSeverity { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesPolicyAchievabilityPolicyAchievability : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.PolicyAchievability PolicyAchievability { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeAssessmentRecencyFailureModeAssessmentRecency : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeAssessmentRecency FailureModeAssessmentRecency { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeFindingResolutionRateFailureModeFindingResolutionRate : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeFindingResolutionRate FailureModeFindingResolutionRate { get; set; }
+    }
+
+    public interface IHaveStalenessThresholdDays : IResourceInterface
+    {
+        dynamic StalenessThresholdDays { get; set; }
+    }
+
+    public interface IHaveResolutionTargetDays : IResourceInterface
+    {
+        dynamic ResolutionTargetDays { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesTestRunSuccessRateTestRunSuccessRate : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.TestRunSuccessRate TestRunSuccessRate { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesResilienceTestingResilienceTesting : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.ResilienceTesting ResilienceTesting { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeAssessmentFailureModeAssessment : IResourceInterface
+    {
+        Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeAssessment FailureModeAssessment { get; set; }
+    }
+
+    public interface IHaveFair : IResourceInterface
+    {
+        dynamic Fair { get; set; }
+    }
+
+    public interface IHaveGood : IResourceInterface
+    {
+        dynamic Good { get; set; }
     }
 
     public interface IHaveSystemArn : IResourceInterface
@@ -106519,6 +108604,21 @@ namespace Humidifier.Interfaces
         Humidifier.Route53RecoveryReadiness.ResourceSetTypes.NLBResource NLBResource { get; set; }
     }
 
+    public interface IHaveImportFromFirewallDomainListId : IResourceInterface
+    {
+        dynamic ImportFromFirewallDomainListId { get; set; }
+    }
+
+    public interface IHaveAutoAllowlistFirewallDomainListId : IResourceInterface
+    {
+        dynamic AutoAllowlistFirewallDomainListId { get; set; }
+    }
+
+    public interface IHaveInitialDataTimeframeHours : IResourceInterface
+    {
+        dynamic InitialDataTimeframeHours { get; set; }
+    }
+
     public interface IHaveQtype : IResourceInterface
     {
         dynamic Qtype { get; set; }
@@ -106559,9 +108659,19 @@ namespace Humidifier.Interfaces
         Humidifier.Route53Resolver.FirewallRuleGroupTypes.FirewallAdvancedContentCategoryConfig FirewallAdvancedContentCategory { get; set; }
     }
 
+    public interface IHaveRoute53ResolverFirewallRuleGroupTypesAutoAllowlistConfigAutoAllowlist : IResourceInterface
+    {
+        Humidifier.Route53Resolver.FirewallRuleGroupTypes.AutoAllowlistConfig AutoAllowlist { get; set; }
+    }
+
     public interface IHavePartner : IResourceInterface
     {
         dynamic Partner { get; set; }
+    }
+
+    public interface IHaveIpId : IResourceInterface
+    {
+        dynamic IpId { get; set; }
     }
 
     public interface IHaveServerNameIndication : IResourceInterface
@@ -107684,24 +109794,19 @@ namespace Humidifier.Interfaces
         dynamic MaxSnapshotAgeHours { get; set; }
     }
 
-    public interface IHaveTargetPrefix : IResourceInterface
-    {
-        dynamic TargetPrefix { get; set; }
-    }
-
     public interface IHaveS3TablesTableBucketTypesTargetObjectKeyFormatTargetObjectKeyFormat : IResourceInterface
     {
         Humidifier.S3Tables.TableBucketTypes.TargetObjectKeyFormat TargetObjectKeyFormat { get; set; }
     }
 
-    public interface IHaveTargetBucket : IResourceInterface
-    {
-        dynamic TargetBucket { get; set; }
-    }
-
     public interface IHaveListOfS3TablesTableBucketTypesReplicationRuleRules : IResourceInterface
     {
         List<Humidifier.S3Tables.TableBucketTypes.ReplicationRule> Rules { get; set; }
+    }
+
+    public interface IHaveS3TablesTableBucketTypesReplicationMetricsMetrics : IResourceInterface
+    {
+        Humidifier.S3Tables.TableBucketTypes.ReplicationMetrics Metrics { get; set; }
     }
 
     public interface IHaveDestinationTableBucketARN : IResourceInterface
@@ -107737,6 +109842,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMetadataKey : IResourceInterface
     {
         dynamic MetadataKey { get; set; }
+    }
+
+    public interface IHaveS3VectorsVectorBucketTypesTargetObjectKeyFormatTargetObjectKeyFormat : IResourceInterface
+    {
+        Humidifier.S3Vectors.VectorBucketTypes.TargetObjectKeyFormat TargetObjectKeyFormat { get; set; }
+    }
+
+    public interface IHaveS3VectorsVectorBucketTypesPartitionedPrefixPartitionedPrefix : IResourceInterface
+    {
+        Humidifier.S3Vectors.VectorBucketTypes.PartitionedPrefix PartitionedPrefix { get; set; }
     }
 
     public interface IHaveSCNDataIntegrationFlowTypesDatasetSourceConfigurationDatasetSource : IResourceInterface
@@ -107829,9 +109944,29 @@ namespace Humidifier.Interfaces
         dynamic ConditionThresholdEnabled { get; set; }
     }
 
+    public interface IHaveSESConfigurationSetTypesListManagementOptionsListManagementOptions : IResourceInterface
+    {
+        Humidifier.SES.ConfigurationSetTypes.ListManagementOptions ListManagementOptions { get; set; }
+    }
+
     public interface IHaveMaxDeliverySeconds : IResourceInterface
     {
         dynamic MaxDeliverySeconds { get; set; }
+    }
+
+    public interface IHaveReplyToDisplayName : IResourceInterface
+    {
+        dynamic ReplyToDisplayName { get; set; }
+    }
+
+    public interface IHaveReplyToLocalPartPrefix : IResourceInterface
+    {
+        dynamic ReplyToLocalPartPrefix { get; set; }
+    }
+
+    public interface IHaveReplyRuleSetArn : IResourceInterface
+    {
+        dynamic ReplyRuleSetArn { get; set; }
     }
 
     public interface IHaveConfidenceVerdictThreshold : IResourceInterface
@@ -107847,6 +109982,11 @@ namespace Humidifier.Interfaces
     public interface IHaveHttpsPolicy : IResourceInterface
     {
         dynamic HttpsPolicy { get; set; }
+    }
+
+    public interface IHaveSESConfigurationSetTypesMessageThreadingMessageThreading : IResourceInterface
+    {
+        Humidifier.SES.ConfigurationSetTypes.MessageThreading MessageThreading { get; set; }
     }
 
     public interface IHaveSESConfigurationSetTypesConditionThresholdConditionThreshold : IResourceInterface
@@ -107892,6 +110032,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeliveryStreamARN : IResourceInterface
     {
         dynamic DeliveryStreamARN { get; set; }
+    }
+
+    public interface IHaveSubscriptionManagement : IResourceInterface
+    {
+        dynamic SubscriptionManagement { get; set; }
     }
 
     public interface IHaveDefaultSubscriptionStatus : IResourceInterface
@@ -107969,6 +110114,21 @@ namespace Humidifier.Interfaces
         dynamic NoAuthentication { get; set; }
     }
 
+    public interface IHaveHarnessQualifier : IResourceInterface
+    {
+        dynamic HarnessQualifier { get; set; }
+    }
+
+    public interface IHaveAgentHarnessArn : IResourceInterface
+    {
+        dynamic AgentHarnessArn { get; set; }
+    }
+
+    public interface IHaveRuntimeQualifier : IResourceInterface
+    {
+        dynamic RuntimeQualifier { get; set; }
+    }
+
     public interface IHaveTargetArchive : IResourceInterface
     {
         dynamic TargetArchive { get; set; }
@@ -107982,11 +110142,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMailboxArn : IResourceInterface
     {
         dynamic MailboxArn { get; set; }
-    }
-
-    public interface IHaveRetryTimeMinutes : IResourceInterface
-    {
-        dynamic RetryTimeMinutes { get; set; }
     }
 
     public interface IHaveRelay : IResourceInterface
@@ -108004,6 +110159,26 @@ namespace Humidifier.Interfaces
         dynamic ReplaceWith { get; set; }
     }
 
+    public interface IHaveSESMailManagerRuleSetTypesReplyEngineEngine : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.ReplyEngine Engine { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesLambdaReplyEngineLambda : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.LambdaReplyEngine Lambda { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAgentCoreHarnessReplyEngineAgentCoreHarness : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.AgentCoreHarnessReplyEngine AgentCoreHarness { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAgentCoreRuntimeReplyEngineAgentCoreRuntime : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.AgentCoreRuntimeReplyEngine AgentCoreRuntime { get; set; }
+    }
+
     public interface IHaveListOfSESMailManagerRuleSetTypesRuleActionActions : IResourceInterface
     {
         List<Humidifier.SES.MailManagerRuleSetTypes.RuleAction> Actions { get; set; }
@@ -108019,19 +110194,9 @@ namespace Humidifier.Interfaces
         List<Humidifier.SES.MailManagerRuleSetTypes.RuleCondition> Unless { get; set; }
     }
 
-    public interface IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader : IResourceInterface
-    {
-        Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction AddHeader { get; set; }
-    }
-
     public interface IHaveSESMailManagerRuleSetTypesRelayActionRelay : IResourceInterface
     {
         Humidifier.SES.MailManagerRuleSetTypes.RelayAction Relay { get; set; }
-    }
-
-    public interface IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox : IResourceInterface
-    {
-        Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction DeliverToMailbox { get; set; }
     }
 
     public interface IHaveSESMailManagerRuleSetTypesArchiveActionArchive : IResourceInterface
@@ -108049,16 +110214,6 @@ namespace Humidifier.Interfaces
         Humidifier.SES.MailManagerRuleSetTypes.S3Action WriteToS3 { get; set; }
     }
 
-    public interface IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns : IResourceInterface
-    {
-        Humidifier.SES.MailManagerRuleSetTypes.SnsAction PublishToSns { get; set; }
-    }
-
-    public interface IHaveSESMailManagerRuleSetTypesBounceActionBounce : IResourceInterface
-    {
-        Humidifier.SES.MailManagerRuleSetTypes.BounceAction Bounce { get; set; }
-    }
-
     public interface IHaveSESMailManagerRuleSetTypesDeliverToQBusinessActionDeliverToQBusiness : IResourceInterface
     {
         Humidifier.SES.MailManagerRuleSetTypes.DeliverToQBusinessAction DeliverToQBusiness { get; set; }
@@ -108067,6 +110222,31 @@ namespace Humidifier.Interfaces
     public interface IHaveSESMailManagerRuleSetTypesSendActionSend : IResourceInterface
     {
         Humidifier.SES.MailManagerRuleSetTypes.SendAction Send { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction AddHeader { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction DeliverToMailbox { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.SnsAction PublishToSns { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesReplyActionReply : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.ReplyAction Reply { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesBounceActionBounce : IResourceInterface
+    {
+        Humidifier.SES.MailManagerRuleSetTypes.BounceAction Bounce { get; set; }
     }
 
     public interface IHaveSESMailManagerRuleSetTypesInvokeLambdaActionInvokeLambda : IResourceInterface
@@ -109119,6 +111299,16 @@ namespace Humidifier.Interfaces
         dynamic PatchingStrategy { get; set; }
     }
 
+    public interface IHaveIdleWaitWindowInSeconds : IResourceInterface
+    {
+        dynamic IdleWaitWindowInSeconds { get; set; }
+    }
+
+    public interface IHaveSageMakerClusterTypesDrainPolicyDrainPolicy : IResourceInterface
+    {
+        Humidifier.SageMaker.ClusterTypes.DrainPolicy DrainPolicy { get; set; }
+    }
+
     public interface IHaveSageMakerClusterTypesPatchSchedulePatchSchedule : IResourceInterface
     {
         Humidifier.SageMaker.ClusterTypes.PatchSchedule PatchSchedule { get; set; }
@@ -109252,6 +111442,16 @@ namespace Humidifier.Interfaces
     public interface IHaveSageMakerClusterTypesRollingUpdatePolicyRollingUpdatePolicy : IResourceInterface
     {
         Humidifier.SageMaker.ClusterTypes.RollingUpdatePolicy RollingUpdatePolicy { get; set; }
+    }
+
+    public interface IHaveOnDrainTimeout : IResourceInterface
+    {
+        dynamic OnDrainTimeout { get; set; }
+    }
+
+    public interface IHaveDrainTimeoutInSeconds : IResourceInterface
+    {
+        dynamic DrainTimeoutInSeconds { get; set; }
     }
 
     public interface IHaveSageMakerClusterTypesClusterOrchestratorSlurmConfigSlurm : IResourceInterface
@@ -111099,11 +113299,6 @@ namespace Humidifier.Interfaces
         dynamic DataAnalysisEndTime { get; set; }
     }
 
-    public interface IHaveSageMakerMonitoringScheduleAlertTypesModelDashboardIndicatorActionModelDashboardIndicator : IResourceInterface
-    {
-        Humidifier.SageMaker.MonitoringScheduleAlertTypes.ModelDashboardIndicatorAction ModelDashboardIndicator { get; set; }
-    }
-
     public interface IHaveMinimumInstanceMetadataServiceVersion : IResourceInterface
     {
         dynamic MinimumInstanceMetadataServiceVersion { get; set; }
@@ -111634,11 +113829,6 @@ namespace Humidifier.Interfaces
         dynamic UserPool { get; set; }
     }
 
-    public interface IHaveJwksUri : IResourceInterface
-    {
-        dynamic JwksUri { get; set; }
-    }
-
     public interface IHaveLogoutEndpoint : IResourceInterface
     {
         dynamic LogoutEndpoint { get; set; }
@@ -111759,11 +113949,6 @@ namespace Humidifier.Interfaces
         dynamic MasterSecretArn { get; set; }
     }
 
-    public interface IHaveRotationLambdaName : IResourceInterface
-    {
-        dynamic RotationLambdaName { get; set; }
-    }
-
     public interface IHaveRotationType : IResourceInterface
     {
         dynamic RotationType { get; set; }
@@ -111777,6 +113962,16 @@ namespace Humidifier.Interfaces
     public interface IHaveSuperuserSecretArn : IResourceInterface
     {
         dynamic SuperuserSecretArn { get; set; }
+    }
+
+    public interface IHaveRotationLambdaName : IResourceInterface
+    {
+        dynamic RotationLambdaName { get; set; }
+    }
+
+    public interface IHavePermissionsBoundaryArn : IResourceInterface
+    {
+        dynamic PermissionsBoundaryArn { get; set; }
     }
 
     public interface IHaveSuperuserSecretKmsKeyArn : IResourceInterface
@@ -113474,9 +115669,24 @@ namespace Humidifier.Interfaces
         Humidifier.Timestream.InfluxDBBackupTypes.S3Configuration S3Configuration { get; set; }
     }
 
+    public interface IHaveTimestreamInfluxDBClusterTypesInfluxDBv3EnterpriseDeploymentConfigurationInfluxDBv3Enterprise : IResourceInterface
+    {
+        Humidifier.Timestream.InfluxDBClusterTypes.InfluxDBv3EnterpriseDeploymentConfiguration InfluxDBv3Enterprise { get; set; }
+    }
+
+    public interface IHaveListOfTimestreamInfluxDBClusterTypesNodeGroupNodeGroups : IResourceInterface
+    {
+        List<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup> NodeGroups { get; set; }
+    }
+
     public interface IHaveTimestreamInfluxDBClusterTypesS3ConfigurationS3Configuration : IResourceInterface
     {
         Humidifier.Timestream.InfluxDBClusterTypes.S3Configuration S3Configuration { get; set; }
+    }
+
+    public interface IHaveInstanceModes : IResourceInterface
+    {
+        dynamic InstanceModes { get; set; }
     }
 
     public interface IHaveTimestreamInfluxDBInstanceTypesS3ConfigurationS3Configuration : IResourceInterface
@@ -115302,6 +117512,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWisdomAIAgentTypesAssociationConfigurationDataAssociationConfigurationData : IResourceInterface
     {
         Humidifier.Wisdom.AIAgentTypes.AssociationConfigurationData AssociationConfigurationData { get; set; }
+    }
+
+    public interface IHaveAssociationId : IResourceInterface
+    {
+        dynamic AssociationId { get; set; }
     }
 
     public interface IHaveWisdomAIAgentTypesKnowledgeBaseAssociationConfigurationDataKnowledgeBaseAssociationConfigurationData : IResourceInterface

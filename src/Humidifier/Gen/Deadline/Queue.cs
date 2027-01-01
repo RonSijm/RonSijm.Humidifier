@@ -129,6 +129,14 @@ namespace Humidifier.Deadline
             /// PrimitiveType: String
             /// </summary>
             public dynamic S3BucketName { get; set; }
+            /// <summary>
+            /// MultiRegionSettings
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-jobattachmentsettings.html#cfn-deadline-queue-jobattachmentsettings-multiregionsettings
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MultiRegionJobAttachmentSettings
+            /// </summary>
+            public Humidifier.Deadline.QueueTypes.MultiRegionJobAttachmentSettings MultiRegionSettings { get; set; }
         }
 
         public class JobRunAsUser : Humidifier.Base.BaseSubResource
@@ -157,6 +165,19 @@ namespace Humidifier.Deadline
             /// Type: WindowsUser
             /// </summary>
             public Humidifier.Deadline.QueueTypes.WindowsUser Windows { get; set; }
+        }
+
+        public class MultiRegionJobAttachmentSettings : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// Regions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-multiregionjobattachmentsettings.html#cfn-deadline-queue-multiregionjobattachmentsettings-regions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: RegionalJobAttachmentSetting
+            /// </summary>
+            public List<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting> Regions { get; set; }
         }
 
         public class PosixUser : Humidifier.Base.BaseSubResource, IHaveUser, IHaveGroup
@@ -189,6 +210,34 @@ namespace Humidifier.Deadline
             /// PrimitiveType: Integer
             /// </summary>
             public dynamic RenderingTaskBuffer { get; set; }
+        }
+
+        public class RegionalJobAttachmentSetting : Humidifier.Base.BaseSubResource, IHaveRegion, IHaveS3BucketName
+        {
+            /// <summary>
+            /// RootPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-rootprefix
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic RootPrefix { get; set; }
+            /// <summary>
+            /// Region
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-region
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Region { get; set; }
+            /// <summary>
+            /// S3BucketName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-s3bucketname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic S3BucketName { get; set; }
         }
 
         public class SchedulingConfiguration : Humidifier.Base.BaseSubResource

@@ -13,22 +13,6 @@ namespace Humidifier.DLM
 
         public override string AWSTypeName { get => AWS.DLM.LifecyclePolicy; }
         /// <summary>
-        /// ExecutionRoleArn
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-executionrolearn
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic ExecutionRoleArn { get; set; }
-        /// <summary>
-        /// DefaultPolicy
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-defaultpolicy
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic DefaultPolicy { get; set; }
-        /// <summary>
         /// CreateInterval
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-createinterval
         /// Required: False
@@ -61,6 +45,46 @@ namespace Humidifier.DLM
         /// </summary>
         public Humidifier.DLM.LifecyclePolicyTypes.Exclusions Exclusions { get; set; }
         /// <summary>
+        /// CrossRegionCopyConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: CrossRegionCopyConfiguration
+        /// </summary>
+        public Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyConfiguration CrossRegionCopyConfiguration { get; set; }
+        /// <summary>
+        /// RetainInterval
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-retaininterval
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public dynamic RetainInterval { get; set; }
+        /// <summary>
+        /// ExecutionRoleArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-executionrolearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic ExecutionRoleArn { get; set; }
+        /// <summary>
+        /// DefaultPolicy
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-defaultpolicy
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic DefaultPolicy { get; set; }
+        /// <summary>
+        /// PolicyClass
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-policyclass
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic PolicyClass { get; set; }
+        /// <summary>
         /// State
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-state
         /// Required: False
@@ -85,14 +109,6 @@ namespace Humidifier.DLM
         /// Type: PolicyDetails
         /// </summary>
         public Humidifier.DLM.LifecyclePolicyTypes.PolicyDetails PolicyDetails { get; set; }
-        /// <summary>
-        /// RetainInterval
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-retaininterval
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: Integer
-        /// </summary>
-        public dynamic RetainInterval { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dlm-lifecyclepolicy.html#cfn-dlm-lifecyclepolicy-tags
@@ -157,6 +173,26 @@ namespace Humidifier.DLM
             /// Type: ArchiveRetainRule
             /// </summary>
             public Humidifier.DLM.LifecyclePolicyTypes.ArchiveRetainRule RetainRule { get; set; }
+        }
+
+        public class CopyInterval : Humidifier.Base.BaseSubResource, IHaveInterval, IHaveIntervalUnit
+        {
+            /// <summary>
+            /// IntervalUnit
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-copyinterval.html#cfn-dlm-lifecyclepolicy-copyinterval-intervalunit
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic IntervalUnit { get; set; }
+            /// <summary>
+            /// Interval
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-copyinterval.html#cfn-dlm-lifecyclepolicy-copyinterval-interval
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic Interval { get; set; }
         }
 
         public class CreateRule : Humidifier.Base.BaseSubResource, IHaveLocation, IHaveInterval, IHaveIntervalUnit, IHaveCronExpression
@@ -239,6 +275,27 @@ namespace Humidifier.DLM
             /// Type: CrossRegionCopyRetainRule
             /// </summary>
             public Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyRetainRule RetainRule { get; set; }
+        }
+
+        public class CrossRegionCopyConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// Destinations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-crossregioncopyconfiguration.html#cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration-destinations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: CrossRegionCopyTarget
+            /// </summary>
+            public List<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget> Destinations { get; set; }
+            /// <summary>
+            /// CopyInterval
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-crossregioncopyconfiguration.html#cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration-copyinterval
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: CopyInterval
+            /// </summary>
+            public Humidifier.DLM.LifecyclePolicyTypes.CopyInterval CopyInterval { get; set; }
         }
 
         public class CrossRegionCopyDeprecateRule : Humidifier.Base.BaseSubResource, IHaveInterval, IHaveIntervalUnit
@@ -623,6 +680,14 @@ namespace Humidifier.DLM
             /// Type: Exclusions
             /// </summary>
             public Humidifier.DLM.LifecyclePolicyTypes.Exclusions Exclusions { get; set; }
+            /// <summary>
+            /// CrossRegionCopyConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-policydetails.html#cfn-dlm-lifecyclepolicy-policydetails-crossregioncopyconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: CrossRegionCopyConfiguration
+            /// </summary>
+            public Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyConfiguration CrossRegionCopyConfiguration { get; set; }
             /// <summary>
             /// Actions
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dlm-lifecyclepolicy-policydetails.html#cfn-dlm-lifecyclepolicy-policydetails-actions

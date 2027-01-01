@@ -64,7 +64,7 @@ namespace Humidifier.ObservabilityAdmin
             public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.CentralizationRuleSource, BaseFunction>? Source { get; set; }
         }
 
-        public class CentralizationRuleDestination : Humidifier.Base.BaseSubResource, IHaveAccount, IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationLogsConfigurationDestinationLogsConfiguration, IHaveRegion, IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationMetricsConfigurationDestinationMetricsConfiguration
+        public class CentralizationRuleDestination : Humidifier.Base.BaseSubResource, IHaveAccount, IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationProfilesConfigurationDestinationProfilesConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationLogsConfigurationDestinationLogsConfiguration, IHaveRegion, IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationMetricsConfigurationDestinationMetricsConfiguration
         {
             /// <summary>
             /// Account
@@ -74,6 +74,14 @@ namespace Humidifier.ObservabilityAdmin
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Account { get; set; }
+            /// <summary>
+            /// DestinationProfilesConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-centralizationruledestination.html#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationprofilesconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DestinationProfilesConfiguration
+            /// </summary>
+            public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationProfilesConfiguration, BaseFunction>? DestinationProfilesConfiguration { get; set; }
             /// <summary>
             /// DestinationLogsConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-centralizationruledestination.html#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationlogsconfiguration
@@ -100,8 +108,16 @@ namespace Humidifier.ObservabilityAdmin
             public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationMetricsConfiguration, BaseFunction>? DestinationMetricsConfiguration { get; set; }
         }
 
-        public class CentralizationRuleSource : Humidifier.Base.BaseSubResource, IHaveScope, IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceMetricsConfigurationSourceMetricsConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceLogsConfigurationSourceLogsConfiguration, IHaveStringListOfRegions
+        public class CentralizationRuleSource : Humidifier.Base.BaseSubResource, IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceProfilesConfigurationSourceProfilesConfiguration, IHaveScope, IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceMetricsConfigurationSourceMetricsConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceLogsConfigurationSourceLogsConfiguration, IHaveStringListOfRegions
         {
+            /// <summary>
+            /// SourceProfilesConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-centralizationrulesource.html#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourceprofilesconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SourceProfilesConfiguration
+            /// </summary>
+            public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.SourceProfilesConfiguration, BaseFunction>? SourceProfilesConfiguration { get; set; }
             /// <summary>
             /// Scope
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-centralizationrulesource.html#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-scope
@@ -137,7 +153,7 @@ namespace Humidifier.ObservabilityAdmin
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Regions { get; set; }
         }
 
-        public class DestinationLogsConfiguration : Humidifier.Base.BaseSubResource, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogGroupNameConfigurationLogGroupNameConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsEncryptionConfigurationLogsEncryptionConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesTagPropagationConfigurationTagPropagationConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsBackupConfigurationBackupConfiguration
+        public class DestinationLogsConfiguration : Humidifier.Base.BaseSubResource, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogGroupNameConfigurationLogGroupNameConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsEncryptionConfigurationLogsEncryptionConfiguration, IHaveObservabilityAdminOrganizationCentralizationRuleTypesTagPropagationConfigurationTagPropagationConfiguration, IHaveLogGroupDeletionProtection, IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsBackupConfigurationBackupConfiguration
         {
             /// <summary>
             /// LogGroupNameConfiguration
@@ -164,6 +180,14 @@ namespace Humidifier.ObservabilityAdmin
             /// </summary>
             public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.TagPropagationConfiguration, BaseFunction>? TagPropagationConfiguration { get; set; }
             /// <summary>
+            /// LogGroupDeletionProtection
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupdeletionprotection
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? LogGroupDeletionProtection { get; set; }
+            /// <summary>
             /// BackupConfiguration
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-backupconfiguration
             /// Required: False
@@ -183,6 +207,18 @@ namespace Humidifier.ObservabilityAdmin
             /// Type: MetricsBackupConfiguration
             /// </summary>
             public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.MetricsBackupConfiguration, BaseFunction>? BackupConfiguration { get; set; }
+        }
+
+        public class DestinationProfilesConfiguration : Humidifier.Base.BaseSubResource, IHaveObservabilityAdminOrganizationCentralizationRuleTypesProfilesBackupConfigurationBackupConfiguration
+        {
+            /// <summary>
+            /// BackupConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-destinationprofilesconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-destinationprofilesconfiguration-backupconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ProfilesBackupConfiguration
+            /// </summary>
+            public Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.ProfilesBackupConfiguration, BaseFunction>? BackupConfiguration { get; set; }
         }
 
         public class LogGroupNameConfiguration : Humidifier.Base.BaseSubResource, IHaveLogGroupNamePattern
@@ -265,8 +301,28 @@ namespace Humidifier.ObservabilityAdmin
             public Union<string, BaseFunction>? Region { get; set; }
         }
 
-        public class SourceLogsConfiguration : Humidifier.Base.BaseSubResource, IHaveEncryptedLogGroupStrategy, IHaveDataSourceSelectionCriteria, IHaveLogGroupSelectionCriteria
+        public class ProfilesBackupConfiguration : Humidifier.Base.BaseSubResource, IHaveRegion
         {
+            /// <summary>
+            /// Region
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-profilesbackupconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-profilesbackupconfiguration-region
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Region { get; set; }
+        }
+
+        public class SourceLogsConfiguration : Humidifier.Base.BaseSubResource, IHaveCentralizeWithDataProtection, IHaveEncryptedLogGroupStrategy, IHaveDataSourceSelectionCriteria, IHaveLogGroupSelectionCriteria
+        {
+            /// <summary>
+            /// CentralizeWithDataProtection
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-sourcelogsconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-sourcelogsconfiguration-centralizewithdataprotection
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? CentralizeWithDataProtection { get; set; }
             /// <summary>
             /// EncryptedLogGroupStrategy
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-sourcelogsconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-sourcelogsconfiguration-encryptedloggroupstrategy
@@ -303,6 +359,18 @@ namespace Humidifier.ObservabilityAdmin
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? MetricsSelectionCriteria { get; set; }
+        }
+
+        public class SourceProfilesConfiguration : Humidifier.Base.BaseSubResource, IHaveProfilesSelectionCriteria
+        {
+            /// <summary>
+            /// ProfilesSelectionCriteria
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-observabilityadmin-organizationcentralizationrule-sourceprofilesconfiguration.html#cfn-observabilityadmin-organizationcentralizationrule-sourceprofilesconfiguration-profilesselectioncriteria
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ProfilesSelectionCriteria { get; set; }
         }
 
         public class TagPropagationConfiguration : Humidifier.Base.BaseSubResource, IHaveTagConflictResolutionStrategy, IHaveDestinationRoleArn

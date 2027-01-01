@@ -169,6 +169,14 @@ namespace Humidifier.CodeDeploy
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
         /// <summary>
+        /// DeploymentQueue
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codedeploy-deploymentgroup.html#cfn-codedeploy-deploymentgroup-deploymentqueue
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DeploymentQueue
+        /// </summary>
+        public Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue DeploymentQueue { get; set; }
+        /// <summary>
         /// OnPremisesInstanceTagFilters
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codedeploy-deploymentgroup.html#cfn-codedeploy-deploymentgroup-onpremisesinstancetagfilters
         /// Required: False
@@ -317,6 +325,18 @@ namespace Humidifier.CodeDeploy
             /// PrimitiveType: Boolean
             /// </summary>
             public dynamic IgnoreApplicationStopFailures { get; set; }
+        }
+
+        public class DeploymentQueue : Humidifier.Base.BaseSubResource, IHaveStatus
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codedeploy-deploymentgroup-deploymentqueue.html#cfn-codedeploy-deploymentgroup-deploymentqueue-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Status { get; set; }
         }
 
         public class DeploymentReadyOption : Humidifier.Base.BaseSubResource

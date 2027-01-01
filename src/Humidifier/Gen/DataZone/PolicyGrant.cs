@@ -445,6 +445,14 @@ namespace Humidifier.DataZone
             /// </summary>
             public dynamic ProjectIdentifier { get; set; }
             /// <summary>
+            /// UserCreatedDesignationId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-policygrant-projectpolicygrantprincipal.html#cfn-datazone-policygrant-projectpolicygrantprincipal-usercreateddesignationid
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic UserCreatedDesignationId { get; set; }
+            /// <summary>
             /// ProjectDesignation
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-policygrant-projectpolicygrantprincipal.html#cfn-datazone-policygrant-projectpolicygrantprincipal-projectdesignation
             /// Required: False

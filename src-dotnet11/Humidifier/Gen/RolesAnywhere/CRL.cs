@@ -2,10 +2,11 @@ namespace Humidifier.RolesAnywhere
 {
     using global::System.Collections.Generic;
 
-    public class CRL : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveTrustAnchorArn, IHaveEnabled_Boolean, IHaveCrlData, IHaveName
+    public class CRL : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveTrustAnchorArn, IHaveAliasName, IHaveEnabled_Boolean, IHaveCrlData, IHaveName
     {
         public class Attributes
         {
+            public static string AliasArn =  "AliasArn" ;
             public static string CrlId =  "CrlId" ;
         }
 
@@ -18,6 +19,14 @@ namespace Humidifier.RolesAnywhere
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? TrustAnchorArn { get; set; }
+        /// <summary>
+        /// AliasName
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-crl.html#cfn-rolesanywhere-crl-aliasname
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? AliasName { get; set; }
         /// <summary>
         /// Enabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-crl.html#cfn-rolesanywhere-crl-enabled

@@ -165,6 +165,18 @@ namespace Humidifier.EC2
 
     namespace VPNConnectionTypes
     {
+        public class AdditionalKeyExchangeMethodsRequestListValue : Humidifier.Base.BaseSubResource, IHaveValue_Integer
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-additionalkeyexchangemethodsrequestlistvalue.html#cfn-ec2-vpnconnection-additionalkeyexchangemethodsrequestlistvalue-value
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? Value { get; set; }
+        }
+
         public class CloudwatchLogOptionsSpecification : Humidifier.Base.BaseSubResource, IHaveBgpLogEnabled_Boolean, IHaveLogEnabled_Boolean, IHaveLogOutputFormat, IHaveBgpLogGroupArn, IHaveLogGroupArn, IHaveBgpLogOutputFormat
         {
             /// <summary>
@@ -301,6 +313,35 @@ namespace Humidifier.EC2
             public Union<string, BaseFunction>? Value { get; set; }
         }
 
+        public class VpnAdditionalKeyExchangeSpecification : Humidifier.Base.BaseSubResource, IHaveRequirement, IHaveListOfEC2VPNConnectionTypesAdditionalKeyExchangeMethodsRequestListValueKeyExchangeMethods, IHaveAdditionalKeyExchangeRound_Integer
+        {
+            /// <summary>
+            /// Requirement
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-requirement
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Requirement { get; set; }
+            /// <summary>
+            /// KeyExchangeMethods
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-keyexchangemethods
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: AdditionalKeyExchangeMethodsRequestListValue
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue, BaseFunction>>, BaseFunction>? KeyExchangeMethods { get; set; }
+            /// <summary>
+            /// AdditionalKeyExchangeRound
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-additionalkeyexchangeround
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? AdditionalKeyExchangeRound { get; set; }
+        }
+
         public class VpnTunnelLogOptionsSpecification : Humidifier.Base.BaseSubResource, IHaveEC2VPNConnectionTypesCloudwatchLogOptionsSpecificationCloudwatchLogOptions
         {
             /// <summary>
@@ -313,7 +354,7 @@ namespace Humidifier.EC2
             public Union<Humidifier.EC2.VPNConnectionTypes.CloudwatchLogOptionsSpecification, BaseFunction>? CloudwatchLogOptions { get; set; }
         }
 
-        public class VpnTunnelOptionsSpecification : Humidifier.Base.BaseSubResource, IHaveListOfEC2VPNConnectionTypesPhase2EncryptionAlgorithmsRequestListValuePhase2EncryptionAlgorithms, IHaveListOfEC2VPNConnectionTypesPhase2DHGroupNumbersRequestListValuePhase2DHGroupNumbers, IHaveTunnelInsideIpv6Cidr, IHaveStartupAction, IHaveJsonListOfPhase2AdditionalKeyExchanges, IHaveTunnelInsideCidr, IHaveListOfEC2VPNConnectionTypesIKEVersionsRequestListValueIKEVersions, IHaveEC2VPNConnectionTypesVpnTunnelLogOptionsSpecificationLogOptions, IHaveListOfEC2VPNConnectionTypesPhase1DHGroupNumbersRequestListValuePhase1DHGroupNumbers, IHaveReplayWindowSize_Integer, IHaveEnableTunnelLifecycleControl_Boolean, IHaveRekeyMarginTimeSeconds_Integer, IHaveDPDTimeoutAction, IHaveJsonListOfPhase1AdditionalKeyExchanges, IHavePhase2LifetimeSeconds_Integer, IHaveListOfEC2VPNConnectionTypesPhase2IntegrityAlgorithmsRequestListValuePhase2IntegrityAlgorithms, IHaveListOfEC2VPNConnectionTypesPhase1IntegrityAlgorithmsRequestListValuePhase1IntegrityAlgorithms, IHavePreSharedKey, IHavePhase1LifetimeSeconds_Integer, IHaveRekeyFuzzPercentage_Integer, IHaveListOfEC2VPNConnectionTypesPhase1EncryptionAlgorithmsRequestListValuePhase1EncryptionAlgorithms, IHaveDPDTimeoutSeconds_Integer
+        public class VpnTunnelOptionsSpecification : Humidifier.Base.BaseSubResource, IHaveListOfEC2VPNConnectionTypesPhase2EncryptionAlgorithmsRequestListValuePhase2EncryptionAlgorithms, IHaveListOfEC2VPNConnectionTypesPhase2DHGroupNumbersRequestListValuePhase2DHGroupNumbers, IHaveTunnelInsideIpv6Cidr, IHaveStartupAction, IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase2AdditionalKeyExchanges, IHaveTunnelInsideCidr, IHaveListOfEC2VPNConnectionTypesIKEVersionsRequestListValueIKEVersions, IHaveEC2VPNConnectionTypesVpnTunnelLogOptionsSpecificationLogOptions, IHaveListOfEC2VPNConnectionTypesPhase1DHGroupNumbersRequestListValuePhase1DHGroupNumbers, IHaveReplayWindowSize_Integer, IHaveEnableTunnelLifecycleControl_Boolean, IHaveRekeyMarginTimeSeconds_Integer, IHaveDPDTimeoutAction, IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase1AdditionalKeyExchanges, IHavePhase2LifetimeSeconds_Integer, IHaveListOfEC2VPNConnectionTypesPhase2IntegrityAlgorithmsRequestListValuePhase2IntegrityAlgorithms, IHaveListOfEC2VPNConnectionTypesPhase1IntegrityAlgorithmsRequestListValuePhase1IntegrityAlgorithms, IHavePreSharedKey, IHavePhase1LifetimeSeconds_Integer, IHaveRekeyFuzzPercentage_Integer, IHaveListOfEC2VPNConnectionTypesPhase1EncryptionAlgorithmsRequestListValuePhase1EncryptionAlgorithms, IHaveDPDTimeoutSeconds_Integer
         {
             /// <summary>
             /// Phase2EncryptionAlgorithms
@@ -355,9 +396,9 @@ namespace Humidifier.EC2
             /// Required: False
             /// UpdateType: Mutable
             /// Type: List
-            /// PrimitiveItemType: Json
+            /// ItemType: VpnAdditionalKeyExchangeSpecification
             /// </summary>
-            public Union<IReadOnlyList<object>, IReadOnlyList<Union<object, BaseFunction>>, BaseFunction>? Phase2AdditionalKeyExchanges { get; set; }
+            public Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification, BaseFunction>>, BaseFunction>? Phase2AdditionalKeyExchanges { get; set; }
             /// <summary>
             /// TunnelInsideCidr
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpntunneloptionsspecification.html#cfn-ec2-vpnconnection-vpntunneloptionsspecification-tunnelinsidecidr
@@ -430,9 +471,9 @@ namespace Humidifier.EC2
             /// Required: False
             /// UpdateType: Mutable
             /// Type: List
-            /// PrimitiveItemType: Json
+            /// ItemType: VpnAdditionalKeyExchangeSpecification
             /// </summary>
-            public Union<IReadOnlyList<object>, IReadOnlyList<Union<object, BaseFunction>>, BaseFunction>? Phase1AdditionalKeyExchanges { get; set; }
+            public Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification, BaseFunction>>, BaseFunction>? Phase1AdditionalKeyExchanges { get; set; }
             /// <summary>
             /// Phase2LifetimeSeconds
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpntunneloptionsspecification.html#cfn-ec2-vpnconnection-vpntunneloptionsspecification-phase2lifetimeseconds

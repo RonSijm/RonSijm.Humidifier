@@ -22,6 +22,14 @@ namespace Humidifier.CodeConnections
         /// </summary>
         public dynamic HostArn { get; set; }
         /// <summary>
+        /// ProviderEndpoint
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codeconnections-connection.html#cfn-codeconnections-connection-providerendpoint
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic ProviderEndpoint { get; set; }
+        /// <summary>
         /// ProviderType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codeconnections-connection.html#cfn-codeconnections-connection-providertype
         /// Required: False

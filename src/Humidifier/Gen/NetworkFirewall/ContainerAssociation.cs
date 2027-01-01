@@ -76,6 +76,47 @@ namespace Humidifier.NetworkFirewall
             public dynamic Key { get; set; }
         }
 
+        public class ContainerAttributeFilterGroup : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// AttributeFilters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributefiltergroup.html#cfn-networkfirewall-containerassociation-containerattributefiltergroup-attributefilters
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ContainerAttributePredicate
+            /// </summary>
+            public List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate> AttributeFilters { get; set; }
+        }
+
+        public class ContainerAttributePredicate : Humidifier.Base.BaseSubResource, IHaveValue, IHaveKey, IHaveNegated
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Value { get; set; }
+            /// <summary>
+            /// Negated
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-negated
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public dynamic Negated { get; set; }
+            /// <summary>
+            /// Key
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containerattributepredicate.html#cfn-networkfirewall-containerassociation-containerattributepredicate-key
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Key { get; set; }
+        }
+
         public class ContainerMonitoringConfiguration : Humidifier.Base.BaseSubResource, IHaveClusterArn
         {
             /// <summary>
@@ -95,6 +136,15 @@ namespace Humidifier.NetworkFirewall
             /// ItemType: ContainerAttribute
             /// </summary>
             public List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute> AttributeFilters { get; set; }
+            /// <summary>
+            /// AttributeFilterGroups
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration.html#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefiltergroups
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: ContainerAttributeFilterGroup
+            /// </summary>
+            public List<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup> AttributeFilterGroups { get; set; }
         }
     }
 }

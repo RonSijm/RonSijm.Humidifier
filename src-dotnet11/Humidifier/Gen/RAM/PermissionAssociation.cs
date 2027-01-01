@@ -1,8 +1,9 @@
 namespace Humidifier.RAM
 {
     using global::System.Collections.Generic;
+    using PermissionAssociationTypes;
 
-    public class PermissionAssociation : Humidifier.Base.BaseResource, IHaveReplace_Boolean, IHaveResourceShareArn, IHavePermissionArn
+    public class PermissionAssociation : Humidifier.Base.BaseResource, IHaveReplace_Boolean, IHaveResourceShareArn, IHavePermissionArn, IHaveListOfRAMPermissionAssociationTypesPermissionTemplateParameterPermissionTemplateParameters
     {
         public class Attributes
         {
@@ -43,5 +44,38 @@ namespace Humidifier.RAM
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? PermissionArn { get; set; }
+        /// <summary>
+        /// PermissionTemplateParameters
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permissionassociation.html#cfn-ram-permissionassociation-permissiontemplateparameters
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: PermissionTemplateParameter
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter>, IReadOnlyList<Union<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
+    }
+
+    namespace PermissionAssociationTypes
+    {
+        public class PermissionTemplateParameter : Humidifier.Base.BaseSubResource, IHaveStringListOfValues, IHaveName
+        {
+            /// <summary>
+            /// Values
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permissionassociation-permissiontemplateparameter.html#cfn-ram-permissionassociation-permissiontemplateparameter-values
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Values { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permissionassociation-permissiontemplateparameter.html#cfn-ram-permissionassociation-permissiontemplateparameter-name
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
+        }
     }
 }

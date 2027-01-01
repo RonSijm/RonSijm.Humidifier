@@ -94,24 +94,8 @@ namespace Humidifier.SecretsManager
             public Union<string, BaseFunction>? Key { get; set; }
         }
 
-        public class HostedRotationLambda : Humidifier.Base.BaseSubResource, IHaveRuntime, IHaveKmsKeyArn, IHaveMasterSecretArn, IHaveRotationLambdaName, IHaveRotationType, IHaveExcludeCharacters, IHaveVpcSecurityGroupIds, IHaveMasterSecretKmsKeyArn, IHaveSuperuserSecretArn, IHaveSuperuserSecretKmsKeyArn, IHaveVpcSubnetIds
+        public class HostedRotationLambda : Humidifier.Base.BaseSubResource, IHaveMasterSecretArn, IHaveRotationType, IHaveExcludeCharacters, IHaveMasterSecretKmsKeyArn, IHaveSuperuserSecretArn, IHaveVpcSubnetIds, IHaveRoleArn, IHaveRuntime, IHaveKmsKeyArn, IHaveRotationLambdaName, IHaveVpcSecurityGroupIds, IHavePermissionsBoundaryArn, IHaveSuperuserSecretKmsKeyArn
         {
-            /// <summary>
-            /// Runtime
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-runtime
-            /// Required: False
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? Runtime { get; set; }
-            /// <summary>
-            /// KmsKeyArn
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-kmskeyarn
-            /// Required: False
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? KmsKeyArn { get; set; }
             /// <summary>
             /// MasterSecretArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretarn
@@ -120,14 +104,6 @@ namespace Humidifier.SecretsManager
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? MasterSecretArn { get; set; }
-            /// <summary>
-            /// RotationLambdaName
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationlambdaname
-            /// Required: False
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? RotationLambdaName { get; set; }
             /// <summary>
             /// RotationType
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationtype
@@ -145,14 +121,6 @@ namespace Humidifier.SecretsManager
             /// </summary>
             public Union<string, BaseFunction>? ExcludeCharacters { get; set; }
             /// <summary>
-            /// VpcSecurityGroupIds
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-vpcsecuritygroupids
-            /// Required: False
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? VpcSecurityGroupIds { get; set; }
-            /// <summary>
             /// MasterSecretKmsKeyArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretkmskeyarn
             /// Required: False
@@ -169,14 +137,6 @@ namespace Humidifier.SecretsManager
             /// </summary>
             public Union<string, BaseFunction>? SuperuserSecretArn { get; set; }
             /// <summary>
-            /// SuperuserSecretKmsKeyArn
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-superusersecretkmskeyarn
-            /// Required: False
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? SuperuserSecretKmsKeyArn { get; set; }
-            /// <summary>
             /// VpcSubnetIds
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-vpcsubnetids
             /// Required: False
@@ -184,6 +144,62 @@ namespace Humidifier.SecretsManager
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? VpcSubnetIds { get; set; }
+            /// <summary>
+            /// RoleArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rolearn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RoleArn { get; set; }
+            /// <summary>
+            /// Runtime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-runtime
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Runtime { get; set; }
+            /// <summary>
+            /// KmsKeyArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-kmskeyarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? KmsKeyArn { get; set; }
+            /// <summary>
+            /// RotationLambdaName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationlambdaname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RotationLambdaName { get; set; }
+            /// <summary>
+            /// VpcSecurityGroupIds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-vpcsecuritygroupids
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? VpcSecurityGroupIds { get; set; }
+            /// <summary>
+            /// PermissionsBoundaryArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-permissionsboundaryarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? PermissionsBoundaryArn { get; set; }
+            /// <summary>
+            /// SuperuserSecretKmsKeyArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-secretsmanager-rotationschedule-hostedrotationlambda.html#cfn-secretsmanager-rotationschedule-hostedrotationlambda-superusersecretkmskeyarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SuperuserSecretKmsKeyArn { get; set; }
         }
 
         public class RotationRules : Humidifier.Base.BaseSubResource, IHaveScheduleExpression, IHaveDuration, IHaveAutomaticallyAfterDays_Integer

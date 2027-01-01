@@ -3,24 +3,16 @@ namespace Humidifier.RolesAnywhere
     using global::System.Collections.Generic;
     using ProfileTypes;
 
-    public class Profile : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveName, IHaveTags, IHaveEnabled, IHaveManagedPolicyArns, IHaveDurationSeconds
+    public class Profile : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveName, IHaveTags, IHaveEnabled, IHaveManagedPolicyArns, IHaveDurationSeconds, IHaveAliasName
     {
         public class Attributes
         {
             public static string ProfileId =  "ProfileId" ;
+            public static string AliasArn =  "AliasArn" ;
             public static string ProfileArn =  "ProfileArn" ;
         }
 
         public override string AWSTypeName { get => AWS.RolesAnywhere.Profile; }
-        /// <summary>
-        /// ManagedPolicyArns
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-managedpolicyarns
-        /// Required: False
-        /// UpdateType: Mutable
-        /// Type: List
-        /// PrimitiveItemType: String
-        /// </summary>
-        public dynamic ManagedPolicyArns { get; set; }
         /// <summary>
         /// RequireInstanceProperties
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-requireinstanceproperties
@@ -41,6 +33,15 @@ namespace Humidifier.RolesAnywhere
         [Required]
         public dynamic RoleArns { get; set; }
         /// <summary>
+        /// ManagedPolicyArns
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-managedpolicyarns
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public dynamic ManagedPolicyArns { get; set; }
+        /// <summary>
         /// AcceptRoleSessionName
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-acceptrolesessionname
         /// Required: False
@@ -48,14 +49,6 @@ namespace Humidifier.RolesAnywhere
         /// PrimitiveType: Boolean
         /// </summary>
         public dynamic AcceptRoleSessionName { get; set; }
-        /// <summary>
-        /// SessionPolicy
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-sessionpolicy
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic SessionPolicy { get; set; }
         /// <summary>
         /// AttributeMappings
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-attributemappings
@@ -65,6 +58,22 @@ namespace Humidifier.RolesAnywhere
         /// ItemType: AttributeMapping
         /// </summary>
         public List<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping> AttributeMappings { get; set; }
+        /// <summary>
+        /// SessionPolicy
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-sessionpolicy
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic SessionPolicy { get; set; }
+        /// <summary>
+        /// AliasName
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-aliasname
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic AliasName { get; set; }
         /// <summary>
         /// Enabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-enabled

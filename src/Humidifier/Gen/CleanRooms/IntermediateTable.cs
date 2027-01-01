@@ -315,6 +315,26 @@ namespace Humidifier.CleanRooms
             /// Type: PopulationAnalysisSqlParameters
             /// </summary>
             public Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisSqlParameters SqlParameters { get; set; }
+            /// <summary>
+            /// JobParameters
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-intermediatetable-populationanalysisconfiguration.html#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-jobparameters
+            /// Required: False
+            /// UpdateType: Immutable
+            /// Type: PopulationAnalysisJobParameters
+            /// </summary>
+            public Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisJobParameters JobParameters { get; set; }
+        }
+
+        public class PopulationAnalysisJobParameters : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// AnalysisTemplateArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cleanrooms-intermediatetable-populationanalysisjobparameters.html#cfn-cleanrooms-intermediatetable-populationanalysisjobparameters-analysistemplatearn
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic AnalysisTemplateArn { get; set; }
         }
 
         public class PopulationAnalysisSqlParameters : Humidifier.Base.BaseSubResource, IHaveQueryString

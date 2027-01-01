@@ -119,6 +119,14 @@ namespace Humidifier.RedshiftServerless
         /// </summary>
         public dynamic DbName { get; set; }
         /// <summary>
+        /// SystemTableIntegration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-redshiftserverless-namespace.html#cfn-redshiftserverless-namespace-systemtableintegration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: SystemTableIntegration
+        /// </summary>
+        public Humidifier.RedshiftServerless.NamespaceTypes.SystemTableIntegration SystemTableIntegration { get; set; }
+        /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-redshiftserverless-namespace.html#cfn-redshiftserverless-namespace-tags
         /// Required: False
@@ -276,6 +284,43 @@ namespace Humidifier.RedshiftServerless
             /// PrimitiveType: String
             /// </summary>
             public dynamic DestinationRegion { get; set; }
+        }
+
+        public class SystemTableIntegration : Humidifier.Base.BaseSubResource, IHaveKmsKeyId, IHaveGranularity
+        {
+            /// <summary>
+            /// KmsKeyId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-kmskeyid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic KmsKeyId { get; set; }
+            /// <summary>
+            /// S3TableNamespace
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-s3tablenamespace
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic S3TableNamespace { get; set; }
+            /// <summary>
+            /// Granularity
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-granularity
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Granularity { get; set; }
+            /// <summary>
+            /// SystemTables
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-systemtables
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic SystemTables { get; set; }
         }
     }
 }

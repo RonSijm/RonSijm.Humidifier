@@ -3,7 +3,7 @@ namespace Humidifier.CloudWatch
     using global::System.Collections.Generic;
     using OTelEnrichmentTypes;
 
-    public class OTelEnrichment : Humidifier.Base.BaseResource, IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorIncludeFilters, IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorExcludeFilters
+    public class OTelEnrichment : Humidifier.Base.BaseResource, IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorIncludeFilters, IHaveEnableTagEnrichment_Boolean, IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorExcludeFilters
     {
         public class Attributes
         {
@@ -21,6 +21,14 @@ namespace Humidifier.CloudWatch
         /// ItemType: OTelEnrichmentMetricSelector
         /// </summary>
         public Union<IReadOnlyList<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector>, IReadOnlyList<Union<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector, BaseFunction>>, BaseFunction>? IncludeFilters { get; set; }
+        /// <summary>
+        /// EnableTagEnrichment
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-otelenrichment.html#cfn-cloudwatch-otelenrichment-enabletagenrichment
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? EnableTagEnrichment { get; set; }
         /// <summary>
         /// ExcludeFilters
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-otelenrichment.html#cfn-cloudwatch-otelenrichment-excludefilters

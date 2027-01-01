@@ -3,7 +3,7 @@ namespace Humidifier.MWAA
     using global::System.Collections.Generic;
     using EnvironmentTypes;
 
-    public class Environment : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveAirflowConfigurationOptions_Json, IHavePluginsS3Path, IHaveWorkerReplacementStrategy, IHaveStartupScriptS3Path, IHaveName, IHaveExecutionRoleArn, IHaveStartupScriptS3ObjectVersion, IHaveDagS3Path, IHaveMWAAEnvironmentTypesLoggingConfigurationLoggingConfiguration, IHaveWebserverAccessMode, IHaveMWAAEnvironmentTypesNetworkConfigurationNetworkConfiguration, IHaveKmsKey, IHaveTags_Json, IHaveMaxWorkers_Integer, IHaveEnvironmentClass, IHaveSchedulers_Integer, IHaveRequirementsS3Path, IHaveMinWorkers_Integer, IHaveAirflowVersion, IHaveRequirementsS3ObjectVersion, IHaveSourceBucketArn, IHaveWeeklyMaintenanceWindowStart, IHavePluginsS3ObjectVersion, IHaveEndpointManagement, IHaveMaxWebservers_Integer, IHaveMinWebservers_Integer
+    public class Environment : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveAirflowConfigurationOptions_Json, IHavePluginsS3Path, IHaveWorkerReplacementStrategy, IHaveStartupScriptS3Path, IHaveName, IHaveExecutionRoleArn, IHaveStartupScriptS3ObjectVersion, IHaveDagS3Path, IHaveMWAAEnvironmentTypesLoggingConfigurationLoggingConfiguration, IHaveWebserverAccessMode, IHaveMapOfMWAAEnvironmentTypesTeamConfigTeams, IHaveMWAAEnvironmentTypesNetworkConfigurationNetworkConfiguration, IHaveMWAAEnvironmentTypesIdentityCenterConfigurationIdentityCenterConfiguration, IHaveKmsKey, IHaveTags_Json, IHaveMaxWorkers_Integer, IHaveEnvironmentClass, IHaveSchedulers_Integer, IHaveRequirementsS3Path, IHaveMinWorkers_Integer, IHaveAirflowVersion, IHaveRequirementsS3ObjectVersion, IHaveSourceBucketArn, IHaveWeeklyMaintenanceWindowStart, IHavePluginsS3ObjectVersion, IHaveEndpointManagement, IHaveMaxWebservers_Integer, IHaveMinWebservers_Integer
     {
         public class Attributes
         {
@@ -48,13 +48,15 @@ namespace Humidifier.MWAA
         /// </summary>
         public Union<string, BaseFunction>? StartupScriptS3Path { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
+
         /// <summary>
         /// ExecutionRoleArn
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-executionrolearn
-        /// Required: False
+        /// Required: True
         /// UpdateType: Mutable
         /// PrimitiveType: String
         /// </summary>
+        [Required]
         public Union<string, BaseFunction>? ExecutionRoleArn { get; set; }
         /// <summary>
         /// StartupScriptS3ObjectVersion
@@ -64,13 +66,15 @@ namespace Humidifier.MWAA
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? StartupScriptS3ObjectVersion { get; set; }
+
         /// <summary>
         /// DagS3Path
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-dags3path
-        /// Required: False
+        /// Required: True
         /// UpdateType: Mutable
         /// PrimitiveType: String
         /// </summary>
+        [Required]
         public Union<string, BaseFunction>? DagS3Path { get; set; }
         /// <summary>
         /// LoggingConfiguration
@@ -89,13 +93,32 @@ namespace Humidifier.MWAA
         /// </summary>
         public Union<string, BaseFunction>? WebserverAccessMode { get; set; }
         /// <summary>
+        /// Teams
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-teams
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: Map
+        /// ItemType: TeamConfig
+        /// </summary>
+        public Union<IReadOnlyDictionary<string, Humidifier.MWAA.EnvironmentTypes.TeamConfig>, IReadOnlyDictionary<string, Union<Humidifier.MWAA.EnvironmentTypes.TeamConfig, BaseFunction>>, BaseFunction>? Teams { get; set; }
+
+        /// <summary>
         /// NetworkConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-networkconfiguration
-        /// Required: False
+        /// Required: True
         /// UpdateType: Mutable
         /// Type: NetworkConfiguration
         /// </summary>
+        [Required]
         public Union<Humidifier.MWAA.EnvironmentTypes.NetworkConfiguration, BaseFunction>? NetworkConfiguration { get; set; }
+        /// <summary>
+        /// IdentityCenterConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-identitycenterconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: IdentityCenterConfiguration
+        /// </summary>
+        public Union<Humidifier.MWAA.EnvironmentTypes.IdentityCenterConfiguration, BaseFunction>? IdentityCenterConfiguration { get; set; }
         /// <summary>
         /// KmsKey
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-kmskey
@@ -168,13 +191,15 @@ namespace Humidifier.MWAA
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? RequirementsS3ObjectVersion { get; set; }
+
         /// <summary>
         /// SourceBucketArn
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#cfn-mwaa-environment-sourcebucketarn
-        /// Required: False
+        /// Required: True
         /// UpdateType: Mutable
         /// PrimitiveType: String
         /// </summary>
+        [Required]
         public Union<string, BaseFunction>? SourceBucketArn { get; set; }
         /// <summary>
         /// WeeklyMaintenanceWindowStart
@@ -220,6 +245,26 @@ namespace Humidifier.MWAA
 
     namespace EnvironmentTypes
     {
+        public class IdentityCenterConfiguration : Humidifier.Base.BaseSubResource, IHaveIdentityStoreId, IHaveStartUrl
+        {
+            /// <summary>
+            /// IdentityStoreId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-identitycenterconfiguration.html#cfn-mwaa-environment-identitycenterconfiguration-identitystoreid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? IdentityStoreId { get; set; }
+            /// <summary>
+            /// StartUrl
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-identitycenterconfiguration.html#cfn-mwaa-environment-identitycenterconfiguration-starturl
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? StartUrl { get; set; }
+        }
+
         public class LoggingConfiguration : Humidifier.Base.BaseSubResource, IHaveMWAAEnvironmentTypesModuleLoggingConfigurationSchedulerLogs, IHaveMWAAEnvironmentTypesModuleLoggingConfigurationTaskLogs, IHaveMWAAEnvironmentTypesModuleLoggingConfigurationDagProcessingLogs, IHaveMWAAEnvironmentTypesModuleLoggingConfigurationWebserverLogs, IHaveMWAAEnvironmentTypesModuleLoggingConfigurationWorkerLogs
         {
             /// <summary>
@@ -277,7 +322,7 @@ namespace Humidifier.MWAA
             /// <summary>
             /// Enabled
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-moduleloggingconfiguration.html#cfn-mwaa-environment-moduleloggingconfiguration-enabled
-            /// Required: False
+            /// Required: True
             /// UpdateType: Mutable
             /// PrimitiveType: Boolean
             /// </summary>
@@ -285,7 +330,7 @@ namespace Humidifier.MWAA
             /// <summary>
             /// LogLevel
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-moduleloggingconfiguration.html#cfn-mwaa-environment-moduleloggingconfiguration-loglevel
-            /// Required: False
+            /// Required: True
             /// UpdateType: Mutable
             /// PrimitiveType: String
             /// </summary>
@@ -312,6 +357,26 @@ namespace Humidifier.MWAA
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SecurityGroupIds { get; set; }
+        }
+
+        public class TeamConfig : Humidifier.Base.BaseSubResource, IHaveSourceBucketArn, IHaveDagS3Path
+        {
+            /// <summary>
+            /// SourceBucketArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-teamconfig.html#cfn-mwaa-environment-teamconfig-sourcebucketarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SourceBucketArn { get; set; }
+            /// <summary>
+            /// DagS3Path
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mwaa-environment-teamconfig.html#cfn-mwaa-environment-teamconfig-dags3path
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? DagS3Path { get; set; }
         }
     }
 }

@@ -3,7 +3,7 @@ namespace Humidifier.EC2
     using global::System.Collections.Generic;
     using InstanceTypes;
 
-    public class Instance : Humidifier.Base.BaseResource, IHaveTags, IHaveTenancy, IHaveStringListOfSecurityGroups, IHavePrivateIpAddress, IHaveUserData, IHaveListOfEC2InstanceTypesBlockDeviceMappingBlockDeviceMappings, IHaveIamInstanceProfile, IHaveListOfEC2InstanceTypesInstanceIpv6AddressIpv6Addresses, IHaveKernelId, IHaveSubnetId, IHaveEbsOptimized_Boolean, IHavePropagateTagsToVolumeOnCreation_Boolean, IHaveListOfEC2InstanceTypesElasticGpuSpecificationElasticGpuSpecifications, IHaveListOfEC2InstanceTypesElasticInferenceAcceleratorElasticInferenceAccelerators, IHaveListOfEC2InstanceTypesVolumeVolumes, IHaveIpv6AddressCount_Integer, IHaveEC2InstanceTypesLaunchTemplateSpecificationLaunchTemplate, IHaveEC2InstanceTypesEnclaveOptionsEnclaveOptions, IHaveListOfEC2InstanceTypesNetworkInterfaceNetworkInterfaces, IHaveImageId, IHaveInstanceType, IHaveMonitoring_Boolean, IHaveAdditionalInfo, IHaveEC2InstanceTypesHibernationOptionsHibernationOptions, IHaveListOfEC2InstanceTypesLicenseSpecificationLicenseSpecifications, IHaveEC2InstanceTypesMetadataOptionsMetadataOptions, IHaveInstanceInitiatedShutdownBehavior, IHaveEC2InstanceTypesCpuOptionsCpuOptions, IHaveAvailabilityZone, IHaveEC2InstanceTypesPrivateDnsNameOptionsPrivateDnsNameOptions, IHaveHostId, IHaveHostResourceGroupArn, IHaveStringListOfSecurityGroupIds, IHaveDisableApiTermination_Boolean, IHaveKeyName, IHaveRamdiskId, IHaveSourceDestCheck_Boolean, IHavePlacementGroupName, IHaveListOfEC2InstanceTypesSsmAssociationSsmAssociations, IHaveAffinity, IHaveEC2InstanceTypesCreditSpecificationCreditSpecification
+    public class Instance : Humidifier.Base.BaseResource, IHaveTags, IHaveTenancy, IHaveStringListOfSecurityGroups, IHavePrivateIpAddress, IHaveUserData, IHaveListOfEC2InstanceTypesBlockDeviceMappingBlockDeviceMappings, IHaveIamInstanceProfile, IHaveListOfEC2InstanceTypesInstanceIpv6AddressIpv6Addresses, IHaveKernelId, IHaveSubnetId, IHaveEbsOptimized_Boolean, IHavePropagateTagsToVolumeOnCreation_Boolean, IHaveListOfEC2InstanceTypesVolumeVolumes, IHaveIpv6AddressCount_Integer, IHaveEC2InstanceTypesLaunchTemplateSpecificationLaunchTemplate, IHaveEC2InstanceTypesEnclaveOptionsEnclaveOptions, IHaveListOfEC2InstanceTypesNetworkInterfaceNetworkInterfaces, IHaveImageId, IHaveInstanceType, IHaveMonitoring_Boolean, IHaveAdditionalInfo, IHaveEC2InstanceTypesHibernationOptionsHibernationOptions, IHaveListOfEC2InstanceTypesLicenseSpecificationLicenseSpecifications, IHaveEC2InstanceTypesMetadataOptionsMetadataOptions, IHaveInstanceInitiatedShutdownBehavior, IHaveEC2InstanceTypesCpuOptionsCpuOptions, IHaveAvailabilityZoneId, IHaveAvailabilityZone, IHaveEC2InstanceTypesPrivateDnsNameOptionsPrivateDnsNameOptions, IHaveHostId, IHaveHostResourceGroupArn, IHaveStringListOfSecurityGroupIds, IHaveDisableApiTermination_Boolean, IHaveKeyName, IHaveRamdiskId, IHaveSourceDestCheck_Boolean, IHavePlacementGroupName, IHaveListOfEC2InstanceTypesSsmAssociationSsmAssociations, IHaveAffinity, IHaveEC2InstanceTypesCreditSpecificationCreditSpecification
     {
         public class Attributes
         {
@@ -109,24 +109,6 @@ namespace Humidifier.EC2
         /// PrimitiveType: Boolean
         /// </summary>
         public Union<bool, BaseFunction>? PropagateTagsToVolumeOnCreation { get; set; }
-        /// <summary>
-        /// ElasticGpuSpecifications
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-instance.html#cfn-ec2-instance-elasticgpuspecifications
-        /// Required: False
-        /// UpdateType: Immutable
-        /// Type: List
-        /// ItemType: ElasticGpuSpecification
-        /// </summary>
-        public Union<IReadOnlyList<Humidifier.EC2.InstanceTypes.ElasticGpuSpecification>, IReadOnlyList<Union<Humidifier.EC2.InstanceTypes.ElasticGpuSpecification, BaseFunction>>, BaseFunction>? ElasticGpuSpecifications { get; set; }
-        /// <summary>
-        /// ElasticInferenceAccelerators
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-instance.html#cfn-ec2-instance-elasticinferenceaccelerators
-        /// Required: False
-        /// UpdateType: Immutable
-        /// Type: List
-        /// ItemType: ElasticInferenceAccelerator
-        /// </summary>
-        public Union<IReadOnlyList<Humidifier.EC2.InstanceTypes.ElasticInferenceAccelerator>, IReadOnlyList<Union<Humidifier.EC2.InstanceTypes.ElasticInferenceAccelerator, BaseFunction>>, BaseFunction>? ElasticInferenceAccelerators { get; set; }
         /// <summary>
         /// Volumes
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-instance.html#cfn-ec2-instance-volumes
@@ -251,6 +233,14 @@ namespace Humidifier.EC2
         /// Type: CpuOptions
         /// </summary>
         public Union<Humidifier.EC2.InstanceTypes.CpuOptions, BaseFunction>? CpuOptions { get; set; }
+        /// <summary>
+        /// AvailabilityZoneId
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-instance.html#cfn-ec2-instance-availabilityzoneid
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? AvailabilityZoneId { get; set; }
         /// <summary>
         /// AvailabilityZone
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-instance.html#cfn-ec2-instance-availabilityzone
@@ -450,7 +440,7 @@ namespace Humidifier.EC2
             public Union<string, BaseFunction>? CPUCredits { get; set; }
         }
 
-        public class Ebs : Humidifier.Base.BaseSubResource, IHaveSnapshotId, IHaveVolumeType, IHaveKmsKeyId, IHaveEncrypted_Boolean, IHaveIops_Integer, IHaveVolumeSize_Integer, IHaveDeleteOnTermination_Boolean
+        public class Ebs : Humidifier.Base.BaseSubResource, IHaveSnapshotId, IHaveVolumeType, IHaveKmsKeyId, IHaveEncrypted_Boolean, IHaveThroughput_Integer, IHaveIops_Integer, IHaveVolumeSize_Integer, IHaveDeleteOnTermination_Boolean
         {
             /// <summary>
             /// SnapshotId
@@ -485,6 +475,14 @@ namespace Humidifier.EC2
             /// </summary>
             public Union<bool, BaseFunction>? Encrypted { get; set; }
             /// <summary>
+            /// Throughput
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-ebs.html#cfn-ec2-instance-ebs-throughput
+            /// Required: False
+            /// UpdateType: Conditional
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? Throughput { get; set; }
+            /// <summary>
             /// Iops
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-ebs.html#cfn-ec2-instance-ebs-iops
             /// Required: False
@@ -508,38 +506,6 @@ namespace Humidifier.EC2
             /// PrimitiveType: Boolean
             /// </summary>
             public Union<bool, BaseFunction>? DeleteOnTermination { get; set; }
-        }
-
-        public class ElasticGpuSpecification : Humidifier.Base.BaseSubResource, IHaveType
-        {
-            /// <summary>
-            /// Type
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-elasticgpuspecification.html#cfn-ec2-instance-elasticgpuspecification-type
-            /// Required: True
-            /// UpdateType: Immutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? Type { get; set; }
-        }
-
-        public class ElasticInferenceAccelerator : Humidifier.Base.BaseSubResource, IHaveType, IHaveCount_Integer
-        {
-            /// <summary>
-            /// Type
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-elasticinferenceaccelerator.html#cfn-ec2-instance-elasticinferenceaccelerator-type
-            /// Required: True
-            /// UpdateType: Immutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? Type { get; set; }
-            /// <summary>
-            /// Count
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance-elasticinferenceaccelerator.html#cfn-ec2-instance-elasticinferenceaccelerator-count
-            /// Required: False
-            /// UpdateType: Immutable
-            /// PrimitiveType: Integer
-            /// </summary>
-            public Union<int, BaseFunction>? Count { get; set; }
         }
 
         public class EnaSrdSpecification : Humidifier.Base.BaseSubResource, IHaveEnaSrdEnabled_Boolean, IHaveEC2InstanceTypesEnaSrdUdpSpecificationEnaSrdUdpSpecification

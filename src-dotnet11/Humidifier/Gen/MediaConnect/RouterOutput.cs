@@ -138,8 +138,24 @@ namespace Humidifier.MediaConnect
             public Union<string, BaseFunction>? SecretArn { get; set; }
         }
 
-        public class FabricConfiguration : Humidifier.Base.BaseSubResource, IHaveRecoveryLatencyMode
+        public class FabricConfiguration : Humidifier.Base.BaseSubResource, IHaveSwitchingMode, IHaveMediaConnectRouterOutputTypesFabricSwitchingConfigurationSwitchingConfiguration, IHaveRecoveryLatencyMode
         {
+            /// <summary>
+            /// SwitchingMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SwitchingMode { get; set; }
+            /// <summary>
+            /// SwitchingConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: FabricSwitchingConfiguration
+            /// </summary>
+            public Union<Humidifier.MediaConnect.RouterOutputTypes.FabricSwitchingConfiguration, BaseFunction>? SwitchingConfiguration { get; set; }
             /// <summary>
             /// RecoveryLatencyMode
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-recoverylatencymode
@@ -148,6 +164,26 @@ namespace Humidifier.MediaConnect
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? RecoveryLatencyMode { get; set; }
+        }
+
+        public class FabricSwitchingConfiguration : Humidifier.Base.BaseSubResource, IHaveImmediate_Json, IHaveMediaConnectRouterOutputTypesKeyFrameFabricSwitchingConfigurationKeyFrame
+        {
+            /// <summary>
+            /// Immediate
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-immediate
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Json
+            /// </summary>
+            public Union<object, BaseFunction>? Immediate { get; set; }
+            /// <summary>
+            /// KeyFrame
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-keyframe
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: KeyFrameFabricSwitchingConfiguration
+            /// </summary>
+            public Union<Humidifier.MediaConnect.RouterOutputTypes.KeyFrameFabricSwitchingConfiguration, BaseFunction>? KeyFrame { get; set; }
         }
 
         public class FlowTransitEncryption : Humidifier.Base.BaseSubResource, IHaveEncryptionKeyType, IHaveMediaConnectRouterOutputTypesFlowTransitEncryptionKeyConfigurationEncryptionKeyConfiguration
@@ -188,6 +224,18 @@ namespace Humidifier.MediaConnect
             /// PrimitiveType: Json
             /// </summary>
             public Union<object, BaseFunction>? Automatic { get; set; }
+        }
+
+        public class KeyFrameFabricSwitchingConfiguration : Humidifier.Base.BaseSubResource, IHaveKeyFrameWaitMilliseconds_Integer
+        {
+            /// <summary>
+            /// KeyFrameWaitMilliseconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-keyframewaitmilliseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? KeyFrameWaitMilliseconds { get; set; }
         }
 
         public class MaintenanceConfiguration : Humidifier.Base.BaseSubResource, IHaveDefault_Json, IHaveMediaConnectRouterOutputTypesPreferredDayTimeMaintenanceConfigurationPreferredDayTime

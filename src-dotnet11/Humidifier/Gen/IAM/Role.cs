@@ -3,7 +3,7 @@ namespace Humidifier.IAM
     using global::System.Collections.Generic;
     using RoleTypes;
 
-    public class Role : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHavePath, IHaveStringListOfManagedPolicyArns, IHaveMaxSessionDuration_Integer, IHaveRoleName, IHaveDescription, IHaveListOfIAMRoleTypesPolicyPolicies, IHaveAssumeRolePolicyDocument_Json, IHavePermissionsBoundary
+    public class Role : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHavePath, IHaveStringListOfManagedPolicyArns, IHaveMaxSessionDuration_Integer, IHaveRoleName, IHaveDescription, IHaveListOfIAMRoleTypesPolicyPolicies, IHaveAssumeRolePolicyDocument_Json, IHaveMaxSigninSessionDuration_Integer, IHavePermissionsBoundary
     {
         public class Attributes
         {
@@ -65,6 +65,14 @@ namespace Humidifier.IAM
         /// </summary>
         [Required]
         public Union<object, BaseFunction>? AssumeRolePolicyDocument { get; set; }
+        /// <summary>
+        /// MaxSigninSessionDuration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#cfn-iam-role-maxsigninsessionduration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public Union<int, BaseFunction>? MaxSigninSessionDuration { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#cfn-iam-role-tags

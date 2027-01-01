@@ -66,6 +66,14 @@ namespace Humidifier.IAM
         [Required]
         public dynamic AssumeRolePolicyDocument { get; set; }
         /// <summary>
+        /// MaxSigninSessionDuration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#cfn-iam-role-maxsigninsessionduration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public dynamic MaxSigninSessionDuration { get; set; }
+        /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#cfn-iam-role-tags
         /// Required: False

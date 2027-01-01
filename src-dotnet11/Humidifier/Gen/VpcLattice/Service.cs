@@ -3,7 +3,7 @@ namespace Humidifier.VpcLattice
     using global::System.Collections.Generic;
     using ServiceTypes;
 
-    public class Service : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveVpcLatticeServiceTypesDnsEntryDnsEntry, IHaveCustomDomainName, IHaveAuthType, IHaveName, IHaveCertificateArn, IHaveIdleTimeoutSeconds_Integer
+    public class Service : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveMaxRequestDurationSeconds_Integer, IHaveVpcLatticeServiceTypesDnsEntryDnsEntry, IHaveCustomDomainName, IHaveAuthType, IHaveName, IHaveIdleTimeoutSeconds_Integer, IHaveCertificateArn
     {
         public class Attributes
         {
@@ -15,6 +15,14 @@ namespace Humidifier.VpcLattice
         }
 
         public override string AWSTypeName { get => AWS.VpcLattice.Service; }
+        /// <summary>
+        /// MaxRequestDurationSeconds
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-maxrequestdurationseconds
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public Union<int, BaseFunction>? MaxRequestDurationSeconds { get; set; }
         /// <summary>
         /// DnsEntry
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-dnsentry
@@ -50,14 +58,6 @@ namespace Humidifier.VpcLattice
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
         /// <summary>
-        /// CertificateArn
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-certificatearn
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? CertificateArn { get; set; }
-        /// <summary>
         /// IdleTimeoutSeconds
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-idletimeoutseconds
         /// Required: False
@@ -65,6 +65,14 @@ namespace Humidifier.VpcLattice
         /// PrimitiveType: Integer
         /// </summary>
         public Union<int, BaseFunction>? IdleTimeoutSeconds { get; set; }
+        /// <summary>
+        /// CertificateArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-certificatearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? CertificateArn { get; set; }
     }
 
     namespace ServiceTypes

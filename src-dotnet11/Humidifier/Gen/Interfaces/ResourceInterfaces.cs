@@ -39,14 +39,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RoleArn { get; set; }
     }
 
-    public interface IHaveEnabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? Enabled { get; set; }
-    }
-
     public interface IHaveStatus : IResourceInterface
     {
         Union<string, BaseFunction>? Status { get; set; }
+    }
+
+    public interface IHaveEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? Enabled { get; set; }
     }
 
     public interface IHaveKmsKeyId : IResourceInterface
@@ -54,14 +54,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? KmsKeyId { get; set; }
     }
 
-    public interface IHaveStringDictionaryOfTags : IResourceInterface
-    {
-        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Tags { get; set; }
-    }
-
     public interface IHaveVisibility : IResourceInterface
     {
         Union<string, BaseFunction>? Visibility { get; set; }
+    }
+
+    public interface IHaveStringDictionaryOfTags : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Tags { get; set; }
     }
 
     public interface IHaveArn : IResourceInterface
@@ -79,14 +79,19 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SecurityGroupIds { get; set; }
     }
 
-    public interface IHaveState : IResourceInterface
-    {
-        Union<string, BaseFunction>? State { get; set; }
-    }
-
     public interface IHavePort_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Port { get; set; }
+    }
+
+    public interface IHaveStringListOfValues : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Values { get; set; }
+    }
+
+    public interface IHaveState : IResourceInterface
+    {
+        Union<string, BaseFunction>? State { get; set; }
     }
 
     public interface IHaveFieldId : IResourceInterface
@@ -102,11 +107,6 @@ namespace Humidifier.Interfaces
     public interface IHaveKmsKeyArn : IResourceInterface
     {
         Union<string, BaseFunction>? KmsKeyArn { get; set; }
-    }
-
-    public interface IHaveStringListOfValues : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Values { get; set; }
     }
 
     public interface IHaveTitle : IResourceInterface
@@ -154,6 +154,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Protocol { get; set; }
     }
 
+    public interface IHaveDisplayName : IResourceInterface
+    {
+        Union<string, BaseFunction>? DisplayName { get; set; }
+    }
+
     public interface IHaveExpression : IResourceInterface
     {
         Union<string, BaseFunction>? Expression { get; set; }
@@ -162,11 +167,6 @@ namespace Humidifier.Interfaces
     public interface IHavePath : IResourceInterface
     {
         Union<string, BaseFunction>? Path { get; set; }
-    }
-
-    public interface IHaveDisplayName : IResourceInterface
-    {
-        Union<string, BaseFunction>? DisplayName { get; set; }
     }
 
     public interface IHaveVpcId : IResourceInterface
@@ -179,19 +179,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Version { get; set; }
     }
 
-    public interface IHaveDatabaseName : IResourceInterface
-    {
-        Union<string, BaseFunction>? DatabaseName { get; set; }
-    }
-
     public interface IHaveMode : IResourceInterface
     {
         Union<string, BaseFunction>? Mode { get; set; }
     }
 
-    public interface IHaveBucketName : IResourceInterface
+    public interface IHaveDatabaseName : IResourceInterface
     {
-        Union<string, BaseFunction>? BucketName { get; set; }
+        Union<string, BaseFunction>? DatabaseName { get; set; }
     }
 
     public interface IHaveAvailabilityZone : IResourceInterface
@@ -204,6 +199,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Action { get; set; }
     }
 
+    public interface IHaveRegion : IResourceInterface
+    {
+        Union<string, BaseFunction>? Region { get; set; }
+    }
+
+    public interface IHaveBucketName : IResourceInterface
+    {
+        Union<string, BaseFunction>? BucketName { get; set; }
+    }
+
     public interface IHaveColor : IResourceInterface
     {
         Union<string, BaseFunction>? Color { get; set; }
@@ -214,9 +219,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DomainName { get; set; }
     }
 
-    public interface IHaveRegion : IResourceInterface
+    public interface IHaveUnit : IResourceInterface
     {
-        Union<string, BaseFunction>? Region { get; set; }
+        Union<string, BaseFunction>? Unit { get; set; }
     }
 
     public interface IHaveNamespace_ : IResourceInterface
@@ -232,11 +237,6 @@ namespace Humidifier.Interfaces
     public interface IHaveClientId : IResourceInterface
     {
         Union<string, BaseFunction>? ClientId { get; set; }
-    }
-
-    public interface IHaveUnit : IResourceInterface
-    {
-        Union<string, BaseFunction>? Unit { get; set; }
     }
 
     public interface IHaveSource : IResourceInterface
@@ -259,6 +259,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? MetricName { get; set; }
     }
 
+    public interface IHaveUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? Url { get; set; }
+    }
+
     public interface IHavePriority_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Priority { get; set; }
@@ -269,11 +274,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Subnets { get; set; }
     }
 
-    public interface IHaveUrl : IResourceInterface
-    {
-        Union<string, BaseFunction>? Url { get; set; }
-    }
-
     public interface IHaveScope : IResourceInterface
     {
         Union<string, BaseFunction>? Scope { get; set; }
@@ -282,6 +282,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTableName : IResourceInterface
     {
         Union<string, BaseFunction>? TableName { get; set; }
+    }
+
+    public interface IHaveInstanceArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? InstanceArn { get; set; }
     }
 
     public interface IHaveValue_Double : IResourceInterface
@@ -304,11 +309,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ExecutionRoleArn { get; set; }
     }
 
-    public interface IHaveInstanceArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? InstanceArn { get; set; }
-    }
-
     public interface IHaveUsername : IResourceInterface
     {
         Union<string, BaseFunction>? Username { get; set; }
@@ -322,6 +322,11 @@ namespace Humidifier.Interfaces
     public interface IHaveMessage : IResourceInterface
     {
         Union<string, BaseFunction>? Message { get; set; }
+    }
+
+    public interface IHaveEndpoint : IResourceInterface
+    {
+        Union<string, BaseFunction>? Endpoint { get; set; }
     }
 
     public interface IHaveApplicationId : IResourceInterface
@@ -364,19 +369,19 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? Iops { get; set; }
     }
 
+    public interface IHaveTags_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Tags { get; set; }
+    }
+
     public interface IHaveExternalId : IResourceInterface
     {
         Union<string, BaseFunction>? ExternalId { get; set; }
     }
 
-    public interface IHaveParameterName : IResourceInterface
+    public interface IHavePolicyDocument_Json : IResourceInterface
     {
-        Union<string, BaseFunction>? ParameterName { get; set; }
-    }
-
-    public interface IHaveTags_Json : IResourceInterface
-    {
-        Union<object, BaseFunction>? Tags { get; set; }
+        Union<object, BaseFunction>? PolicyDocument { get; set; }
     }
 
     public interface IHaveDomain : IResourceInterface
@@ -389,14 +394,24 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Role { get; set; }
     }
 
-    public interface IHaveEndpoint : IResourceInterface
+    public interface IHaveParameterName : IResourceInterface
     {
-        Union<string, BaseFunction>? Endpoint { get; set; }
+        Union<string, BaseFunction>? ParameterName { get; set; }
+    }
+
+    public interface IHaveValue_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? Value { get; set; }
     }
 
     public interface IHaveComputationId : IResourceInterface
     {
         Union<string, BaseFunction>? ComputationId { get; set; }
+    }
+
+    public interface IHaveAccountId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AccountId { get; set; }
     }
 
     public interface IHaveS3Bucket : IResourceInterface
@@ -419,9 +434,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Text { get; set; }
     }
 
-    public interface IHaveValue_Integer : IResourceInterface
+    public interface IHaveAlias : IResourceInterface
     {
-        Union<int, BaseFunction>? Value { get; set; }
+        Union<string, BaseFunction>? Alias { get; set; }
     }
 
     public interface IHaveStartTime : IResourceInterface
@@ -429,19 +444,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StartTime { get; set; }
     }
 
-    public interface IHavePolicyDocument_Json : IResourceInterface
-    {
-        Union<object, BaseFunction>? PolicyDocument { get; set; }
-    }
-
-    public interface IHaveAccountId : IResourceInterface
-    {
-        Union<string, BaseFunction>? AccountId { get; set; }
-    }
-
     public interface IHaveIdentifier : IResourceInterface
     {
         Union<string, BaseFunction>? Identifier { get; set; }
+    }
+
+    public interface IHaveComparison : IResourceInterface
+    {
+        Union<string, BaseFunction>? Comparison { get; set; }
     }
 
     public interface IHaveRoleARN : IResourceInterface
@@ -469,14 +479,29 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Target { get; set; }
     }
 
+    public interface IHaveInstanceId : IResourceInterface
+    {
+        Union<string, BaseFunction>? InstanceId { get; set; }
+    }
+
     public interface IHaveComment : IResourceInterface
     {
         Union<string, BaseFunction>? Comment { get; set; }
     }
 
+    public interface IHaveAwsAccountId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AwsAccountId { get; set; }
+    }
+
     public interface IHaveVolumeType : IResourceInterface
     {
         Union<string, BaseFunction>? VolumeType { get; set; }
+    }
+
+    public interface IHaveWeight_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? Weight { get; set; }
     }
 
     public interface IHaveObject : IResourceInterface
@@ -499,11 +524,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.QuickSight.TemplateTypes.ColumnIdentifier, BaseFunction>? Column { get; set; }
     }
 
-    public interface IHaveInstanceId : IResourceInterface
-    {
-        Union<string, BaseFunction>? InstanceId { get; set; }
-    }
-
     public interface IHaveApplicationName : IResourceInterface
     {
         Union<string, BaseFunction>? ApplicationName { get; set; }
@@ -512,11 +532,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLanguageCode : IResourceInterface
     {
         Union<string, BaseFunction>? LanguageCode { get; set; }
-    }
-
-    public interface IHaveAwsAccountId : IResourceInterface
-    {
-        Union<string, BaseFunction>? AwsAccountId { get; set; }
     }
 
     public interface IHaveLocation : IResourceInterface
@@ -552,11 +567,6 @@ namespace Humidifier.Interfaces
     public interface IHaveTimeGranularity : IResourceInterface
     {
         Union<string, BaseFunction>? TimeGranularity { get; set; }
-    }
-
-    public interface IHaveAlias : IResourceInterface
-    {
-        Union<string, BaseFunction>? Alias { get; set; }
     }
 
     public interface IHavePolicyName : IResourceInterface
@@ -624,11 +634,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Actions { get; set; }
     }
 
-    public interface IHaveNetworkType : IResourceInterface
-    {
-        Union<string, BaseFunction>? NetworkType { get; set; }
-    }
-
     public interface IHaveUserPoolId : IResourceInterface
     {
         Union<string, BaseFunction>? UserPoolId { get; set; }
@@ -639,9 +644,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? GroupName { get; set; }
     }
 
-    public interface IHaveParameters_Json : IResourceInterface
+    public interface IHaveUri : IResourceInterface
     {
-        Union<object, BaseFunction>? Parameters { get; set; }
+        Union<string, BaseFunction>? Uri { get; set; }
     }
 
     public interface IHaveEngine : IResourceInterface
@@ -714,9 +719,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EndpointName { get; set; }
     }
 
-    public interface IHaveUri : IResourceInterface
+    public interface IHaveNetworkType : IResourceInterface
     {
-        Union<string, BaseFunction>? Uri { get; set; }
+        Union<string, BaseFunction>? NetworkType { get; set; }
+    }
+
+    public interface IHaveRegionName : IResourceInterface
+    {
+        Union<string, BaseFunction>? RegionName { get; set; }
+    }
+
+    public interface IHaveParameters_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Parameters { get; set; }
     }
 
     public interface IHaveChannelName : IResourceInterface
@@ -759,11 +774,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SourceType { get; set; }
     }
 
-    public interface IHaveRegionName : IResourceInterface
-    {
-        Union<string, BaseFunction>? RegionName { get; set; }
-    }
-
     public interface IHaveAddress : IResourceInterface
     {
         Union<string, BaseFunction>? Address { get; set; }
@@ -774,9 +784,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Destination { get; set; }
     }
 
-    public interface IHaveWeight_Integer : IResourceInterface
+    public interface IHaveEncryptionType : IResourceInterface
     {
-        Union<int, BaseFunction>? Weight { get; set; }
+        Union<string, BaseFunction>? EncryptionType { get; set; }
     }
 
     public interface IHaveLabel : IResourceInterface
@@ -802,6 +812,11 @@ namespace Humidifier.Interfaces
     public interface IHaveData : IResourceInterface
     {
         Union<string, BaseFunction>? Data { get; set; }
+    }
+
+    public interface IHaveStringListOfRegions : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Regions { get; set; }
     }
 
     public interface IHaveRuleName : IResourceInterface
@@ -839,9 +854,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ComparisonOperator { get; set; }
     }
 
-    public interface IHaveEncryptionType : IResourceInterface
+    public interface IHaveThroughput_Integer : IResourceInterface
     {
-        Union<string, BaseFunction>? EncryptionType { get; set; }
+        Union<int, BaseFunction>? Throughput { get; set; }
     }
 
     public interface IHaveLambdaArn : IResourceInterface
@@ -852,11 +867,6 @@ namespace Humidifier.Interfaces
     public interface IHaveColumnName : IResourceInterface
     {
         Union<string, BaseFunction>? ColumnName { get; set; }
-    }
-
-    public interface IHaveStringListOfRegions : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Regions { get; set; }
     }
 
     public interface IHaveExecutionRole : IResourceInterface
@@ -884,11 +894,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DeviceName { get; set; }
     }
 
-    public interface IHaveThroughput_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? Throughput { get; set; }
-    }
-
     public interface IHaveSnapshotId : IResourceInterface
     {
         Union<string, BaseFunction>? SnapshotId { get; set; }
@@ -897,6 +902,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBackgroundColor : IResourceInterface
     {
         Union<string, BaseFunction>? BackgroundColor { get; set; }
+    }
+
+    public interface IHaveStringValue : IResourceInterface
+    {
+        Union<string, BaseFunction>? StringValue { get; set; }
     }
 
     public interface IHaveDelimiter : IResourceInterface
@@ -917,6 +927,11 @@ namespace Humidifier.Interfaces
     public interface IHaveServiceName : IResourceInterface
     {
         Union<string, BaseFunction>? ServiceName { get; set; }
+    }
+
+    public interface IHaveIamRoleArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? IamRoleArn { get; set; }
     }
 
     public interface IHaveDatabase : IResourceInterface
@@ -944,9 +959,24 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ClusterArn { get; set; }
     }
 
+    public interface IHaveAvailabilityZoneId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AvailabilityZoneId { get; set; }
+    }
+
+    public interface IHaveTimezone : IResourceInterface
+    {
+        Union<string, BaseFunction>? Timezone { get; set; }
+    }
+
     public interface IHaveIndexName : IResourceInterface
     {
         Union<string, BaseFunction>? IndexName { get; set; }
+    }
+
+    public interface IHaveRuntime : IResourceInterface
+    {
+        Union<string, BaseFunction>? Runtime { get; set; }
     }
 
     public interface IHaveContainerName : IResourceInterface
@@ -959,6 +989,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? HostedZoneId { get; set; }
     }
 
+    public interface IHaveDirection : IResourceInterface
+    {
+        Union<string, BaseFunction>? Direction { get; set; }
+    }
+
     public interface IHaveCrossAccountRole : IResourceInterface
     {
         Union<string, BaseFunction>? CrossAccountRole { get; set; }
@@ -967,11 +1002,6 @@ namespace Humidifier.Interfaces
     public interface IHaveIssuer : IResourceInterface
     {
         Union<string, BaseFunction>? Issuer { get; set; }
-    }
-
-    public interface IHaveStringValue : IResourceInterface
-    {
-        Union<string, BaseFunction>? StringValue { get; set; }
     }
 
     public interface IHaveLogGroup : IResourceInterface
@@ -1009,6 +1039,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? LogGroupArn { get; set; }
     }
 
+    public interface IHaveS3BucketName : IResourceInterface
+    {
+        Union<string, BaseFunction>? S3BucketName { get; set; }
+    }
+
     public interface IHaveDataAccessRoleArn : IResourceInterface
     {
         Union<string, BaseFunction>? DataAccessRoleArn { get; set; }
@@ -1029,6 +1064,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PrivateIpAddress { get; set; }
     }
 
+    public interface IHaveGroupId : IResourceInterface
+    {
+        Union<string, BaseFunction>? GroupId { get; set; }
+    }
+
+    public interface IHaveIsEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsEnabled { get; set; }
+    }
+
     public interface IHaveS3Key : IResourceInterface
     {
         Union<string, BaseFunction>? S3Key { get; set; }
@@ -1037,6 +1082,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTimeoutMinutes_Double : IResourceInterface
     {
         Union<double, BaseFunction>? TimeoutMinutes { get; set; }
+    }
+
+    public interface IHaveField : IResourceInterface
+    {
+        Union<string, BaseFunction>? Field { get; set; }
     }
 
     public interface IHaveAttribute : IResourceInterface
@@ -1049,14 +1099,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? AttributeName { get; set; }
     }
 
-    public interface IHaveIamRoleArn : IResourceInterface
+    public interface IHaveStringDictionaryOfParameters : IResourceInterface
     {
-        Union<string, BaseFunction>? IamRoleArn { get; set; }
-    }
-
-    public interface IHaveS3BucketName : IResourceInterface
-    {
-        Union<string, BaseFunction>? S3BucketName { get; set; }
+        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Parameters { get; set; }
     }
 
     public interface IHaveClientToken : IResourceInterface
@@ -1069,9 +1114,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DomainIdentifier { get; set; }
     }
 
-    public interface IHaveAvailabilityZoneId : IResourceInterface
+    public interface IHaveInterval_Integer : IResourceInterface
     {
-        Union<string, BaseFunction>? AvailabilityZoneId { get; set; }
+        Union<int, BaseFunction>? Interval { get; set; }
     }
 
     public interface IHaveDeleteOnTermination_Boolean : IResourceInterface
@@ -1079,29 +1124,9 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? DeleteOnTermination { get; set; }
     }
 
-    public interface IHaveGroupId : IResourceInterface
-    {
-        Union<string, BaseFunction>? GroupId { get; set; }
-    }
-
-    public interface IHaveTimezone : IResourceInterface
-    {
-        Union<string, BaseFunction>? Timezone { get; set; }
-    }
-
     public interface IHaveLogLevel : IResourceInterface
     {
         Union<string, BaseFunction>? LogLevel { get; set; }
-    }
-
-    public interface IHaveRuntime : IResourceInterface
-    {
-        Union<string, BaseFunction>? Runtime { get; set; }
-    }
-
-    public interface IHaveIsEnabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? IsEnabled { get; set; }
     }
 
     public interface IHaveStreamName : IResourceInterface
@@ -1109,19 +1134,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StreamName { get; set; }
     }
 
-    public interface IHaveDirection : IResourceInterface
-    {
-        Union<string, BaseFunction>? Direction { get; set; }
-    }
-
     public interface IHaveBucketArn : IResourceInterface
     {
         Union<string, BaseFunction>? BucketArn { get; set; }
-    }
-
-    public interface IHaveField : IResourceInterface
-    {
-        Union<string, BaseFunction>? Field { get; set; }
     }
 
     public interface IHaveSuffix : IResourceInterface
@@ -1174,11 +1189,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DomainId { get; set; }
     }
 
-    public interface IHaveInterval_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? Interval { get; set; }
-    }
-
     public interface IHaveAllocationStrategy : IResourceInterface
     {
         Union<string, BaseFunction>? AllocationStrategy { get; set; }
@@ -1224,11 +1234,6 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? VolumeSizeInGB { get; set; }
     }
 
-    public interface IHaveParameterValue : IResourceInterface
-    {
-        Union<string, BaseFunction>? ParameterValue { get; set; }
-    }
-
     public interface IHaveVolumeSize_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? VolumeSize { get; set; }
@@ -1242,11 +1247,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMountPath : IResourceInterface
     {
         Union<string, BaseFunction>? MountPath { get; set; }
-    }
-
-    public interface IHaveComparison : IResourceInterface
-    {
-        Union<string, BaseFunction>? Comparison { get; set; }
     }
 
     public interface IHaveListOfQuickSightAnalysisTypesMeasureFieldValues : IResourceInterface
@@ -1294,11 +1294,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RestApiId { get; set; }
     }
 
-    public interface IHaveStringDictionaryOfParameters : IResourceInterface
-    {
-        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Parameters { get; set; }
-    }
-
     public interface IHaveKeyType : IResourceInterface
     {
         Union<string, BaseFunction>? KeyType { get; set; }
@@ -1344,6 +1339,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TemplateName { get; set; }
     }
 
+    public interface IHaveLanguage : IResourceInterface
+    {
+        Union<string, BaseFunction>? Language { get; set; }
+    }
+
     public interface IHaveCondition : IResourceInterface
     {
         Union<string, BaseFunction>? Condition { get; set; }
@@ -1364,9 +1364,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Position { get; set; }
     }
 
+    public interface IHaveParameterValue : IResourceInterface
+    {
+        Union<string, BaseFunction>? ParameterValue { get; set; }
+    }
+
     public interface IHaveExact : IResourceInterface
     {
         Union<string, BaseFunction>? Exact { get; set; }
+    }
+
+    public interface IHaveEnd : IResourceInterface
+    {
+        Union<string, BaseFunction>? End { get; set; }
     }
 
     public interface IHaveCompressionType : IResourceInterface
@@ -1454,11 +1464,6 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? DeletionProtection { get; set; }
     }
 
-    public interface IHaveLanguage : IResourceInterface
-    {
-        Union<string, BaseFunction>? Language { get; set; }
-    }
-
     public interface IHaveSamplingRate_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? SamplingRate { get; set; }
@@ -1484,6 +1489,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ManifestName { get; set; }
     }
 
+    public interface IHaveStatusReason : IResourceInterface
+    {
+        Union<string, BaseFunction>? StatusReason { get; set; }
+    }
+
     public interface IHaveAcceptLanguage : IResourceInterface
     {
         Union<string, BaseFunction>? AcceptLanguage { get; set; }
@@ -1502,6 +1512,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInstanceUrl : IResourceInterface
     {
         Union<string, BaseFunction>? InstanceUrl { get; set; }
+    }
+
+    public interface IHaveStart : IResourceInterface
+    {
+        Union<string, BaseFunction>? Start { get; set; }
     }
 
     public interface IHaveClassification : IResourceInterface
@@ -1604,11 +1619,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DestinationArn { get; set; }
     }
 
-    public interface IHaveStatusReason : IResourceInterface
-    {
-        Union<string, BaseFunction>? StatusReason { get; set; }
-    }
-
     public interface IHaveTargetValue_Double : IResourceInterface
     {
         Union<double, BaseFunction>? TargetValue { get; set; }
@@ -1622,11 +1632,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAlgorithm : IResourceInterface
     {
         Union<string, BaseFunction>? Algorithm { get; set; }
-    }
-
-    public interface IHaveEnd : IResourceInterface
-    {
-        Union<string, BaseFunction>? End { get; set; }
     }
 
     public interface IHaveTemperature_Double : IResourceInterface
@@ -1729,6 +1734,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TimeZone { get; set; }
     }
 
+    public interface IHaveEmail : IResourceInterface
+    {
+        Union<string, BaseFunction>? Email { get; set; }
+    }
+
     public interface IHaveKnowledgeBaseId : IResourceInterface
     {
         Union<string, BaseFunction>? KnowledgeBaseId { get; set; }
@@ -1739,11 +1749,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ApiKey { get; set; }
     }
 
-    public interface IHaveDatasetName : IResourceInterface
-    {
-        Union<string, BaseFunction>? DatasetName { get; set; }
-    }
-
     public interface IHavePolicy : IResourceInterface
     {
         Union<string, BaseFunction>? Policy { get; set; }
@@ -1752,6 +1757,11 @@ namespace Humidifier.Interfaces
     public interface IHaveVersionId : IResourceInterface
     {
         Union<string, BaseFunction>? VersionId { get; set; }
+    }
+
+    public interface IHaveTimeoutInMinutes_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? TimeoutInMinutes { get; set; }
     }
 
     public interface IHaveOutputFormat : IResourceInterface
@@ -1779,6 +1789,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EndpointType { get; set; }
     }
 
+    public interface IHaveClusterIdentifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? ClusterIdentifier { get; set; }
+    }
+
     public interface IHaveVpcEndpointId : IResourceInterface
     {
         Union<string, BaseFunction>? VpcEndpointId { get; set; }
@@ -1804,6 +1819,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Tenancy { get; set; }
     }
 
+    public interface IHaveTier : IResourceInterface
+    {
+        Union<string, BaseFunction>? Tier { get; set; }
+    }
+
     public interface IHaveSize_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Size { get; set; }
@@ -1812,11 +1832,6 @@ namespace Humidifier.Interfaces
     public interface IHavePropagateTags : IResourceInterface
     {
         Union<string, BaseFunction>? PropagateTags { get; set; }
-    }
-
-    public interface IHaveIpv6Address : IResourceInterface
-    {
-        Union<string, BaseFunction>? Ipv6Address { get; set; }
     }
 
     public interface IHavePrivateKey : IResourceInterface
@@ -1839,11 +1854,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Model { get; set; }
     }
 
-    public interface IHaveSecretId : IResourceInterface
-    {
-        Union<string, BaseFunction>? SecretId { get; set; }
-    }
-
     public interface IHaveReadOnly_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? ReadOnly { get; set; }
@@ -1864,9 +1874,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? BucketOwner { get; set; }
     }
 
-    public interface IHaveStart : IResourceInterface
+    public interface IHaveGranularity : IResourceInterface
     {
-        Union<string, BaseFunction>? Start { get; set; }
+        Union<string, BaseFunction>? Granularity { get; set; }
     }
 
     public interface IHaveCredentialBrokerCredentialProviderTypesOAuthDiscoveryOauthDiscovery : IResourceInterface
@@ -1944,14 +1954,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? KeyName { get; set; }
     }
 
-    public interface IHaveEmail : IResourceInterface
+    public interface IHaveDatasetName : IResourceInterface
     {
-        Union<string, BaseFunction>? Email { get; set; }
+        Union<string, BaseFunction>? DatasetName { get; set; }
     }
 
     public interface IHaveAwsRegion : IResourceInterface
     {
         Union<string, BaseFunction>? AwsRegion { get; set; }
+    }
+
+    public interface IHaveTemplateType : IResourceInterface
+    {
+        Union<string, BaseFunction>? TemplateType { get; set; }
     }
 
     public interface IHaveSnsTopicArn : IResourceInterface
@@ -1979,14 +1994,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? S3BucketOwner { get; set; }
     }
 
-    public interface IHaveTier : IResourceInterface
-    {
-        Union<string, BaseFunction>? Tier { get; set; }
-    }
-
     public interface IHaveEnableExecuteCommand_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? EnableExecuteCommand { get; set; }
+    }
+
+    public interface IHaveIpv6Address : IResourceInterface
+    {
+        Union<string, BaseFunction>? Ipv6Address { get; set; }
     }
 
     public interface IHaveLogUri : IResourceInterface
@@ -2029,14 +2044,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Hostname { get; set; }
     }
 
-    public interface IHaveClusterIdentifier : IResourceInterface
+    public interface IHaveStringListOfResourceTypes : IResourceInterface
     {
-        Union<string, BaseFunction>? ClusterIdentifier { get; set; }
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ResourceTypes { get; set; }
     }
 
     public interface IHaveEnableNetworkIsolation_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? EnableNetworkIsolation { get; set; }
+    }
+
+    public interface IHaveSecretId : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecretId { get; set; }
     }
 
     public interface IHaveSourceName : IResourceInterface
@@ -2047,11 +2067,6 @@ namespace Humidifier.Interfaces
     public interface IHaveResourceLabel : IResourceInterface
     {
         Union<string, BaseFunction>? ResourceLabel { get; set; }
-    }
-
-    public interface IHaveGranularity : IResourceInterface
-    {
-        Union<string, BaseFunction>? Granularity { get; set; }
     }
 
     public interface IHaveContainerPath : IResourceInterface
@@ -2069,6 +2084,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? AuthorizationEndpoint { get; set; }
     }
 
+    public interface IHaveStreamArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? StreamArn { get; set; }
+    }
+
     public interface IHaveIsResponsible_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? IsResponsible { get; set; }
@@ -2082,6 +2102,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInputFormat : IResourceInterface
     {
         Union<string, BaseFunction>? InputFormat { get; set; }
+    }
+
+    public interface IHaveDoubleListOfValues : IResourceInterface
+    {
+        Union<IReadOnlyList<double>, IReadOnlyList<Union<double, BaseFunction>>, BaseFunction>? Values { get; set; }
     }
 
     public interface IHaveCredentialBrokerCredentialProviderTypesClientAuthenticationConfigurationInputClientAuthenticationConfiguration : IResourceInterface
@@ -2144,6 +2169,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.QuickSight.TemplateTypes.FieldSortOptions>, IReadOnlyList<Union<Humidifier.QuickSight.TemplateTypes.FieldSortOptions, BaseFunction>>, BaseFunction>? CategorySort { get; set; }
     }
 
+    public interface IHaveActionFailurePolicy : IResourceInterface
+    {
+        Union<string, BaseFunction>? ActionFailurePolicy { get; set; }
+    }
+
     public interface IHaveStringListOfLifecycleConfigArns : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? LifecycleConfigArns { get; set; }
@@ -2187,6 +2217,11 @@ namespace Humidifier.Interfaces
     public interface IHaveProfileId : IResourceInterface
     {
         Union<string, BaseFunction>? ProfileId { get; set; }
+    }
+
+    public interface IHaveProviderType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ProviderType { get; set; }
     }
 
     public interface IHavePolicyArn : IResourceInterface
@@ -2269,6 +2304,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ClusterId { get; set; }
     }
 
+    public interface IHaveArchitecture : IResourceInterface
+    {
+        Union<string, BaseFunction>? Architecture { get; set; }
+    }
+
     public interface IHaveSchemaName : IResourceInterface
     {
         Union<string, BaseFunction>? SchemaName { get; set; }
@@ -2317,11 +2357,6 @@ namespace Humidifier.Interfaces
     public interface IHaveGlobalNetworkId : IResourceInterface
     {
         Union<string, BaseFunction>? GlobalNetworkId { get; set; }
-    }
-
-    public interface IHaveStringListOfResourceTypes : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ResourceTypes { get; set; }
     }
 
     public interface IHaveReason : IResourceInterface
@@ -2392,11 +2427,6 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSecretReferenceClientSecretConfig : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.SecretReference, BaseFunction>? ClientSecretConfig { get; set; }
-    }
-
-    public interface IHaveStreamArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? StreamArn { get; set; }
     }
 
     public interface IHaveKeyPrefix : IResourceInterface
@@ -2514,11 +2544,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SheetId { get; set; }
     }
 
-    public interface IHaveActionFailurePolicy : IResourceInterface
-    {
-        Union<string, BaseFunction>? ActionFailurePolicy { get; set; }
-    }
-
     public interface IHaveRepository : IResourceInterface
     {
         Union<string, BaseFunction>? Repository { get; set; }
@@ -2564,6 +2589,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PlatformVersion { get; set; }
     }
 
+    public interface IHaveActionName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ActionName { get; set; }
+    }
+
     public interface IHaveStartDate : IResourceInterface
     {
         Union<string, BaseFunction>? StartDate { get; set; }
@@ -2574,14 +2604,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EncryptionKey { get; set; }
     }
 
-    public interface IHaveProviderType : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProviderType { get; set; }
-    }
-
     public interface IHaveProvider : IResourceInterface
     {
         Union<string, BaseFunction>? Provider { get; set; }
+    }
+
+    public interface IHaveVersionDescription : IResourceInterface
+    {
+        Union<string, BaseFunction>? VersionDescription { get; set; }
     }
 
     public interface IHaveNodeType : IResourceInterface
@@ -2629,11 +2659,6 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? Ipv6AddressCount { get; set; }
     }
 
-    public interface IHaveCidrBlock : IResourceInterface
-    {
-        Union<string, BaseFunction>? CidrBlock { get; set; }
-    }
-
     public interface IHaveVolumeId : IResourceInterface
     {
         Union<string, BaseFunction>? VolumeId { get; set; }
@@ -2649,11 +2674,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Cpu { get; set; }
     }
 
-    public interface IHaveArchitecture : IResourceInterface
-    {
-        Union<string, BaseFunction>? Architecture { get; set; }
-    }
-
     public interface IHaveUserId : IResourceInterface
     {
         Union<string, BaseFunction>? UserId { get; set; }
@@ -2667,6 +2687,11 @@ namespace Humidifier.Interfaces
     public interface IHaveComponentName : IResourceInterface
     {
         Union<string, BaseFunction>? ComponentName { get; set; }
+    }
+
+    public interface IHaveDayOfWeek : IResourceInterface
+    {
+        Union<string, BaseFunction>? DayOfWeek { get; set; }
     }
 
     public interface IHaveProjectId : IResourceInterface
@@ -2692,6 +2717,11 @@ namespace Humidifier.Interfaces
     public interface IHaveLogType : IResourceInterface
     {
         Union<string, BaseFunction>? LogType { get; set; }
+    }
+
+    public interface IHaveTopicName : IResourceInterface
+    {
+        Union<string, BaseFunction>? TopicName { get; set; }
     }
 
     public interface IHaveNetworkFunctionGroupName : IResourceInterface
@@ -2759,6 +2789,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Property { get; set; }
     }
 
+    public interface IHaveBooleanValue_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? BooleanValue { get; set; }
+    }
+
     public interface IHaveAppFlowFlowTypesErrorHandlingConfigErrorHandlingConfig : IResourceInterface
     {
         Union<Humidifier.AppFlow.FlowTypes.ErrorHandlingConfig, BaseFunction>? ErrorHandlingConfig { get; set; }
@@ -2794,9 +2829,19 @@ namespace Humidifier.Interfaces
         Union<double, BaseFunction>? DoubleValue { get; set; }
     }
 
+    public interface IHaveResolution : IResourceInterface
+    {
+        Union<string, BaseFunction>? Resolution { get; set; }
+    }
+
     public interface IHaveBorderColor : IResourceInterface
     {
         Union<string, BaseFunction>? BorderColor { get; set; }
+    }
+
+    public interface IHaveNegate_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? Negate { get; set; }
     }
 
     public interface IHaveStringListOfExclude : IResourceInterface
@@ -2819,6 +2864,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? FilterType { get; set; }
     }
 
+    public interface IHaveIntervalUnit : IResourceInterface
+    {
+        Union<string, BaseFunction>? IntervalUnit { get; set; }
+    }
+
     public interface IHaveDestinationAddress : IResourceInterface
     {
         Union<string, BaseFunction>? DestinationAddress { get; set; }
@@ -2832,6 +2882,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInline_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? Inline { get; set; }
+    }
+
+    public interface IHaveFunctionArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? FunctionArn { get; set; }
     }
 
     public interface IHaveDestinationPath : IResourceInterface
@@ -2854,9 +2909,24 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? MinimumLatencyMilliseconds { get; set; }
     }
 
+    public interface IHaveProfile : IResourceInterface
+    {
+        Union<string, BaseFunction>? Profile { get; set; }
+    }
+
     public interface IHaveFontColor : IResourceInterface
     {
         Union<string, BaseFunction>? FontColor { get; set; }
+    }
+
+    public interface IHaveStringDictionaryOfOutput : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Output { get; set; }
+    }
+
+    public interface IHaveAll_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? All { get; set; }
     }
 
     public interface IHaveListOfQuickSightAnalysisTypesDimensionFieldCategory : IResourceInterface
@@ -2934,6 +3004,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TextTransformation { get; set; }
     }
 
+    public interface IHaveSigningAlgorithm : IResourceInterface
+    {
+        Union<string, BaseFunction>? SigningAlgorithm { get; set; }
+    }
+
     public interface IHaveCertificateChain : IResourceInterface
     {
         Union<string, BaseFunction>? CertificateChain { get; set; }
@@ -2999,9 +3074,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? S3Prefix { get; set; }
     }
 
-    public interface IHaveActionName : IResourceInterface
+    public interface IHaveAliasName : IResourceInterface
     {
-        Union<string, BaseFunction>? ActionName { get; set; }
+        Union<string, BaseFunction>? AliasName { get; set; }
     }
 
     public interface IHaveTeamId : IResourceInterface
@@ -3024,14 +3099,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ConnectionArn { get; set; }
     }
 
-    public interface IHaveTimeoutInMinutes_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? TimeoutInMinutes { get; set; }
-    }
-
     public interface IHaveComputeType : IResourceInterface
     {
         Union<string, BaseFunction>? ComputeType { get; set; }
+    }
+
+    public interface IHaveProviderName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ProviderName { get; set; }
     }
 
     public interface IHaveValueType : IResourceInterface
@@ -3049,11 +3124,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? CountryCode { get; set; }
     }
 
-    public interface IHaveVersionDescription : IResourceInterface
-    {
-        Union<string, BaseFunction>? VersionDescription { get; set; }
-    }
-
     public interface IHaveServiceAccessRoleArn : IResourceInterface
     {
         Union<string, BaseFunction>? ServiceAccessRoleArn { get; set; }
@@ -3069,9 +3139,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? GroupIdentifier { get; set; }
     }
 
-    public interface IHaveTemplateType : IResourceInterface
+    public interface IHaveIdentityCenterInstanceArn : IResourceInterface
     {
-        Union<string, BaseFunction>? TemplateType { get; set; }
+        Union<string, BaseFunction>? IdentityCenterInstanceArn { get; set; }
     }
 
     public interface IHaveAgentSpaceId : IResourceInterface
@@ -3119,6 +3189,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? SecondaryPrivateIpAddressCount { get; set; }
     }
 
+    public interface IHaveCidrBlock : IResourceInterface
+    {
+        Union<string, BaseFunction>? CidrBlock { get; set; }
+    }
+
     public interface IHaveDestinationPort_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? DestinationPort { get; set; }
@@ -3149,11 +3224,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TargetName { get; set; }
     }
 
-    public interface IHaveDayOfWeek : IResourceInterface
-    {
-        Union<string, BaseFunction>? DayOfWeek { get; set; }
-    }
-
     public interface IHaveS3Location : IResourceInterface
     {
         Union<string, BaseFunction>? S3Location { get; set; }
@@ -3162,11 +3232,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMaximumRetryAttempts_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? MaximumRetryAttempts { get; set; }
-    }
-
-    public interface IHaveTopicName : IResourceInterface
-    {
-        Union<string, BaseFunction>? TopicName { get; set; }
     }
 
     public interface IHaveVpcInterfaceName : IResourceInterface
@@ -3184,9 +3249,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ConnectorArn { get; set; }
     }
 
+    public interface IHaveKeyArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? KeyArn { get; set; }
+    }
+
     public interface IHaveDatasetGroupArn : IResourceInterface
     {
         Union<string, BaseFunction>? DatasetGroupArn { get; set; }
+    }
+
+    public interface IHaveConfigurationSetName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ConfigurationSetName { get; set; }
     }
 
     public interface IHaveKMSKeyArn : IResourceInterface
@@ -3204,6 +3279,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DiscoveryUrl { get; set; }
     }
 
+    public interface IHaveBucketOwnerAccountId : IResourceInterface
+    {
+        Union<string, BaseFunction>? BucketOwnerAccountId { get; set; }
+    }
+
     public interface IHaveOrientation : IResourceInterface
     {
         Union<string, BaseFunction>? Orientation { get; set; }
@@ -3212,11 +3292,6 @@ namespace Humidifier.Interfaces
     public interface IHaveHeader : IResourceInterface
     {
         Union<string, BaseFunction>? Header { get; set; }
-    }
-
-    public interface IHaveBooleanValue_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? BooleanValue { get; set; }
     }
 
     public interface IHaveAppFlowConnectorProfileTypesConnectorOAuthRequestConnectorOAuthRequest : IResourceInterface
@@ -3289,19 +3364,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? InvocationType { get; set; }
     }
 
-    public interface IHaveResolution : IResourceInterface
-    {
-        Union<string, BaseFunction>? Resolution { get; set; }
-    }
-
     public interface IHaveOverride_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? Override { get; set; }
     }
 
-    public interface IHaveIntervalUnit : IResourceInterface
+    public interface IHaveRefId : IResourceInterface
     {
-        Union<string, BaseFunction>? IntervalUnit { get; set; }
+        Union<string, BaseFunction>? RefId { get; set; }
     }
 
     public interface IHaveMaxFileSize_Integer : IResourceInterface
@@ -3324,11 +3394,6 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? Base { get; set; }
     }
 
-    public interface IHaveFunctionArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? FunctionArn { get; set; }
-    }
-
     public interface IHaveObjectKey : IResourceInterface
     {
         Union<string, BaseFunction>? ObjectKey { get; set; }
@@ -3337,11 +3402,6 @@ namespace Humidifier.Interfaces
     public interface IHaveEncryptionKeyType : IResourceInterface
     {
         Union<string, BaseFunction>? EncryptionKeyType { get; set; }
-    }
-
-    public interface IHaveProfile : IResourceInterface
-    {
-        Union<string, BaseFunction>? Profile { get; set; }
     }
 
     public interface IHaveFontFamily : IResourceInterface
@@ -3419,16 +3479,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ProbabilityAttribute { get; set; }
     }
 
-    public interface IHaveAll_Json : IResourceInterface
-    {
-        Union<object, BaseFunction>? All { get; set; }
-    }
-
-    public interface IHaveSigningAlgorithm : IResourceInterface
-    {
-        Union<string, BaseFunction>? SigningAlgorithm { get; set; }
-    }
-
     public interface IHavePlatform : IResourceInterface
     {
         Union<string, BaseFunction>? Platform { get; set; }
@@ -3442,6 +3492,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSecurityPolicy : IResourceInterface
     {
         Union<string, BaseFunction>? SecurityPolicy { get; set; }
+    }
+
+    public interface IHaveIntegrationType : IResourceInterface
+    {
+        Union<string, BaseFunction>? IntegrationType { get; set; }
     }
 
     public interface IHaveMeshOwner : IResourceInterface
@@ -3517,11 +3572,6 @@ namespace Humidifier.Interfaces
     public interface IHaveIdentityPoolId : IResourceInterface
     {
         Union<string, BaseFunction>? IdentityPoolId { get; set; }
-    }
-
-    public interface IHaveProviderName : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProviderName { get; set; }
     }
 
     public interface IHaveVersionName : IResourceInterface
@@ -3654,6 +3704,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ProfileName { get; set; }
     }
 
+    public interface IHaveIdentityStoreId : IResourceInterface
+    {
+        Union<string, BaseFunction>? IdentityStoreId { get; set; }
+    }
+
     public interface IHaveStringListOfProtocols : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Protocols { get; set; }
@@ -3704,19 +3759,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Notes { get; set; }
     }
 
-    public interface IHaveKeyArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? KeyArn { get; set; }
-    }
-
     public interface IHaveSchemaArn : IResourceInterface
     {
         Union<string, BaseFunction>? SchemaArn { get; set; }
-    }
-
-    public interface IHaveConfigurationSetName : IResourceInterface
-    {
-        Union<string, BaseFunction>? ConfigurationSetName { get; set; }
     }
 
     public interface IHaveStringListOfFolderArns : IResourceInterface
@@ -3749,6 +3794,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? BlockPublicPolicy { get; set; }
     }
 
+    public interface IHaveConfigurationType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ConfigurationType { get; set; }
+    }
+
     public interface IHaveInput : IResourceInterface
     {
         Union<string, BaseFunction>? Input { get; set; }
@@ -3777,11 +3827,6 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfAllowedScopes : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedScopes { get; set; }
-    }
-
-    public interface IHaveBucketOwnerAccountId : IResourceInterface
-    {
-        Union<string, BaseFunction>? BucketOwnerAccountId { get; set; }
     }
 
     public interface IHaveRootDirectory : IResourceInterface
@@ -3899,11 +3944,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ParticipantRole { get; set; }
     }
 
-    public interface IHaveNegate_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? Negate { get; set; }
-    }
-
     public interface IHaveStringListOfEquals : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Equals { get; set; }
@@ -3932,16 +3972,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMaxValue : IResourceInterface
     {
         Union<string, BaseFunction>? MaxValue { get; set; }
-    }
-
-    public interface IHaveDoubleListOfValues : IResourceInterface
-    {
-        Union<IReadOnlyList<double>, IReadOnlyList<Union<double, BaseFunction>>, BaseFunction>? Values { get; set; }
-    }
-
-    public interface IHaveRefId : IResourceInterface
-    {
-        Union<string, BaseFunction>? RefId { get; set; }
     }
 
     public interface IHaveSecretAccessRoleArn : IResourceInterface
@@ -4062,11 +4092,6 @@ namespace Humidifier.Interfaces
     public interface IHaveSegmentName : IResourceInterface
     {
         Union<string, BaseFunction>? SegmentName { get; set; }
-    }
-
-    public interface IHaveStringDictionaryOfOutput : IResourceInterface
-    {
-        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Output { get; set; }
     }
 
     public interface IHaveArcThickness : IResourceInterface
@@ -4399,11 +4424,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ConnectionId { get; set; }
     }
 
-    public interface IHaveIntegrationType : IResourceInterface
-    {
-        Union<string, BaseFunction>? IntegrationType { get; set; }
-    }
-
     public interface IHaveIntegrationId : IResourceInterface
     {
         Union<string, BaseFunction>? IntegrationId { get; set; }
@@ -4574,11 +4594,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? QueueId { get; set; }
     }
 
-    public interface IHaveIdentityCenterInstanceArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? IdentityCenterInstanceArn { get; set; }
-    }
-
     public interface IHaveServiceId : IResourceInterface
     {
         Union<string, BaseFunction>? ServiceId { get; set; }
@@ -4719,14 +4734,14 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Users { get; set; }
     }
 
+    public interface IHavePreset : IResourceInterface
+    {
+        Union<string, BaseFunction>? Preset { get; set; }
+    }
+
     public interface IHaveChannelArn : IResourceInterface
     {
         Union<string, BaseFunction>? ChannelArn { get; set; }
-    }
-
-    public interface IHaveIdentityStoreId : IResourceInterface
-    {
-        Union<string, BaseFunction>? IdentityStoreId { get; set; }
     }
 
     public interface IHaveMetricType : IResourceInterface
@@ -4774,6 +4789,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EmailAddress { get; set; }
     }
 
+    public interface IHaveRetentionPeriodInDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? RetentionPeriodInDays { get; set; }
+    }
+
     public interface IHaveShape : IResourceInterface
     {
         Union<string, BaseFunction>? Shape { get; set; }
@@ -4792,6 +4812,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultAuthenticationMethod : IResourceInterface
     {
         Union<string, BaseFunction>? DefaultAuthenticationMethod { get; set; }
+    }
+
+    public interface IHaveSegmentId : IResourceInterface
+    {
+        Union<string, BaseFunction>? SegmentId { get; set; }
     }
 
     public interface IHaveLayout : IResourceInterface
@@ -4842,11 +4867,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAlgorithmName : IResourceInterface
     {
         Union<string, BaseFunction>? AlgorithmName { get; set; }
-    }
-
-    public interface IHaveConfigurationType : IResourceInterface
-    {
-        Union<string, BaseFunction>? ConfigurationType { get; set; }
     }
 
     public interface IHaveOrganization : IResourceInterface
@@ -5034,6 +5054,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? HttpEndpoint { get; set; }
     }
 
+    public interface IHaveRequirement : IResourceInterface
+    {
+        Union<string, BaseFunction>? Requirement { get; set; }
+    }
+
     public interface IHaveBCMDashboardTypesDateTimeRangeTimeRange : IResourceInterface
     {
         Union<Humidifier.BCM.DashboardTypes.DateTimeRange, BaseFunction>? TimeRange { get; set; }
@@ -5114,6 +5139,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.MemoryTypes.RecordExpirySpecification, BaseFunction>? RecordExpirySpecification { get; set; }
     }
 
+    public interface IHaveClientAuthenticationMethod : IResourceInterface
+    {
+        Union<string, BaseFunction>? ClientAuthenticationMethod { get; set; }
+    }
+
     public interface IHaveReadCapacityUnits_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ReadCapacityUnits { get; set; }
@@ -5142,6 +5172,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTotal_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Total { get; set; }
+    }
+
+    public interface IHaveMetricId : IResourceInterface
+    {
+        Union<string, BaseFunction>? MetricId { get; set; }
     }
 
     public interface IHaveDay : IResourceInterface
@@ -5197,6 +5232,11 @@ namespace Humidifier.Interfaces
     public interface IHaveUnits : IResourceInterface
     {
         Union<string, BaseFunction>? Units { get; set; }
+    }
+
+    public interface IHaveTimestamp : IResourceInterface
+    {
+        Union<string, BaseFunction>? Timestamp { get; set; }
     }
 
     public interface IHaveReportLevel : IResourceInterface
@@ -5347,6 +5387,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInputLossAction : IResourceInterface
     {
         Union<string, BaseFunction>? InputLossAction { get; set; }
+    }
+
+    public interface IHaveCodec : IResourceInterface
+    {
+        Union<string, BaseFunction>? Codec { get; set; }
     }
 
     public interface IHaveIncludeIframeOnlyStream_Boolean : IResourceInterface
@@ -5524,6 +5569,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TemplateArn { get; set; }
     }
 
+    public interface IHaveKeyAlgorithm : IResourceInterface
+    {
+        Union<string, BaseFunction>? KeyAlgorithm { get; set; }
+    }
+
     public interface IHaveRetentionInDays_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? RetentionInDays { get; set; }
@@ -5577,6 +5627,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSchema_Json : IResourceInterface
     {
         Union<object, BaseFunction>? Schema { get; set; }
+    }
+
+    public interface IHaveProtocolType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ProtocolType { get; set; }
     }
 
     public interface IHaveConnectorProfileName : IResourceInterface
@@ -5647,11 +5702,6 @@ namespace Humidifier.Interfaces
     public interface IHaveStreamViewType : IResourceInterface
     {
         Union<string, BaseFunction>? StreamViewType { get; set; }
-    }
-
-    public interface IHaveAliasName : IResourceInterface
-    {
-        Union<string, BaseFunction>? AliasName { get; set; }
     }
 
     public interface IHaveAppInstanceArn : IResourceInterface
@@ -5999,6 +6049,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StatementId { get; set; }
     }
 
+    public interface IHaveRetentionDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? RetentionDays { get; set; }
+    }
+
     public interface IHaveProject : IResourceInterface
     {
         Union<string, BaseFunction>? Project { get; set; }
@@ -6062,11 +6117,6 @@ namespace Humidifier.Interfaces
     public interface IHaveRoleName : IResourceInterface
     {
         Union<string, BaseFunction>? RoleName { get; set; }
-    }
-
-    public interface IHavePreset : IResourceInterface
-    {
-        Union<string, BaseFunction>? Preset { get; set; }
     }
 
     public interface IHaveCertificateMode : IResourceInterface
@@ -6194,6 +6244,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? TimeDelaySeconds { get; set; }
     }
 
+    public interface IHaveStringListOfAudiences : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Audiences { get; set; }
+    }
+
     public interface IHaveGraphIdentifier : IResourceInterface
     {
         Union<string, BaseFunction>? GraphIdentifier { get; set; }
@@ -6222,6 +6277,16 @@ namespace Humidifier.Interfaces
     public interface IHaveEventPattern : IResourceInterface
     {
         Union<string, BaseFunction>? EventPattern { get; set; }
+    }
+
+    public interface IHaveLicenseModel : IResourceInterface
+    {
+        Union<string, BaseFunction>? LicenseModel { get; set; }
+    }
+
+    public interface IHaveOdbNetworkId : IResourceInterface
+    {
+        Union<string, BaseFunction>? OdbNetworkId { get; set; }
     }
 
     public interface IHaveReferenceArn : IResourceInterface
@@ -6322,11 +6387,6 @@ namespace Humidifier.Interfaces
     public interface IHaveApplication : IResourceInterface
     {
         Union<string, BaseFunction>? Application { get; set; }
-    }
-
-    public interface IHaveIpv4Address : IResourceInterface
-    {
-        Union<string, BaseFunction>? Ipv4Address { get; set; }
     }
 
     public interface IHaveSecurityGroupId : IResourceInterface
@@ -6554,6 +6614,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? OrganizationalUnitDistinguishedName { get; set; }
     }
 
+    public interface IHaveScriptLocation : IResourceInterface
+    {
+        Union<string, BaseFunction>? ScriptLocation { get; set; }
+    }
+
     public interface IHaveScaleOutCooldown_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ScaleOutCooldown { get; set; }
@@ -6584,11 +6649,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EncryptionOption { get; set; }
     }
 
-    public interface IHaveRequirement : IResourceInterface
-    {
-        Union<string, BaseFunction>? Requirement { get; set; }
-    }
-
     public interface IHaveListOfBCMDashboardTypesGroupDefinitionGroupBy : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.BCM.DashboardTypes.GroupDefinition>, IReadOnlyList<Union<Humidifier.BCM.DashboardTypes.GroupDefinition, BaseFunction>>, BaseFunction>? GroupBy { get; set; }
@@ -6602,6 +6662,36 @@ namespace Humidifier.Interfaces
     public interface IHaveBCMDashboardTypesExpressionFilter : IResourceInterface
     {
         Union<Humidifier.BCM.DashboardTypes.Expression, BaseFunction>? Filter { get; set; }
+    }
+
+    public interface IHaveLogBackupFrequencyInMinutes_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? LogBackupFrequencyInMinutes { get; set; }
+    }
+
+    public interface IHaveFullBackupAfterScheduleExpression : IResourceInterface
+    {
+        Union<string, BaseFunction>? FullBackupAfterScheduleExpression { get; set; }
+    }
+
+    public interface IHaveFullBackupAfterDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? FullBackupAfterDays { get; set; }
+    }
+
+    public interface IHaveScriptPath : IResourceInterface
+    {
+        Union<string, BaseFunction>? ScriptPath { get; set; }
+    }
+
+    public interface IHaveScriptParams : IResourceInterface
+    {
+        Union<string, BaseFunction>? ScriptParams { get; set; }
+    }
+
+    public interface IHaveBackupConsistency : IResourceInterface
+    {
+        Union<string, BaseFunction>? BackupConsistency { get; set; }
     }
 
     public interface IHaveListOfBatchJobDefinitionTypesVolumeVolumes : IResourceInterface
@@ -6639,6 +6729,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? URI { get; set; }
     }
 
+    public interface IHaveSelectionMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? SelectionMode { get; set; }
+    }
+
     public interface IHaveStringListOfExamples : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Examples { get; set; }
@@ -6672,11 +6767,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAdditionalParams_Json : IResourceInterface
     {
         Union<object, BaseFunction>? AdditionalParams { get; set; }
-    }
-
-    public interface IHaveClientAuthenticationMethod : IResourceInterface
-    {
-        Union<string, BaseFunction>? ClientAuthenticationMethod { get; set; }
     }
 
     public interface IHaveStringListOfEntryPoint : IResourceInterface
@@ -6804,6 +6894,26 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TestS3Uri { get; set; }
     }
 
+    public interface IHaveConnectAnalyticsDashboardTypesStringConditionStringCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.StringCondition, BaseFunction>? StringCondition { get; set; }
+    }
+
+    public interface IHaveDisplayProperties : IResourceInterface
+    {
+        Union<string, BaseFunction>? DisplayProperties { get; set; }
+    }
+
+    public interface IHaveMetricAlias : IResourceInterface
+    {
+        Union<string, BaseFunction>? MetricAlias { get; set; }
+    }
+
+    public interface IHaveFilterKeyType : IResourceInterface
+    {
+        Union<string, BaseFunction>? FilterKeyType { get; set; }
+    }
+
     public interface IHaveMaximum_Double : IResourceInterface
     {
         Union<double, BaseFunction>? Maximum { get; set; }
@@ -6822,6 +6932,11 @@ namespace Humidifier.Interfaces
     public interface IHavePhoneNumber : IResourceInterface
     {
         Union<string, BaseFunction>? PhoneNumber { get; set; }
+    }
+
+    public interface IHaveInputName : IResourceInterface
+    {
+        Union<string, BaseFunction>? InputName { get; set; }
     }
 
     public interface IHaveCapacity_Double : IResourceInterface
@@ -6882,6 +6997,11 @@ namespace Humidifier.Interfaces
     public interface IHaveHostName : IResourceInterface
     {
         Union<string, BaseFunction>? HostName { get; set; }
+    }
+
+    public interface IHaveSubscriptionId : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubscriptionId { get; set; }
     }
 
     public interface IHaveTokenValue : IResourceInterface
@@ -7274,9 +7394,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PasswordParam { get; set; }
     }
 
-    public interface IHaveCodec : IResourceInterface
+    public interface IHaveMaximumBitrate : IResourceInterface
     {
-        Union<string, BaseFunction>? Codec { get; set; }
+        Union<string, BaseFunction>? MaximumBitrate { get; set; }
     }
 
     public interface IHaveIp : IResourceInterface
@@ -7319,6 +7439,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? FeatureName { get; set; }
     }
 
+    public interface IHaveNegated_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? Negated { get; set; }
+    }
+
     public interface IHaveStringListOfDefinition : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Definition { get; set; }
@@ -7327,6 +7452,11 @@ namespace Humidifier.Interfaces
     public interface IHaveRuleArn : IResourceInterface
     {
         Union<string, BaseFunction>? RuleArn { get; set; }
+    }
+
+    public interface IHaveCloneType : IResourceInterface
+    {
+        Union<string, BaseFunction>? CloneType { get; set; }
     }
 
     public interface IHaveSubjectKey : IResourceInterface
@@ -7714,11 +7844,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.WAFv2.WebACLTypes.CustomRequestHandling, BaseFunction>? CustomRequestHandling { get; set; }
     }
 
-    public interface IHaveKeyAlgorithm : IResourceInterface
-    {
-        Union<string, BaseFunction>? KeyAlgorithm { get; set; }
-    }
-
     public interface IHaveRegistryId : IResourceInterface
     {
         Union<string, BaseFunction>? RegistryId { get; set; }
@@ -7727,6 +7852,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEnvironmentRoleArn : IResourceInterface
     {
         Union<string, BaseFunction>? EnvironmentRoleArn { get; set; }
+    }
+
+    public interface IHaveIntegrationArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? IntegrationArn { get; set; }
     }
 
     public interface IHaveComponentType : IResourceInterface
@@ -7777,11 +7907,6 @@ namespace Humidifier.Interfaces
     public interface IHaveClientCertificateId : IResourceInterface
     {
         Union<string, BaseFunction>? ClientCertificateId { get; set; }
-    }
-
-    public interface IHaveProtocolType : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProtocolType { get; set; }
     }
 
     public interface IHaveTimeoutInMillis_Integer : IResourceInterface
@@ -8039,6 +8164,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Authentication { get; set; }
     }
 
+    public interface IHaveOwnerId : IResourceInterface
+    {
+        Union<string, BaseFunction>? OwnerId { get; set; }
+    }
+
     public interface IHaveIdentityProviderName : IResourceInterface
     {
         Union<string, BaseFunction>? IdentityProviderName { get; set; }
@@ -8059,9 +8189,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Priority { get; set; }
     }
 
+    public interface IHaveTemplateVersion_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? TemplateVersion { get; set; }
+    }
+
     public interface IHaveTemplate_Json : IResourceInterface
     {
         Union<object, BaseFunction>? Template { get; set; }
+    }
+
+    public interface IHaveConnectInstanceId : IResourceInterface
+    {
+        Union<string, BaseFunction>? ConnectInstanceId { get; set; }
     }
 
     public interface IHaveExpirationDays_Integer : IResourceInterface
@@ -8082,6 +8222,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAllowMajorVersionUpgrade_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? AllowMajorVersionUpgrade { get; set; }
+    }
+
+    public interface IHaveRecoveryPeriodInDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? RecoveryPeriodInDays { get; set; }
     }
 
     public interface IHaveAssetType : IResourceInterface
@@ -8107,6 +8252,11 @@ namespace Humidifier.Interfaces
     public interface IHaveGroupType : IResourceInterface
     {
         Union<string, BaseFunction>? GroupType { get; set; }
+    }
+
+    public interface IHaveUserCreatedDesignationId : IResourceInterface
+    {
+        Union<string, BaseFunction>? UserCreatedDesignationId { get; set; }
     }
 
     public interface IHaveMaxWorkerCount_Integer : IResourceInterface
@@ -8189,6 +8339,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ClientVpnEndpointId { get; set; }
     }
 
+    public interface IHaveStringListOfDnsServers : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? DnsServers { get; set; }
+    }
+
     public interface IHaveValidFrom : IResourceInterface
     {
         Union<string, BaseFunction>? ValidFrom { get; set; }
@@ -8252,6 +8407,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSpreadLevel : IResourceInterface
     {
         Union<string, BaseFunction>? SpreadLevel { get; set; }
+    }
+
+    public interface IHavePartitionCount_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? PartitionCount { get; set; }
     }
 
     public interface IHaveDestinationPrefixListId : IResourceInterface
@@ -8449,11 +8609,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? WorkflowName { get; set; }
     }
 
-    public interface IHaveRetentionDays_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? RetentionDays { get; set; }
-    }
-
     public interface IHaveSegment : IResourceInterface
     {
         Union<string, BaseFunction>? Segment { get; set; }
@@ -8569,6 +8724,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? MemorySize { get; set; }
     }
 
+    public interface IHaveIsDisabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsDisabled { get; set; }
+    }
+
     public interface IHaveDiskName : IResourceInterface
     {
         Union<string, BaseFunction>? DiskName { get; set; }
@@ -8654,11 +8814,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? OriginEndpointName { get; set; }
     }
 
-    public interface IHaveStringListOfAudiences : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Audiences { get; set; }
-    }
-
     public interface IHaveLiveSourceName : IResourceInterface
     {
         Union<string, BaseFunction>? LiveSourceName { get; set; }
@@ -8724,14 +8879,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? NotificationConfigurationArn { get; set; }
     }
 
-    public interface IHaveLicenseModel : IResourceInterface
+    public interface IHaveDbName : IResourceInterface
     {
-        Union<string, BaseFunction>? LicenseModel { get; set; }
+        Union<string, BaseFunction>? DbName { get; set; }
     }
 
-    public interface IHaveOdbNetworkId : IResourceInterface
+    public interface IHaveCpuCoreCount_Integer : IResourceInterface
     {
-        Union<string, BaseFunction>? OdbNetworkId { get; set; }
+        Union<int, BaseFunction>? CpuCoreCount { get; set; }
     }
 
     public interface IHaveCustomDomainName : IResourceInterface
@@ -8859,6 +9014,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SnapshotArn { get; set; }
     }
 
+    public interface IHaveSharingEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? SharingEnabled { get; set; }
+    }
+
     public interface IHaveTagValue : IResourceInterface
     {
         Union<string, BaseFunction>? TagValue { get; set; }
@@ -8882,6 +9042,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultStorageClass : IResourceInterface
     {
         Union<string, BaseFunction>? DefaultStorageClass { get; set; }
+    }
+
+    public interface IHaveIpv4Address : IResourceInterface
+    {
+        Union<string, BaseFunction>? Ipv4Address { get; set; }
     }
 
     public interface IHaveVectorBucketArn : IResourceInterface
@@ -8947,11 +9112,6 @@ namespace Humidifier.Interfaces
     public interface IHaveModelPackageName : IResourceInterface
     {
         Union<string, BaseFunction>? ModelPackageName { get; set; }
-    }
-
-    public interface IHaveMonitoringScheduleName : IResourceInterface
-    {
-        Union<string, BaseFunction>? MonitoringScheduleName { get; set; }
     }
 
     public interface IHaveMaxPayloadInMB_Integer : IResourceInterface
@@ -9134,11 +9294,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? UserPoolDomain { get; set; }
     }
 
-    public interface IHaveRetentionPeriodInDays_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? RetentionPeriodInDays { get; set; }
-    }
-
     public interface IHaveStringDictionaryOfRegionDatabaseClusterArns : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? RegionDatabaseClusterArns { get; set; }
@@ -9294,6 +9449,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? MaxAge { get; set; }
     }
 
+    public interface IHaveTenantIdentifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? TenantIdentifier { get; set; }
+    }
+
     public interface IHaveRedirectUri : IResourceInterface
     {
         Union<string, BaseFunction>? RedirectUri { get; set; }
@@ -9352,11 +9512,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAppIdClientRegex : IResourceInterface
     {
         Union<string, BaseFunction>? AppIdClientRegex { get; set; }
-    }
-
-    public interface IHaveScriptLocation : IResourceInterface
-    {
-        Union<string, BaseFunction>? ScriptLocation { get; set; }
     }
 
     public interface IHaveListOfApplicationAutoScalingScalingPolicyTypesPredictiveScalingMetricDataQueryMetricDataQueries : IResourceInterface
@@ -9569,11 +9724,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? VideoExtractionStatus { get; set; }
     }
 
-    public interface IHaveSelectionMode : IResourceInterface
-    {
-        Union<string, BaseFunction>? SelectionMode { get; set; }
-    }
-
     public interface IHaveDimensions_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Dimensions { get; set; }
@@ -9677,6 +9827,11 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfAllowedAdditionalAnalyses : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedAdditionalAnalyses { get; set; }
+    }
+
+    public interface IHaveAnalysisTemplateArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? AnalysisTemplateArn { get; set; }
     }
 
     public interface IHaveResultFormat : IResourceInterface
@@ -9889,6 +10044,26 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? InputParameters { get; set; }
     }
 
+    public interface IHaveAWSIdentityArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? AWSIdentityArn { get; set; }
+    }
+
+    public interface IHaveConnectUserArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? ConnectUserArn { get; set; }
+    }
+
+    public interface IHaveMetricFilterKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? MetricFilterKey { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesStringConditionStringCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.StringCondition, BaseFunction>? StringCondition { get; set; }
+    }
+
     public interface IHaveAttributeValue : IResourceInterface
     {
         Union<string, BaseFunction>? AttributeValue { get; set; }
@@ -9999,6 +10174,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EncodingType { get; set; }
     }
 
+    public interface IHaveActionId : IResourceInterface
+    {
+        Union<string, BaseFunction>? ActionId { get; set; }
+    }
+
     public interface IHaveLaunchStatus : IResourceInterface
     {
         Union<string, BaseFunction>? LaunchStatus { get; set; }
@@ -10032,11 +10212,6 @@ namespace Humidifier.Interfaces
     public interface IHaveOperatorAppRoleArn : IResourceInterface
     {
         Union<string, BaseFunction>? OperatorAppRoleArn { get; set; }
-    }
-
-    public interface IHaveSubscriptionId : IResourceInterface
-    {
-        Union<string, BaseFunction>? SubscriptionId { get; set; }
     }
 
     public interface IHaveStringListOfTools : IResourceInterface
@@ -10254,6 +10429,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RegistryArn { get; set; }
     }
 
+    public interface IHaveRepairAction : IResourceInterface
+    {
+        Union<string, BaseFunction>? RepairAction { get; set; }
+    }
+
     public interface IHaveStringDictionaryOfConfigurationProperties : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? ConfigurationProperties { get; set; }
@@ -10454,11 +10634,6 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? Version { get; set; }
     }
 
-    public interface IHaveTimestamp : IResourceInterface
-    {
-        Union<string, BaseFunction>? Timestamp { get; set; }
-    }
-
     public interface IHaveTargetIntervalSeconds_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TargetIntervalSeconds { get; set; }
@@ -10499,6 +10674,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.InspectorV2.CisScanConfigurationTypes.Time, BaseFunction>? StartTime { get; set; }
     }
 
+    public interface IHavestateToken : IResourceInterface
+    {
+        Union<string, BaseFunction>? stateToken { get; set; }
+    }
+
     public interface IHaveStringListOfAzureRegions : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AzureRegions { get; set; }
@@ -10532,11 +10712,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMetricNamespace : IResourceInterface
     {
         Union<string, BaseFunction>? MetricNamespace { get; set; }
-    }
-
-    public interface IHaveInputName : IResourceInterface
-    {
-        Union<string, BaseFunction>? InputName { get; set; }
     }
 
     public interface IHaveNumberOfDays_Integer : IResourceInterface
@@ -10854,11 +11029,6 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? GopNumBFrames { get; set; }
     }
 
-    public interface IHaveMaximumBitrate : IResourceInterface
-    {
-        Union<string, BaseFunction>? MaximumBitrate { get; set; }
-    }
-
     public interface IHaveTransportStreamId_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TransportStreamId { get; set; }
@@ -10984,6 +11154,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.MediaTailor.FunctionTypes.HttpRequestCacheConfiguration, BaseFunction>? Cache { get; set; }
     }
 
+    public interface IHaveRunCondition : IResourceInterface
+    {
+        Union<string, BaseFunction>? RunCondition { get; set; }
+    }
+
     public interface IHaveAddressDefinition : IResourceInterface
     {
         Union<string, BaseFunction>? AddressDefinition { get; set; }
@@ -11002,6 +11177,11 @@ namespace Humidifier.Interfaces
     public interface IHaveLongitude : IResourceInterface
     {
         Union<string, BaseFunction>? Longitude { get; set; }
+    }
+
+    public interface IHaveSourceAutonomousDatabaseId : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceAutonomousDatabaseId { get; set; }
     }
 
     public interface IHavevalue : IResourceInterface
@@ -12749,6 +12929,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SearchString { get; set; }
     }
 
+    public interface IHaveIpv6 : IResourceInterface
+    {
+        Union<string, BaseFunction>? Ipv6 { get; set; }
+    }
+
     public interface IHaveDaysAfterInitiation_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? DaysAfterInitiation { get; set; }
@@ -12767,6 +12952,11 @@ namespace Humidifier.Interfaces
     public interface IHaveS3BucketTypesNotificationFilterFilter : IResourceInterface
     {
         Union<Humidifier.S3.BucketTypes.NotificationFilter, BaseFunction>? Filter { get; set; }
+    }
+
+    public interface IHavePartitionDateSource : IResourceInterface
+    {
+        Union<string, BaseFunction>? PartitionDateSource { get; set; }
     }
 
     public interface IHaveSSES3_Json : IResourceInterface
@@ -12837,6 +13027,11 @@ namespace Humidifier.Interfaces
     public interface IHaveProblemType : IResourceInterface
     {
         Union<string, BaseFunction>? ProblemType { get; set; }
+    }
+
+    public interface IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig : IResourceInterface
+    {
+        Union<Humidifier.SageMaker.ClusterTypes.DeploymentConfig, BaseFunction>? DeploymentConfig { get; set; }
     }
 
     public interface IHavePostAnalyticsProcessorSourceUri : IResourceInterface
@@ -12937,11 +13132,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataId : IResourceInterface
     {
         Union<string, BaseFunction>? DataId { get; set; }
-    }
-
-    public interface IHaveNegated_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? Negated { get; set; }
     }
 
     public interface IHaveQueryString_Json : IResourceInterface
@@ -13062,11 +13252,6 @@ namespace Humidifier.Interfaces
     public interface IHaveEnvironmentRolePermissionMode : IResourceInterface
     {
         Union<string, BaseFunction>? EnvironmentRolePermissionMode { get; set; }
-    }
-
-    public interface IHaveIntegrationArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? IntegrationArn { get; set; }
     }
 
     public interface IHaveEnvironmentArn : IResourceInterface
@@ -13489,6 +13674,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RestoreTestingPlanName { get; set; }
     }
 
+    public interface IHaveEnvironmentType : IResourceInterface
+    {
+        Union<string, BaseFunction>? EnvironmentType { get; set; }
+    }
+
+    public interface IHaveApplianceArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApplianceArn { get; set; }
+    }
+
     public interface IHaveBatchJobDefinitionTypesEksPropertiesEksProperties : IResourceInterface
     {
         Union<Humidifier.Batch.JobDefinitionTypes.EksProperties, BaseFunction>? EksProperties { get; set; }
@@ -13567,6 +13762,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreConfigurationBundleTypesVersionCreatedBySourceCreatedBy : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.ConfigurationBundleTypes.VersionCreatedBySource, BaseFunction>? CreatedBy { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityTemplateArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? WorkloadIdentityTemplateArn { get; set; }
     }
 
     public interface IHaveTargetVersion : IResourceInterface
@@ -13744,6 +13944,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TypeVersionArn { get; set; }
     }
 
+    public interface IHaveTypeArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? TypeArn { get; set; }
+    }
+
     public interface IHaveSchemaHandlerPackage : IResourceInterface
     {
         Union<string, BaseFunction>? SchemaHandlerPackage { get; set; }
@@ -13804,6 +14009,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? TerminationProtectionEnabled { get; set; }
     }
 
+    public interface IHaveMultiRegionEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? MultiRegionEnabled { get; set; }
+    }
+
     public interface IHaveDatapointsToAlarm_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? DatapointsToAlarm { get; set; }
@@ -13844,14 +14054,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DomainOwner { get; set; }
     }
 
-    public interface IHaveServerType : IResourceInterface
-    {
-        Union<string, BaseFunction>? ServerType { get; set; }
-    }
-
     public interface IHaveHostArn : IResourceInterface
     {
         Union<string, BaseFunction>? HostArn { get; set; }
+    }
+
+    public interface IHaveProviderEndpoint : IResourceInterface
+    {
+        Union<string, BaseFunction>? ProviderEndpoint { get; set; }
     }
 
     public interface IHaveDeploymentConfigName : IResourceInterface
@@ -13862,11 +14072,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCodePipelinePipelineTypesArtifactStoreArtifactStore : IResourceInterface
     {
         Union<Humidifier.CodePipeline.PipelineTypes.ArtifactStore, BaseFunction>? ArtifactStore { get; set; }
-    }
-
-    public interface IHaveOwnerId : IResourceInterface
-    {
-        Union<string, BaseFunction>? OwnerId { get; set; }
     }
 
     public interface IHaveSyncType : IResourceInterface
@@ -13932,6 +14137,26 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfExcludedAccounts : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ExcludedAccounts { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDataSegmentDataSegments : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.DataSegment>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.DataSegment, BaseFunction>>, BaseFunction>? DataSegments { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterOptionFilterOptions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.FilterOption>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.FilterOption, BaseFunction>>, BaseFunction>? FilterOptions { get; set; }
+    }
+
+    public interface IHavePresentation : IResourceInterface
+    {
+        Union<string, BaseFunction>? Presentation { get; set; }
+    }
+
+    public interface IHaveContactFlowId : IResourceInterface
+    {
+        Union<string, BaseFunction>? ContactFlowId { get; set; }
     }
 
     public interface IHaveContactFlowModuleId : IResourceInterface
@@ -14009,14 +14234,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.DLM.LifecyclePolicyTypes.Exclusions, BaseFunction>? Exclusions { get; set; }
     }
 
-    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetCrossRegionCopyTargets : IResourceInterface
+    public interface IHaveDLMLifecyclePolicyTypesCrossRegionCopyConfigurationCrossRegionCopyConfiguration : IResourceInterface
     {
-        Union<IReadOnlyList<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget>, IReadOnlyList<Union<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget, BaseFunction>>, BaseFunction>? CrossRegionCopyTargets { get; set; }
+        Union<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyConfiguration, BaseFunction>? CrossRegionCopyConfiguration { get; set; }
     }
 
     public interface IHaveRetainInterval_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? RetainInterval { get; set; }
+    }
+
+    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetCrossRegionCopyTargets : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget>, IReadOnlyList<Union<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget, BaseFunction>>, BaseFunction>? CrossRegionCopyTargets { get; set; }
     }
 
     public interface IHaveCertificatePem : IResourceInterface
@@ -14409,9 +14639,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ServerCertificateArn { get; set; }
     }
 
-    public interface IHaveStringListOfDnsServers : IResourceInterface
+    public interface IHaveStringListOfNtpServers : IResourceInterface
     {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? DnsServers { get; set; }
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NtpServers { get; set; }
     }
 
     public interface IHaveExcessCapacityTerminationPolicy : IResourceInterface
@@ -14537,11 +14767,6 @@ namespace Humidifier.Interfaces
     public interface IHaveEnaQueueCount_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? EnaQueueCount { get; set; }
-    }
-
-    public interface IHavePartitionCount_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? PartitionCount { get; set; }
     }
 
     public interface IHaveCoreNetworkArn : IResourceInterface
@@ -15084,6 +15309,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ProfileDescription { get; set; }
     }
 
+    public interface IHaveMaxSigninSessionDuration_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxSigninSessionDuration { get; set; }
+    }
+
     public interface IHavePermissionsBoundary : IResourceInterface
     {
         Union<string, BaseFunction>? PermissionsBoundary { get; set; }
@@ -15334,6 +15564,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Handler { get; set; }
     }
 
+    public interface IHaveLayerName : IResourceInterface
+    {
+        Union<string, BaseFunction>? LayerName { get; set; }
+    }
+
     public interface IHaveLicenseInfo : IResourceInterface
     {
         Union<string, BaseFunction>? LicenseInfo { get; set; }
@@ -15457,6 +15692,16 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfClientSubnets : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ClientSubnets { get; set; }
+    }
+
+    public interface IHaveDagS3Path : IResourceInterface
+    {
+        Union<string, BaseFunction>? DagS3Path { get; set; }
+    }
+
+    public interface IHaveSourceBucketArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceBucketArn { get; set; }
     }
 
     public interface IHaveJobType : IResourceInterface
@@ -15654,6 +15899,16 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? IsSensitiveEventsSubscribed { get; set; }
     }
 
+    public interface IHaveOpenMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? OpenMode { get; set; }
+    }
+
+    public interface IHaveComputeCount_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? ComputeCount { get; set; }
+    }
+
     public interface IHaveCloudExadataInfrastructureId : IResourceInterface
     {
         Union<string, BaseFunction>? CloudExadataInfrastructureId { get; set; }
@@ -15667,11 +15922,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMemorySizeInGBs_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? MemorySizeInGBs { get; set; }
-    }
-
-    public interface IHaveCpuCoreCount_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? CpuCoreCount { get; set; }
     }
 
     public interface IHaveStringListOfSshPublicKeys : IResourceInterface
@@ -15964,6 +16214,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TopicId { get; set; }
     }
 
+    public interface IHavePermissionArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? PermissionArn { get; set; }
+    }
+
     public interface IHaveStringListOfSources : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Sources { get; set; }
@@ -16114,11 +16369,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DefaultIamRoleArn { get; set; }
     }
 
-    public interface IHaveDbName : IResourceInterface
-    {
-        Union<string, BaseFunction>? DbName { get; set; }
-    }
-
     public interface IHaveListOfRedshiftServerlessWorkgroupTypesConfigParameterConfigParameters : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.RedshiftServerless.WorkgroupTypes.ConfigParameter>, IReadOnlyList<Union<Humidifier.RedshiftServerless.WorkgroupTypes.ConfigParameter, BaseFunction>>, BaseFunction>? ConfigParameters { get; set; }
@@ -16147,11 +16397,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataLocationConstraint : IResourceInterface
     {
         Union<string, BaseFunction>? DataLocationConstraint { get; set; }
-    }
-
-    public interface IHaveSharingEnabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? SharingEnabled { get; set; }
     }
 
     public interface IHaveHealthCheckId : IResourceInterface
@@ -16267,6 +16512,16 @@ namespace Humidifier.Interfaces
     public interface IHaveDimension_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Dimension { get; set; }
+    }
+
+    public interface IHaveContactListName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ContactListName { get; set; }
+    }
+
+    public interface IHaveFromEmailAddress : IResourceInterface
+    {
+        Union<string, BaseFunction>? FromEmailAddress { get; set; }
     }
 
     public interface IHaveScalingMode : IResourceInterface
@@ -16422,6 +16677,11 @@ namespace Humidifier.Interfaces
     public interface IHaveApprovalDescription : IResourceInterface
     {
         Union<string, BaseFunction>? ApprovalDescription { get; set; }
+    }
+
+    public interface IHaveMonitoringScheduleName : IResourceInterface
+    {
+        Union<string, BaseFunction>? MonitoringScheduleName { get; set; }
     }
 
     public interface IHaveEnableManagedSpotTraining_Boolean : IResourceInterface
@@ -16977,11 +17237,6 @@ namespace Humidifier.Interfaces
     public interface IHaveNumberValue_Double : IResourceInterface
     {
         Union<double, BaseFunction>? NumberValue { get; set; }
-    }
-
-    public interface IHaveTenantIdentifier : IResourceInterface
-    {
-        Union<string, BaseFunction>? TenantIdentifier { get; set; }
     }
 
     public interface IHaveTenantDisplayName : IResourceInterface
@@ -17569,6 +17824,61 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Formats { get; set; }
     }
 
+    public interface IHaveSubnetMask : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubnetMask { get; set; }
+    }
+
+    public interface IHaveIsCopyOnlyFull_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsCopyOnlyFull { get; set; }
+    }
+
+    public interface IHaveBackupStreamCount_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? BackupStreamCount { get; set; }
+    }
+
+    public interface IHaveAllowUnencryptedDataTransfer_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? AllowUnencryptedDataTransfer { get; set; }
+    }
+
+    public interface IHaveLogRetentionOnHostInHours_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? LogRetentionOnHostInHours { get; set; }
+    }
+
+    public interface IHaveBackupNodeHostName : IResourceInterface
+    {
+        Union<string, BaseFunction>? BackupNodeHostName { get; set; }
+    }
+
+    public interface IHaveBackupChannelCount_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? BackupChannelCount { get; set; }
+    }
+
+    public interface IHaveContinueBackupOnScriptFailure_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? ContinueBackupOnScriptFailure { get; set; }
+    }
+
+    public interface IHaveMinFreeDatastoreSpaceForBackupGB_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? MinFreeDatastoreSpaceForBackupGB { get; set; }
+    }
+
+    public interface IHaveMinFreeDatastoreSpaceForBackupPercentage_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? MinFreeDatastoreSpaceForBackupPercentage { get; set; }
+    }
+
+    public interface IHaveMaxConcurrentStreamsPerDatastore_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxConcurrentStreamsPerDatastore { get; set; }
+    }
+
     public interface IHaveDayOfMonth_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? DayOfMonth { get; set; }
@@ -17667,6 +17977,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBatchJobDefinitionTypesEksSeccompProfileSeccompProfile : IResourceInterface
     {
         Union<Humidifier.Batch.JobDefinitionTypes.EksSeccompProfile, BaseFunction>? SeccompProfile { get; set; }
+    }
+
+    public interface IHaveMedium : IResourceInterface
+    {
+        Union<string, BaseFunction>? Medium { get; set; }
     }
 
     public interface IHaveSharedMemorySize_Integer : IResourceInterface
@@ -17979,6 +18294,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? CredentialProviderArn { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreEvaluatorTypesPromptCachingConfigurationPromptCachingConfig : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration, BaseFunction>? PromptCachingConfig { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreEvaluatorTypesEvaluatorModelConfigModelConfig : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.EvaluatorTypes.EvaluatorModelConfig, BaseFunction>? ModelConfig { get; set; }
@@ -18074,6 +18394,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? MessagesCount { get; set; }
     }
 
+    public interface IHaveAgentRuntimeArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? AgentRuntimeArn { get; set; }
+    }
+
     public interface IHaveInputSchema_Json : IResourceInterface
     {
         Union<object, BaseFunction>? InputSchema { get; set; }
@@ -18097,6 +18422,11 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.PrivateEndpointOverride>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.PrivateEndpointOverride, BaseFunction>>, BaseFunction>? PrivateEndpointOverrides { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenRefreshConfigTokenRefreshConfig : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenRefreshConfig, BaseFunction>? TokenRefreshConfig { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig : IResourceInterface
@@ -18419,11 +18749,6 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? ManageResourcePolicies { get; set; }
     }
 
-    public interface IHaveAnalysisTemplateArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? AnalysisTemplateArn { get; set; }
-    }
-
     public interface IHaveBudget_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Budget { get; set; }
@@ -18714,6 +19039,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.CodePipeline.PipelineTypes.GitBranchFilterCriteria, BaseFunction>? Branches { get; set; }
     }
 
+    public interface IHaveMatchType : IResourceInterface
+    {
+        Union<string, BaseFunction>? MatchType { get; set; }
+    }
+
     public interface IHaveReplyToEmailAddress : IResourceInterface
     {
         Union<string, BaseFunction>? ReplyToEmailAddress { get; set; }
@@ -18849,6 +19179,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RecordingFrequency { get; set; }
     }
 
+    public interface IHaveClientIdentifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? ClientIdentifier { get; set; }
+    }
+
     public interface IHaveWorkloadIdentityPoolProvider : IResourceInterface
     {
         Union<string, BaseFunction>? WorkloadIdentityPoolProvider { get; set; }
@@ -18862,6 +19197,51 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfOrganizationConfigRuleTriggerTypes : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? OrganizationConfigRuleTriggerTypes { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesBooleanConditionBooleanCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.BooleanCondition, BaseFunction>? BooleanCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesNumberConditionNumberCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.NumberCondition, BaseFunction>? NumberCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesFilterCriteriaFilters : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria, BaseFunction>? Filters { get; set; }
+    }
+
+    public interface IHaveDefaultResourceType : IResourceInterface
+    {
+        Union<string, BaseFunction>? DefaultResourceType { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesSortOrderSortOrder : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.SortOrder, BaseFunction>? SortOrder { get; set; }
+    }
+
+    public interface IHaveMetricExpression : IResourceInterface
+    {
+        Union<string, BaseFunction>? MetricExpression { get; set; }
+    }
+
+    public interface IHaveDropLastGrouping_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? DropLastGrouping { get; set; }
+    }
+
+    public interface IHaveStringListOfMetricFilterValues : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? MetricFilterValues { get; set; }
+    }
+
+    public interface IHaveThresholdValue_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? ThresholdValue { get; set; }
     }
 
     public interface IHaveDataTable : IResourceInterface
@@ -18882,6 +19262,11 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectEvaluationFormTypesEvaluationFormSectionSection : IResourceInterface
     {
         Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormSection, BaseFunction>? Section { get; set; }
+    }
+
+    public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementConditionCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementCondition, BaseFunction>? Condition { get; set; }
     }
 
     public interface IHaveIsExcludedFromScoring_Boolean : IResourceInterface
@@ -19239,11 +19624,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DateFormat { get; set; }
     }
 
-    public interface IHaveActionId : IResourceInterface
-    {
-        Union<string, BaseFunction>? ActionId { get; set; }
-    }
-
     public interface IHaveSourceServerID : IResourceInterface
     {
         Union<string, BaseFunction>? SourceServerID { get; set; }
@@ -19484,6 +19864,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.DataZone.DataSourceTypes.RelationalFilterConfiguration>, IReadOnlyList<Union<Humidifier.DataZone.DataSourceTypes.RelationalFilterConfiguration, BaseFunction>>, BaseFunction>? RelationalFilterConfigurations { get; set; }
     }
 
+    public interface IHaveEnvironmentBlueprintId : IResourceInterface
+    {
+        Union<string, BaseFunction>? EnvironmentBlueprintId { get; set; }
+    }
+
     public interface IHaveStandbyWorkerCount_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? StandbyWorkerCount { get; set; }
@@ -19532,6 +19917,11 @@ namespace Humidifier.Interfaces
     public interface IHaveThroughputMiB_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ThroughputMiB { get; set; }
+    }
+
+    public interface IHaveRootPrefix : IResourceInterface
+    {
+        Union<string, BaseFunction>? RootPrefix { get; set; }
     }
 
     public interface IHaveRenderingTaskBuffer_Integer : IResourceInterface
@@ -19647,11 +20037,6 @@ namespace Humidifier.Interfaces
     public interface IHaveApproximateCreationDateTimePrecision : IResourceInterface
     {
         Union<string, BaseFunction>? ApproximateCreationDateTimePrecision { get; set; }
-    }
-
-    public interface IHaveRecoveryPeriodInDays_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? RecoveryPeriodInDays { get; set; }
     }
 
     public interface IHaveProjectionType : IResourceInterface
@@ -19937,11 +20322,6 @@ namespace Humidifier.Interfaces
     public interface IHaveAttachmentId : IResourceInterface
     {
         Union<string, BaseFunction>? AttachmentId { get; set; }
-    }
-
-    public interface IHaveAssociationId : IResourceInterface
-    {
-        Union<string, BaseFunction>? AssociationId { get; set; }
     }
 
     public interface IHaveEC2SpotFleetTypesInstanceRequirementsRequestInstanceRequirements : IResourceInterface
@@ -20284,16 +20664,6 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? InternalUserDatabaseEnabled { get; set; }
     }
 
-    public interface IHaveCustomEndpoint : IResourceInterface
-    {
-        Union<string, BaseFunction>? CustomEndpoint { get; set; }
-    }
-
-    public interface IHaveCustomEndpointCertificateArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? CustomEndpointCertificateArn { get; set; }
-    }
-
     public interface IHaveCustomEndpointEnabled_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? CustomEndpointEnabled { get; set; }
@@ -20302,6 +20672,16 @@ namespace Humidifier.Interfaces
     public interface IHaveEnforceHTTPS_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? EnforceHTTPS { get; set; }
+    }
+
+    public interface IHaveCustomEndpointCertificateArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? CustomEndpointCertificateArn { get; set; }
+    }
+
+    public interface IHaveCustomEndpoint : IResourceInterface
+    {
+        Union<string, BaseFunction>? CustomEndpoint { get; set; }
     }
 
     public interface IHaveTLSSecurityPolicy : IResourceInterface
@@ -20314,19 +20694,9 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? EBSEnabled { get; set; }
     }
 
-    public interface IHaveDedicatedMasterCount_Integer : IResourceInterface
+    public interface IHaveWarmEnabled_Boolean : IResourceInterface
     {
-        Union<int, BaseFunction>? DedicatedMasterCount { get; set; }
-    }
-
-    public interface IHaveDedicatedMasterEnabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? DedicatedMasterEnabled { get; set; }
-    }
-
-    public interface IHaveDedicatedMasterType : IResourceInterface
-    {
-        Union<string, BaseFunction>? DedicatedMasterType { get; set; }
+        Union<bool, BaseFunction>? WarmEnabled { get; set; }
     }
 
     public interface IHaveWarmCount_Integer : IResourceInterface
@@ -20334,9 +20704,14 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? WarmCount { get; set; }
     }
 
-    public interface IHaveWarmEnabled_Boolean : IResourceInterface
+    public interface IHaveDedicatedMasterEnabled_Boolean : IResourceInterface
     {
-        Union<bool, BaseFunction>? WarmEnabled { get; set; }
+        Union<bool, BaseFunction>? DedicatedMasterEnabled { get; set; }
+    }
+
+    public interface IHaveDedicatedMasterCount_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? DedicatedMasterCount { get; set; }
     }
 
     public interface IHaveWarmType : IResourceInterface
@@ -20347,6 +20722,11 @@ namespace Humidifier.Interfaces
     public interface IHaveZoneAwarenessEnabled_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? ZoneAwarenessEnabled { get; set; }
+    }
+
+    public interface IHaveDedicatedMasterType : IResourceInterface
+    {
+        Union<string, BaseFunction>? DedicatedMasterType { get; set; }
     }
 
     public interface IHaveMasterUserARN : IResourceInterface
@@ -20457,6 +20837,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSplitWeight_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? SplitWeight { get; set; }
+    }
+
+    public interface IHaveStringListOfStartAfter : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? StartAfter { get; set; }
     }
 
     public interface IHaveFirewallDeploymentModel : IResourceInterface
@@ -20919,6 +21304,36 @@ namespace Humidifier.Interfaces
         Union<Humidifier.GroundStation.DataflowEndpointGroupV2Types.UplinkDataflowDetails, BaseFunction>? DataflowDetails { get; set; }
     }
 
+    public interface IHaveSubjectTypeSourceKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubjectTypeSourceKey { get; set; }
+    }
+
+    public interface IHaveSubjectTypeValue : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubjectTypeValue { get; set; }
+    }
+
+    public interface IHaveSubjectSourceKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubjectSourceKey { get; set; }
+    }
+
+    public interface IHaveSourceKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceKey { get; set; }
+    }
+
+    public interface IHaveTargetKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? TargetKey { get; set; }
+    }
+
+    public interface IHaveJwksUri : IResourceInterface
+    {
+        Union<string, BaseFunction>? JwksUri { get; set; }
+    }
+
     public interface IHaveTargetSegmentDurationSeconds_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TargetSegmentDurationSeconds { get; set; }
@@ -21007,6 +21422,26 @@ namespace Humidifier.Interfaces
     public interface IHaveOnFailure : IResourceInterface
     {
         Union<string, BaseFunction>? OnFailure { get; set; }
+    }
+
+    public interface IHaveinstanceUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? instanceUrl { get; set; }
+    }
+
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesCodeSecurityIntegrationVpcConfigurationvpcConfiguration : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CodeSecurityIntegrationVpcConfiguration, BaseFunction>? vpcConfiguration { get; set; }
+    }
+
+    public interface IHavecode : IResourceInterface
+    {
+        Union<string, BaseFunction>? code { get; set; }
+    }
+
+    public interface IHaveinstallationId : IResourceInterface
+    {
+        Union<string, BaseFunction>? installationId { get; set; }
     }
 
     public interface IHaveAwsConfigConnectorArn : IResourceInterface
@@ -21354,6 +21789,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? BlockSizeBytes { get; set; }
     }
 
+    public interface IHaveTableWildcard_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? TableWildcard { get; set; }
+    }
+
     public interface IHaveProvisionedConcurrentExecutions_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ProvisionedConcurrentExecutions { get; set; }
@@ -21584,11 +22024,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.LicenseManager.LicenseAssetRuleSetTypes.MatchingRuleStatement>, IReadOnlyList<Union<Humidifier.LicenseManager.LicenseAssetRuleSetTypes.MatchingRuleStatement, BaseFunction>>, BaseFunction>? MatchingRuleStatements { get; set; }
     }
 
-    public interface IHaveHealthStatus : IResourceInterface
-    {
-        Union<string, BaseFunction>? HealthStatus { get; set; }
-    }
-
     public interface IHaveVariable : IResourceInterface
     {
         Union<string, BaseFunction>? Variable { get; set; }
@@ -21667,6 +22102,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEnabledInBroker_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? EnabledInBroker { get; set; }
+    }
+
+    public interface IHaveStartUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? StartUrl { get; set; }
     }
 
     public interface IHaveStringListOfBuckets : IResourceInterface
@@ -21827,6 +22267,26 @@ namespace Humidifier.Interfaces
     public interface IHaveWaitMinutes_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? WaitMinutes { get; set; }
+    }
+
+    public interface IHaveInitialOffset_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? InitialOffset { get; set; }
+    }
+
+    public interface IHaveFrequencyMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? FrequencyMode { get; set; }
+    }
+
+    public interface IHaveSceneCut_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? SceneCut { get; set; }
+    }
+
+    public interface IHaveEmbeddingFrequency_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? EmbeddingFrequency { get; set; }
     }
 
     public interface IHaveMetadataControl : IResourceInterface
@@ -22394,6 +22854,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ExcludeEventTypes { get; set; }
     }
 
+    public interface IHaveStringListOfPublishOptInEventTypes : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PublishOptInEventTypes { get; set; }
+    }
+
     public interface IHaveManifestEndpointPrefix : IResourceInterface
     {
         Union<string, BaseFunction>? ManifestEndpointPrefix { get; set; }
@@ -22452,6 +22917,26 @@ namespace Humidifier.Interfaces
     public interface IHaveIntegerListOfProtocols : IResourceInterface
     {
         Union<IReadOnlyList<int>, IReadOnlyList<Union<int, BaseFunction>>, BaseFunction>? Protocols { get; set; }
+    }
+
+    public interface IHaveExternalIdType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ExternalIdType { get; set; }
+    }
+
+    public interface IHaveSourceAutonomousDatabaseArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceAutonomousDatabaseArn { get; set; }
+    }
+
+    public interface IHaveIsReplicateAutomaticBackups_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsReplicateAutomaticBackups { get; set; }
+    }
+
+    public interface IHaveIntegerListOfCloneTableSpaceList : IResourceInterface
+    {
+        Union<IReadOnlyList<int>, IReadOnlyList<Union<int, BaseFunction>>, BaseFunction>? CloneTableSpaceList { get; set; }
     }
 
     public interface IHaveAwsIntegration : IResourceInterface
@@ -22612,6 +23097,16 @@ namespace Humidifier.Interfaces
     public interface IHaveSecretVersion : IResourceInterface
     {
         Union<string, BaseFunction>? SecretVersion { get; set; }
+    }
+
+    public interface IHaveChecksum : IResourceInterface
+    {
+        Union<string, BaseFunction>? Checksum { get; set; }
+    }
+
+    public interface IHaveS3VersionId : IResourceInterface
+    {
+        Union<string, BaseFunction>? S3VersionId { get; set; }
     }
 
     public interface IHaveScaleDownIdleTimeInSeconds_Integer : IResourceInterface
@@ -23849,6 +24344,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StatusType { get; set; }
     }
 
+    public interface IHaveS3TableNamespace : IResourceInterface
+    {
+        Union<string, BaseFunction>? S3TableNamespace { get; set; }
+    }
+
     public interface IHaveCreationDate : IResourceInterface
     {
         Union<string, BaseFunction>? CreationDate { get; set; }
@@ -23924,11 +24424,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RecordSetId { get; set; }
     }
 
-    public interface IHaveIpv6 : IResourceInterface
-    {
-        Union<string, BaseFunction>? Ipv6 { get; set; }
-    }
-
     public interface IHaveConfigurationState : IResourceInterface
     {
         Union<string, BaseFunction>? ConfigurationState { get; set; }
@@ -23977,11 +24472,6 @@ namespace Humidifier.Interfaces
     public interface IHaveTransitionInDays_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TransitionInDays { get; set; }
-    }
-
-    public interface IHavePartitionDateSource : IResourceInterface
-    {
-        Union<string, BaseFunction>? PartitionDateSource { get; set; }
     }
 
     public interface IHaveObjectSizeGreaterThan : IResourceInterface
@@ -24069,6 +24559,16 @@ namespace Humidifier.Interfaces
         Union<Humidifier.S3Tables.StorageLensTypes.EncryptionConfiguration, BaseFunction>? Encryption { get; set; }
     }
 
+    public interface IHaveTargetPrefix : IResourceInterface
+    {
+        Union<string, BaseFunction>? TargetPrefix { get; set; }
+    }
+
+    public interface IHaveTargetBucket : IResourceInterface
+    {
+        Union<string, BaseFunction>? TargetBucket { get; set; }
+    }
+
     public interface IHaveSseType : IResourceInterface
     {
         Union<string, BaseFunction>? SseType { get; set; }
@@ -24112,6 +24612,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSmtpReplyCode : IResourceInterface
     {
         Union<string, BaseFunction>? SmtpReplyCode { get; set; }
+    }
+
+    public interface IHaveRetryTimeMinutes_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? RetryTimeMinutes { get; set; }
     }
 
     public interface IHaveStringListOfAddressLists : IResourceInterface
@@ -24172,11 +24677,6 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetAttributeName : IResourceInterface
     {
         Union<string, BaseFunction>? TargetAttributeName { get; set; }
-    }
-
-    public interface IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig : IResourceInterface
-    {
-        Union<Humidifier.SageMaker.ClusterTypes.DeploymentConfig, BaseFunction>? DeploymentConfig { get; set; }
     }
 
     public interface IHaveListOfSageMakerClusterTypesClusterInstanceStorageConfigInstanceStorageConfigs : IResourceInterface
@@ -25202,6 +25702,11 @@ namespace Humidifier.Interfaces
     public interface IHaveKeyStorageSecurityStandard : IResourceInterface
     {
         Union<string, BaseFunction>? KeyStorageSecurityStandard { get; set; }
+    }
+
+    public interface IHaveACMPCACertificateAuthorityTypesServiceAffiliationServiceAffiliation : IResourceInterface
+    {
+        Union<Humidifier.ACMPCA.CertificateAuthorityTypes.ServiceAffiliation, BaseFunction>? ServiceAffiliation { get; set; }
     }
 
     public interface IHaveACMPCACertificateAuthorityTypesSubjectSubject : IResourceInterface
@@ -27254,16 +27759,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? FrameworkId { get; set; }
     }
 
-    public interface IHaveListOfAuditManagerAssessmentFrameworkTypesControlSetControlSets : IResourceInterface
-    {
-        Union<IReadOnlyList<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSet>, IReadOnlyList<Union<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSet, BaseFunction>>, BaseFunction>? ControlSets { get; set; }
-    }
-
-    public interface IHaveComplianceType : IResourceInterface
-    {
-        Union<string, BaseFunction>? ComplianceType { get; set; }
-    }
-
     public interface IHaveListOfAutoScalingAutoScalingGroupTypesLifecycleHookSpecificationLifecycleHookSpecificationList : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.AutoScaling.AutoScalingGroupTypes.LifecycleHookSpecification>, IReadOnlyList<Union<Humidifier.AutoScaling.AutoScalingGroupTypes.LifecycleHookSpecification, BaseFunction>>, BaseFunction>? LifecycleHookSpecificationList { get; set; }
@@ -27702,6 +28197,66 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfBackupTieringConfigurationTypesResourceSelectionResourceSelection : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Backup.TieringConfigurationTypes.ResourceSelection>, IReadOnlyList<Union<Humidifier.Backup.TieringConfigurationTypes.ResourceSelection, BaseFunction>>, BaseFunction>? ResourceSelection { get; set; }
+    }
+
+    public interface IHaveApplianceName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApplianceName { get; set; }
+    }
+
+    public interface IHaveApplianceIamRoleArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApplianceIamRoleArn { get; set; }
+    }
+
+    public interface IHaveNodeFaultTolerance_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? NodeFaultTolerance { get; set; }
+    }
+
+    public interface IHaveBackupExternalApplianceTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ApplianceTypes.NetworkConfiguration, BaseFunction>? NetworkConfiguration { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesResourceTargetConfigurationsTargetConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.ResourceTargetConfigurations, BaseFunction>? TargetConfiguration { get; set; }
+    }
+
+    public interface IHaveSecretConfigurationArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecretConfigurationArn { get; set; }
+    }
+
+    public interface IHaveAutoDeleteNotFoundTargetsAfterDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? AutoDeleteNotFoundTargetsAfterDays { get; set; }
+    }
+
+    public interface IHaveStringListOfTargetTagKeysToSync : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? TargetTagKeysToSync { get; set; }
+    }
+
+    public interface IHaveTagListOfTargetTagsOnCreate : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? TargetTagsOnCreate { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesResourceProviderConfigurationProviderConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.ResourceProviderConfiguration, BaseFunction>? ProviderConfiguration { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesResourceTargetConfigurationTargetConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.ResourceTargetConfiguration, BaseFunction>? TargetConfiguration { get; set; }
+    }
+
+    public interface IHaveTargetConfigurationSource : IResourceInterface
+    {
+        Union<string, BaseFunction>? TargetConfigurationSource { get; set; }
     }
 
     public interface IHaveGatewayDisplayName : IResourceInterface
@@ -28339,11 +28894,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ExceptionLevel { get; set; }
     }
 
-    public interface IHaveProtocolType_Json : IResourceInterface
-    {
-        Union<object, BaseFunction>? ProtocolType { get; set; }
-    }
-
     public interface IHaveListOfBedrockAgentCoreGatewayTypesGatewayInterceptorConfigurationInterceptorConfigurations : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.BedrockAgentCore.GatewayTypes.GatewayInterceptorConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.GatewayTypes.GatewayInterceptorConfiguration, BaseFunction>>, BaseFunction>? InterceptorConfigurations { get; set; }
@@ -28579,6 +29129,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.PolicyTypes.PolicyDefinition, BaseFunction>? Definition { get; set; }
     }
 
+    public interface IHaveMapOfBedrockAgentCorePolicyEngineTypesPolicyInformationProviderConfigurationPolicyInformationProviderConfiguration : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, Humidifier.BedrockAgentCore.PolicyEngineTypes.PolicyInformationProviderConfiguration>, IReadOnlyDictionary<string, Union<Humidifier.BedrockAgentCore.PolicyEngineTypes.PolicyInformationProviderConfiguration, BaseFunction>>, BaseFunction>? PolicyInformationProviderConfiguration { get; set; }
+    }
+
     public interface IHaveBedrockAgentCorePolicyGenerationTypesResourceResource : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.PolicyGenerationTypes.Resource, BaseFunction>? Resource { get; set; }
@@ -28594,14 +29149,14 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleConfiguration, BaseFunction>? LifecycleConfiguration { get; set; }
     }
 
+    public interface IHaveListOfBedrockAgentCoreRuntimeTypesCpuConfigurationCpuConfigurations : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.CpuConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.CpuConfiguration, BaseFunction>>, BaseFunction>? CpuConfigurations { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesAgentRuntimeArtifactAgentRuntimeArtifact : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.AgentRuntimeArtifact, BaseFunction>? AgentRuntimeArtifact { get; set; }
-    }
-
-    public interface IHaveProtocolConfiguration : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProtocolConfiguration { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesRuntimeHooksConfigurationHooksConfiguration : IResourceInterface
@@ -28609,14 +29164,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.RuntimeHooksConfiguration, BaseFunction>? HooksConfiguration { get; set; }
     }
 
-    public interface IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration : IResourceInterface
+    public interface IHaveProtocolConfiguration : IResourceInterface
     {
-        Union<Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration, BaseFunction>? RequestHeaderConfiguration { get; set; }
+        Union<string, BaseFunction>? ProtocolConfiguration { get; set; }
     }
 
     public interface IHaveListOfBedrockAgentCoreRuntimeTypesFilesystemConfigurationFilesystemConfigurations : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.FilesystemConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.FilesystemConfiguration, BaseFunction>>, BaseFunction>? FilesystemConfigurations { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration, BaseFunction>? RequestHeaderConfiguration { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
@@ -29614,11 +30174,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? LogBucket { get; set; }
     }
 
-    public interface IHaveTypeArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? TypeArn { get; set; }
-    }
-
     public interface IHaveConfigurationAlias : IResourceInterface
     {
         Union<string, BaseFunction>? ConfigurationAlias { get; set; }
@@ -29969,11 +30524,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.CloudTrail.EventDataStoreTypes.AdvancedEventSelector>, IReadOnlyList<Union<Humidifier.CloudTrail.EventDataStoreTypes.AdvancedEventSelector, BaseFunction>>, BaseFunction>? AdvancedEventSelectors { get; set; }
     }
 
-    public interface IHaveMultiRegionEnabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? MultiRegionEnabled { get; set; }
-    }
-
     public interface IHaveFederationEnabled_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? FederationEnabled { get; set; }
@@ -30154,9 +30704,9 @@ namespace Humidifier.Interfaces
         Union<Humidifier.CloudWatch.AnomalyDetectorTypes.MetricCharacteristics, BaseFunction>? MetricCharacteristics { get; set; }
     }
 
-    public interface IHaveCloudWatchAnomalyDetectorTypesConfigurationConfiguration : IResourceInterface
+    public interface IHaveCloudWatchAnomalyDetectorTypesMetricConfigurationConfiguration : IResourceInterface
     {
-        Union<Humidifier.CloudWatch.AnomalyDetectorTypes.Configuration, BaseFunction>? Configuration { get; set; }
+        Union<Humidifier.CloudWatch.AnomalyDetectorTypes.MetricConfiguration, BaseFunction>? Configuration { get; set; }
     }
 
     public interface IHaveCloudWatchAnomalyDetectorTypesMetricMathAnomalyDetectorMetricMathAnomalyDetector : IResourceInterface
@@ -30319,6 +30869,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector>, IReadOnlyList<Union<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector, BaseFunction>>, BaseFunction>? IncludeFilters { get; set; }
     }
 
+    public interface IHaveEnableTagEnrichment_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? EnableTagEnrichment { get; set; }
+    }
+
     public interface IHaveListOfCloudWatchOTelEnrichmentTypesOTelEnrichmentMetricSelectorExcludeFilters : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector>, IReadOnlyList<Union<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector, BaseFunction>>, BaseFunction>? ExcludeFilters { get; set; }
@@ -30362,11 +30917,6 @@ namespace Humidifier.Interfaces
     public interface IHaveFleetServiceRole : IResourceInterface
     {
         Union<string, BaseFunction>? FleetServiceRole { get; set; }
-    }
-
-    public interface IHaveEnvironmentType : IResourceInterface
-    {
-        Union<string, BaseFunction>? EnvironmentType { get; set; }
     }
 
     public interface IHaveOverflowBehavior : IResourceInterface
@@ -30489,6 +31039,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? DeleteReports { get; set; }
     }
 
+    public interface IHaveServerType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ServerType { get; set; }
+    }
+
     public interface IHaveListOfCodeCommitRepositoryTypesRepositoryTriggerTriggers : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.CodeCommit.RepositoryTypes.RepositoryTrigger>, IReadOnlyList<Union<Humidifier.CodeCommit.RepositoryTypes.RepositoryTrigger, BaseFunction>>, BaseFunction>? Triggers { get; set; }
@@ -30497,11 +31052,6 @@ namespace Humidifier.Interfaces
     public interface IHaveCodeCommitRepositoryTypesCodeCode : IResourceInterface
     {
         Union<Humidifier.CodeCommit.RepositoryTypes.Code, BaseFunction>? Code { get; set; }
-    }
-
-    public interface IHaveProviderEndpoint : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProviderEndpoint { get; set; }
     }
 
     public interface IHaveCodeConnectionsHostTypesVpcConfigurationVpcConfiguration : IResourceInterface
@@ -30602,6 +31152,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeploymentGroupName : IResourceInterface
     {
         Union<string, BaseFunction>? DeploymentGroupName { get; set; }
+    }
+
+    public interface IHaveCodeDeployDeploymentGroupTypesDeploymentQueueDeploymentQueue : IResourceInterface
+    {
+        Union<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue, BaseFunction>? DeploymentQueue { get; set; }
     }
 
     public interface IHaveListOfCodeDeployDeploymentGroupTypesTagFilterOnPremisesInstanceTagFilters : IResourceInterface
@@ -30974,6 +31529,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Cognito.UserPoolTypes.AccountRecoverySetting, BaseFunction>? AccountRecoverySetting { get; set; }
     }
 
+    public interface IHaveCognitoUserPoolTypesAcrConfigurationAcrConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolTypes.AcrConfiguration, BaseFunction>? AcrConfiguration { get; set; }
+    }
+
     public interface IHaveCognitoUserPoolTypesVerificationMessageTemplateVerificationMessageTemplate : IResourceInterface
     {
         Union<Humidifier.Cognito.UserPoolTypes.VerificationMessageTemplate, BaseFunction>? VerificationMessageTemplate { get; set; }
@@ -31094,6 +31654,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedOAuthScopes { get; set; }
     }
 
+    public interface IHavePublishSecretsInAWSSecretsManager_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? PublishSecretsInAWSSecretsManager { get; set; }
+    }
+
     public interface IHaveCognitoUserPoolClientTypesTokenValidityUnitsTokenValidityUnits : IResourceInterface
     {
         Union<Humidifier.Cognito.UserPoolClientTypes.TokenValidityUnits, BaseFunction>? TokenValidityUnits { get; set; }
@@ -31189,6 +31754,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? AttributeMapping { get; set; }
     }
 
+    public interface IHaveCognitoUserPoolIdentityProviderTypesAcrMappingAcrMapping : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolIdentityProviderTypes.AcrMapping, BaseFunction>? AcrMapping { get; set; }
+    }
+
     public interface IHaveStringDictionaryOfProviderDetails : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? ProviderDetails { get; set; }
@@ -31277,11 +31847,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfCognitoUserPoolUserTypesAttributeTypeUserAttributes : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Cognito.UserPoolUserTypes.AttributeType>, IReadOnlyList<Union<Humidifier.Cognito.UserPoolUserTypes.AttributeType, BaseFunction>>, BaseFunction>? UserAttributes { get; set; }
-    }
-
-    public interface IHaveIdentityId : IResourceInterface
-    {
-        Union<string, BaseFunction>? IdentityId { get; set; }
     }
 
     public interface IHaveDocumentClassifierArn : IResourceInterface
@@ -31484,9 +32049,9 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Config.ConfigurationRecorderTypes.RecordingMode, BaseFunction>? RecordingMode { get; set; }
     }
 
-    public interface IHaveListOfConfigConformancePackTypesConformancePackInputParameterConformancePackInputParameters : IResourceInterface
+    public interface IHaveConformancePackInputParameters_Json : IResourceInterface
     {
-        Union<IReadOnlyList<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter>, IReadOnlyList<Union<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter, BaseFunction>>, BaseFunction>? ConformancePackInputParameters { get; set; }
+        Union<object, BaseFunction>? ConformancePackInputParameters { get; set; }
     }
 
     public interface IHaveConfigConformancePackTypesScopeScope : IResourceInterface
@@ -31609,6 +32174,26 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? DisplayOrder { get; set; }
     }
 
+    public interface IHaveConnectAnalyticsDashboardTypesDashboardFilterCriteriaFilters : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria, BaseFunction>? Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardWidgetWidgets : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.DashboardWidget>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.DashboardWidget, BaseFunction>>, BaseFunction>? Widgets { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricConfigurationMetricConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricConfiguration, BaseFunction>? MetricConfiguration { get; set; }
+    }
+
+    public interface IHaveContactFlowVersion_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? ContactFlowVersion { get; set; }
+    }
+
     public interface IHaveConnectContactFlowModuleTypesExternalInvocationConfigurationExternalInvocationConfiguration : IResourceInterface
     {
         Union<Humidifier.Connect.ContactFlowModuleTypes.ExternalInvocationConfiguration, BaseFunction>? ExternalInvocationConfiguration { get; set; }
@@ -31622,11 +32207,6 @@ namespace Humidifier.Interfaces
     public interface IHaveContactFlowModuleVersion_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ContactFlowModuleVersion { get; set; }
-    }
-
-    public interface IHaveContactFlowId : IResourceInterface
-    {
-        Union<string, BaseFunction>? ContactFlowId { get; set; }
     }
 
     public interface IHaveTargetAccountId : IResourceInterface
@@ -31934,6 +32514,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SelfAssignContactFlowArn { get; set; }
     }
 
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerConfigurationSyntheticCustomerConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Connect.TestCaseTypes.SyntheticCustomerConfiguration, BaseFunction>? SyntheticCustomerConfiguration { get; set; }
+    }
+
     public interface IHaveConnectTestCaseTypesEntryPointEntryPoint : IResourceInterface
     {
         Union<Humidifier.Connect.TestCaseTypes.EntryPoint, BaseFunction>? EntryPoint { get; set; }
@@ -32089,14 +32674,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.ConnectCampaignsV2.CampaignTypes.CommunicationTimeConfig, BaseFunction>? CommunicationTimeConfig { get; set; }
     }
 
-    public interface IHaveConnectInstanceId : IResourceInterface
-    {
-        Union<string, BaseFunction>? ConnectInstanceId { get; set; }
-    }
-
     public interface IHaveConnectCampaignsV2CampaignTypesSourceSource : IResourceInterface
     {
         Union<Humidifier.ConnectCampaignsV2.CampaignTypes.Source, BaseFunction>? Source { get; set; }
+    }
+
+    public interface IHaveStringDictionaryOfObjectTypeNames : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? ObjectTypeNames { get; set; }
+    }
+
+    public interface IHaveConnectCampaignsV2InstanceOnboardingTypesEncryptionConfigEncryptionConfig : IResourceInterface
+    {
+        Union<Humidifier.ConnectCampaignsV2.InstanceOnboardingTypes.EncryptionConfig, BaseFunction>? EncryptionConfig { get; set; }
     }
 
     public interface IHaveBaselineVersion : IResourceInterface
@@ -32357,6 +32947,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDefaultPolicy : IResourceInterface
     {
         Union<string, BaseFunction>? DefaultPolicy { get; set; }
+    }
+
+    public interface IHavePolicyClass : IResourceInterface
+    {
+        Union<string, BaseFunction>? PolicyClass { get; set; }
     }
 
     public interface IHaveDLMLifecyclePolicyTypesPolicyDetailsPolicyDetails : IResourceInterface
@@ -32644,6 +33239,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? LaunchIntoSourceInstance { get; set; }
     }
 
+    public interface IHaveRecoveryMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? RecoveryMode { get; set; }
+    }
+
     public interface IHavePostLaunchEnabled_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? PostLaunchEnabled { get; set; }
@@ -32699,9 +33299,24 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? KmsEncryptionKey { get; set; }
     }
 
+    public interface IHaveDSQLClusterTypesSourceSource : IResourceInterface
+    {
+        Union<Humidifier.DSQL.ClusterTypes.Source, BaseFunction>? Source { get; set; }
+    }
+
     public interface IHaveDSQLClusterTypesMultiRegionPropertiesMultiRegionProperties : IResourceInterface
     {
         Union<Humidifier.DSQL.ClusterTypes.MultiRegionProperties, BaseFunction>? MultiRegionProperties { get; set; }
+    }
+
+    public interface IHaveOrdering : IResourceInterface
+    {
+        Union<string, BaseFunction>? Ordering { get; set; }
+    }
+
+    public interface IHaveDSQLStreamTypesTargetDefinitionTargetDefinition : IResourceInterface
+    {
+        Union<Humidifier.DSQL.StreamTypes.TargetDefinition, BaseFunction>? TargetDefinition { get; set; }
     }
 
     public interface IHaveDataBrewDatasetTypesInputInput : IResourceInterface
@@ -33639,6 +34254,11 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? ShardCapacity { get; set; }
     }
 
+    public interface IHaveBackupName : IResourceInterface
+    {
+        Union<string, BaseFunction>? BackupName { get; set; }
+    }
+
     public interface IHaveExportType : IResourceInterface
     {
         Union<string, BaseFunction>? ExportType { get; set; }
@@ -33949,11 +34569,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NetbiosNameServers { get; set; }
     }
 
-    public interface IHaveStringListOfNtpServers : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NtpServers { get; set; }
-    }
-
     public interface IHaveIpv6AddressPreferredLeaseTime_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? Ipv6AddressPreferredLeaseTime { get; set; }
@@ -34257,16 +34872,6 @@ namespace Humidifier.Interfaces
     public interface IHavePropagateTagsToVolumeOnCreation_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? PropagateTagsToVolumeOnCreation { get; set; }
-    }
-
-    public interface IHaveListOfEC2InstanceTypesElasticGpuSpecificationElasticGpuSpecifications : IResourceInterface
-    {
-        Union<IReadOnlyList<Humidifier.EC2.InstanceTypes.ElasticGpuSpecification>, IReadOnlyList<Union<Humidifier.EC2.InstanceTypes.ElasticGpuSpecification, BaseFunction>>, BaseFunction>? ElasticGpuSpecifications { get; set; }
-    }
-
-    public interface IHaveListOfEC2InstanceTypesElasticInferenceAcceleratorElasticInferenceAccelerators : IResourceInterface
-    {
-        Union<IReadOnlyList<Humidifier.EC2.InstanceTypes.ElasticInferenceAccelerator>, IReadOnlyList<Union<Humidifier.EC2.InstanceTypes.ElasticInferenceAccelerator, BaseFunction>>, BaseFunction>? ElasticInferenceAccelerators { get; set; }
     }
 
     public interface IHaveListOfEC2InstanceTypesVolumeVolumes : IResourceInterface
@@ -34584,9 +35189,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RouteServerEndpointId { get; set; }
     }
 
-    public interface IHaveIpv4CidrBlock : IResourceInterface
+    public interface IHaveMaxRules_Integer : IResourceInterface
     {
-        Union<string, BaseFunction>? Ipv4CidrBlock { get; set; }
+        Union<int, BaseFunction>? MaxRules { get; set; }
     }
 
     public interface IHaveListOfEC2SecurityGroupTypesIngressSecurityGroupIngress : IResourceInterface
@@ -34929,6 +35534,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? VpcLatticeExclusionInput { get; set; }
     }
 
+    public interface IHaveGlobalAcceleratorExclusionInput : IResourceInterface
+    {
+        Union<string, BaseFunction>? GlobalAcceleratorExclusionInput { get; set; }
+    }
+
     public interface IHaveNatGatewayExclusionInput : IResourceInterface
     {
         Union<string, BaseFunction>? NatGatewayExclusionInput { get; set; }
@@ -34944,14 +35554,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? VirtualPrivateGatewayExclusionInput { get; set; }
     }
 
-    public interface IHaveInternetGatewayExclusionInput : IResourceInterface
-    {
-        Union<string, BaseFunction>? InternetGatewayExclusionInput { get; set; }
-    }
-
     public interface IHaveLambdaExclusionInput : IResourceInterface
     {
         Union<string, BaseFunction>? LambdaExclusionInput { get; set; }
+    }
+
+    public interface IHaveApiGatewayV2ExclusionInput : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApiGatewayV2ExclusionInput { get; set; }
+    }
+
+    public interface IHaveInternetGatewayExclusionInput : IResourceInterface
+    {
+        Union<string, BaseFunction>? InternetGatewayExclusionInput { get; set; }
     }
 
     public interface IHaveServiceRegion : IResourceInterface
@@ -35242,6 +35857,16 @@ namespace Humidifier.Interfaces
     public interface IHaveAutoEnableIO_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? AutoEnableIO { get; set; }
+    }
+
+    public interface IHaveEC2VolumeTypesMultiAvailabilityZoneConfigurationMultiAvailabilityZoneConfiguration : IResourceInterface
+    {
+        Union<Humidifier.EC2.VolumeTypes.MultiAvailabilityZoneConfiguration, BaseFunction>? MultiAvailabilityZoneConfiguration { get; set; }
+    }
+
+    public interface IHaveTrimOnAttach : IResourceInterface
+    {
+        Union<string, BaseFunction>? TrimOnAttach { get; set; }
     }
 
     public interface IHaveSourceVolumeId : IResourceInterface
@@ -36734,6 +37359,16 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? HealthCheckEnabled { get; set; }
     }
 
+    public interface IHaveQuicCidEncryptionEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? QuicCidEncryptionEnabled { get; set; }
+    }
+
+    public interface IHaveElasticLoadBalancingV2TargetGroupTypesQuicCidEncryptionQuicCidEncryption : IResourceInterface
+    {
+        Union<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.QuicCidEncryption, BaseFunction>? QuicCidEncryption { get; set; }
+    }
+
     public interface IHaveListOfElasticLoadBalancingV2TargetGroupTypesTargetGroupAttributeTargetGroupAttributes : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetGroupAttribute>, IReadOnlyList<Union<Humidifier.ElasticLoadBalancingV2.TargetGroupTypes.TargetGroupAttribute, BaseFunction>>, BaseFunction>? TargetGroupAttributes { get; set; }
@@ -36764,26 +37399,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.ElasticLoadBalancingV2.TrustStoreRevocationTypes.RevocationContent>, IReadOnlyList<Union<Humidifier.ElasticLoadBalancingV2.TrustStoreRevocationTypes.RevocationContent, BaseFunction>>, BaseFunction>? RevocationContents { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesAdvancedSecurityOptionsInputAdvancedSecurityOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.AdvancedSecurityOptionsInput, BaseFunction>? AdvancedSecurityOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesCognitoOptionsCognitoOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.CognitoOptions, BaseFunction>? CognitoOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesDomainEndpointOptionsDomainEndpointOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.DomainEndpointOptions, BaseFunction>? DomainEndpointOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesEBSOptionsEBSOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.EBSOptions, BaseFunction>? EBSOptions { get; set; }
-    }
-
     public interface IHaveElasticsearchDomainTypesElasticsearchClusterConfigElasticsearchClusterConfig : IResourceInterface
     {
         Union<Humidifier.Elasticsearch.DomainTypes.ElasticsearchClusterConfig, BaseFunction>? ElasticsearchClusterConfig { get; set; }
@@ -36794,19 +37409,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ElasticsearchVersion { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesEncryptionAtRestOptionsEncryptionAtRestOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.EncryptionAtRestOptions, BaseFunction>? EncryptionAtRestOptions { get; set; }
-    }
-
     public interface IHaveMapOfElasticsearchDomainTypesLogPublishingOptionLogPublishingOptions : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, Humidifier.Elasticsearch.DomainTypes.LogPublishingOption>, IReadOnlyDictionary<string, Union<Humidifier.Elasticsearch.DomainTypes.LogPublishingOption, BaseFunction>>, BaseFunction>? LogPublishingOptions { get; set; }
-    }
-
-    public interface IHaveElasticsearchDomainTypesNodeToNodeEncryptionOptionsNodeToNodeEncryptionOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.NodeToNodeEncryptionOptions, BaseFunction>? NodeToNodeEncryptionOptions { get; set; }
     }
 
     public interface IHaveElasticsearchDomainTypesSnapshotOptionsSnapshotOptions : IResourceInterface
@@ -36817,6 +37422,36 @@ namespace Humidifier.Interfaces
     public interface IHaveElasticsearchDomainTypesVPCOptionsVPCOptions : IResourceInterface
     {
         Union<Humidifier.Elasticsearch.DomainTypes.VPCOptions, BaseFunction>? VPCOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesNodeToNodeEncryptionOptionsNodeToNodeEncryptionOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.NodeToNodeEncryptionOptions, BaseFunction>? NodeToNodeEncryptionOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesDomainEndpointOptionsDomainEndpointOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.DomainEndpointOptions, BaseFunction>? DomainEndpointOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesCognitoOptionsCognitoOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.CognitoOptions, BaseFunction>? CognitoOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesAdvancedSecurityOptionsInputAdvancedSecurityOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.AdvancedSecurityOptionsInput, BaseFunction>? AdvancedSecurityOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesEBSOptionsEBSOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.EBSOptions, BaseFunction>? EBSOptions { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesEncryptionAtRestOptionsEncryptionAtRestOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.EncryptionAtRestOptions, BaseFunction>? EncryptionAtRestOptions { get; set; }
     }
 
     public interface IHaveEntries : IResourceInterface
@@ -38619,6 +39254,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ThumbprintList { get; set; }
     }
 
+    public interface IHaveIAMOIDCProviderTypesContextProviderContextProvider : IResourceInterface
+    {
+        Union<Humidifier.IAM.OIDCProviderTypes.ContextProvider, BaseFunction>? ContextProvider { get; set; }
+    }
+
     public interface IHaveMaxSessionDuration_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? MaxSessionDuration { get; set; }
@@ -38647,6 +39287,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAssertionEncryptionMode : IResourceInterface
     {
         Union<string, BaseFunction>? AssertionEncryptionMode { get; set; }
+    }
+
+    public interface IHaveIAMSAMLProviderTypesContextProviderContextProvider : IResourceInterface
+    {
+        Union<Humidifier.IAM.SAMLProviderTypes.ContextProvider, BaseFunction>? ContextProvider { get; set; }
     }
 
     public interface IHaveListOfIAMSAMLProviderTypesSAMLPrivateKeyPrivateKeyList : IResourceInterface
@@ -38687,6 +39332,66 @@ namespace Humidifier.Interfaces
     public interface IHaveVirtualMfaDeviceName : IResourceInterface
     {
         Union<string, BaseFunction>? VirtualMfaDeviceName { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesOutboundSignersOutboundSigners : IResourceInterface
+    {
+        Union<Humidifier.IAM.WorkloadIdentityProviderTypes.OutboundSigners, BaseFunction>? OutboundSigners { get; set; }
+    }
+
+    public interface IHaveScheme_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Scheme { get; set; }
+    }
+
+    public interface IHaveResourceScope : IResourceInterface
+    {
+        Union<string, BaseFunction>? ResourceScope { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityDomain : IResourceInterface
+    {
+        Union<string, BaseFunction>? WorkloadIdentityDomain { get; set; }
+    }
+
+    public interface IHavePathPattern_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? PathPattern { get; set; }
+    }
+
+    public interface IHaveDescription_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Description { get; set; }
+    }
+
+    public interface IHaveResourceScope_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? ResourceScope { get; set; }
+    }
+
+    public interface IHaveAttestationPolicy_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? AttestationPolicy { get; set; }
+    }
+
+    public interface IHaveWorkloadIdentityProviderArn_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? WorkloadIdentityProviderArn { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityTemplateTypesTemplateDefinitionTemplateDefinition : IResourceInterface
+    {
+        Union<Humidifier.IAM.WorkloadIdentityTemplateTypes.TemplateDefinition, BaseFunction>? TemplateDefinition { get; set; }
+    }
+
+    public interface IHavePathPrefix_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? PathPrefix { get; set; }
+    }
+
+    public interface IHaveName_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Name { get; set; }
     }
 
     public interface IHaveIVSAdConfigurationTypesPostRollConfigurationPostRollConfiguration : IResourceInterface
@@ -40714,14 +41419,14 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? AllowExternalDataFiltering { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesExternalDataFilteringAllowListExternalDataFilteringAllowList : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalExternalDataFilteringAllowList : IResourceInterface
     {
-        Union<Humidifier.LakeFormation.DataLakeSettingsTypes.ExternalDataFilteringAllowList, BaseFunction>? ExternalDataFilteringAllowList { get; set; }
+        Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? ExternalDataFilteringAllowList { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesCreateTableDefaultPermissionsCreateTableDefaultPermissions : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateTableDefaultPermissions : IResourceInterface
     {
-        Union<Humidifier.LakeFormation.DataLakeSettingsTypes.CreateTableDefaultPermissions, BaseFunction>? CreateTableDefaultPermissions { get; set; }
+        Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions, BaseFunction>>, BaseFunction>? CreateTableDefaultPermissions { get; set; }
     }
 
     public interface IHaveMutationType : IResourceInterface
@@ -40729,9 +41434,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? MutationType { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesReadOnlyAdminsReadOnlyAdmins : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalReadOnlyAdmins : IResourceInterface
     {
-        Union<Humidifier.LakeFormation.DataLakeSettingsTypes.ReadOnlyAdmins, BaseFunction>? ReadOnlyAdmins { get; set; }
+        Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? ReadOnlyAdmins { get; set; }
     }
 
     public interface IHaveAllowFullTableExternalDataAccess_Boolean : IResourceInterface
@@ -40739,14 +41444,14 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? AllowFullTableExternalDataAccess { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesAdminsAdmins : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalAdmins : IResourceInterface
     {
-        Union<Humidifier.LakeFormation.DataLakeSettingsTypes.Admins, BaseFunction>? Admins { get; set; }
+        Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? Admins { get; set; }
     }
 
-    public interface IHaveLakeFormationDataLakeSettingsTypesCreateDatabaseDefaultPermissionsCreateDatabaseDefaultPermissions : IResourceInterface
+    public interface IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateDatabaseDefaultPermissions : IResourceInterface
     {
-        Union<Humidifier.LakeFormation.DataLakeSettingsTypes.CreateDatabaseDefaultPermissions, BaseFunction>? CreateDatabaseDefaultPermissions { get; set; }
+        Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions, BaseFunction>>, BaseFunction>? CreateDatabaseDefaultPermissions { get; set; }
     }
 
     public interface IHaveStringListOfAuthorizedSessionTagValueList : IResourceInterface
@@ -41062,11 +41767,6 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfCompatibleRuntimes : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? CompatibleRuntimes { get; set; }
-    }
-
-    public interface IHaveLayerName : IResourceInterface
-    {
-        Union<string, BaseFunction>? LayerName { get; set; }
     }
 
     public interface IHaveLambdaLayerVersionTypesContentContent : IResourceInterface
@@ -41464,16 +42164,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SubscriptionProviderSource { get; set; }
     }
 
-    public interface IHaveIdentityProviderArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? IdentityProviderArn { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesLicenseServerSettingsLicenseServerSettings : IResourceInterface
-    {
-        Union<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.LicenseServerSettings, BaseFunction>? LicenseServerSettings { get; set; }
-    }
-
     public interface IHaveStringListOfContactProtocols : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ContactProtocols { get; set; }
@@ -41532,11 +42222,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLightsailContainerTypesContainerServiceDeploymentContainerServiceDeployment : IResourceInterface
     {
         Union<Humidifier.Lightsail.ContainerTypes.ContainerServiceDeployment, BaseFunction>? ContainerServiceDeployment { get; set; }
-    }
-
-    public interface IHaveIsDisabled_Boolean : IResourceInterface
-    {
-        Union<bool, BaseFunction>? IsDisabled { get; set; }
     }
 
     public interface IHaveScale_Integer : IResourceInterface
@@ -42264,11 +42949,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StartupScriptS3ObjectVersion { get; set; }
     }
 
-    public interface IHaveDagS3Path : IResourceInterface
-    {
-        Union<string, BaseFunction>? DagS3Path { get; set; }
-    }
-
     public interface IHaveMWAAEnvironmentTypesLoggingConfigurationLoggingConfiguration : IResourceInterface
     {
         Union<Humidifier.MWAA.EnvironmentTypes.LoggingConfiguration, BaseFunction>? LoggingConfiguration { get; set; }
@@ -42279,9 +42959,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? WebserverAccessMode { get; set; }
     }
 
+    public interface IHaveMapOfMWAAEnvironmentTypesTeamConfigTeams : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, Humidifier.MWAA.EnvironmentTypes.TeamConfig>, IReadOnlyDictionary<string, Union<Humidifier.MWAA.EnvironmentTypes.TeamConfig, BaseFunction>>, BaseFunction>? Teams { get; set; }
+    }
+
     public interface IHaveMWAAEnvironmentTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
     {
         Union<Humidifier.MWAA.EnvironmentTypes.NetworkConfiguration, BaseFunction>? NetworkConfiguration { get; set; }
+    }
+
+    public interface IHaveMWAAEnvironmentTypesIdentityCenterConfigurationIdentityCenterConfiguration : IResourceInterface
+    {
+        Union<Humidifier.MWAA.EnvironmentTypes.IdentityCenterConfiguration, BaseFunction>? IdentityCenterConfiguration { get; set; }
     }
 
     public interface IHaveMaxWorkers_Integer : IResourceInterface
@@ -42317,11 +43007,6 @@ namespace Humidifier.Interfaces
     public interface IHaveRequirementsS3ObjectVersion : IResourceInterface
     {
         Union<string, BaseFunction>? RequirementsS3ObjectVersion { get; set; }
-    }
-
-    public interface IHaveSourceBucketArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? SourceBucketArn { get; set; }
     }
 
     public interface IHavePluginsS3ObjectVersion : IResourceInterface
@@ -42779,6 +43464,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.MediaLive.ChannelTypes.MaintenanceCreateSettings, BaseFunction>? Maintenance { get; set; }
     }
 
+    public interface IHaveMediaLiveChannelTypesJpegXsInputSpecificationJpegXsInputSpecification : IResourceInterface
+    {
+        Union<Humidifier.MediaLive.ChannelTypes.JpegXsInputSpecification, BaseFunction>? JpegXsInputSpecification { get; set; }
+    }
+
     public interface IHaveMediaLiveChannelTypesEncoderSettingsEncoderSettings : IResourceInterface
     {
         Union<Humidifier.MediaLive.ChannelTypes.EncoderSettings, BaseFunction>? EncoderSettings { get; set; }
@@ -43212,6 +43902,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorFunctionTypesSequentialExecutorConfigurationSequentialExecutorConfiguration : IResourceInterface
     {
         Union<Humidifier.MediaTailor.FunctionTypes.SequentialExecutorConfiguration, BaseFunction>? SequentialExecutorConfiguration { get; set; }
+    }
+
+    public interface IHaveMediaTailorFunctionTypesHlsTagProcessorConfigurationHlsTagProcessorConfiguration : IResourceInterface
+    {
+        Union<Humidifier.MediaTailor.FunctionTypes.HlsTagProcessorConfiguration, BaseFunction>? HlsTagProcessorConfiguration { get; set; }
+    }
+
+    public interface IHaveMediaTailorFunctionTypesDashNodeProcessorConfigurationDashNodeProcessorConfiguration : IResourceInterface
+    {
+        Union<Humidifier.MediaTailor.FunctionTypes.DashNodeProcessorConfiguration, BaseFunction>? DashNodeProcessorConfiguration { get; set; }
     }
 
     public interface IHaveMediaTailorFunctionTypesVastRequestConfigurationVastRequestConfiguration : IResourceInterface
@@ -43849,6 +44549,176 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? WorkflowDefinitionName { get; set; }
     }
 
+    public interface IHaveDataStorageSizeInGBs_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? DataStorageSizeInGBs { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesLongTermBackupScheduleLongTermBackupSchedule : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.LongTermBackupSchedule, BaseFunction>? LongTermBackupSchedule { get; set; }
+    }
+
+    public interface IHaveAdminPasswordSource : IResourceInterface
+    {
+        Union<string, BaseFunction>? AdminPasswordSource { get; set; }
+    }
+
+    public interface IHaveBackupRetentionPeriodInDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? BackupRetentionPeriodInDays { get; set; }
+    }
+
+    public interface IHaveDatabaseEdition : IResourceInterface
+    {
+        Union<string, BaseFunction>? DatabaseEdition { get; set; }
+    }
+
+    public interface IHaveStringListOfAllowlistedIps : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowlistedIps { get; set; }
+    }
+
+    public interface IHavePermissionLevel : IResourceInterface
+    {
+        Union<string, BaseFunction>? PermissionLevel { get; set; }
+    }
+
+    public interface IHaveIsBackupRetentionLocked_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsBackupRetentionLocked { get; set; }
+    }
+
+    public interface IHaveStringListOfStandbyAllowlistedIps : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? StandbyAllowlistedIps { get; set; }
+    }
+
+    public interface IHaveDataStorageSizeInTBs_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? DataStorageSizeInTBs { get; set; }
+    }
+
+    public interface IHaveLocalAdgAutoFailoverMaxDataLossLimit_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? LocalAdgAutoFailoverMaxDataLossLimit { get; set; }
+    }
+
+    public interface IHaveResourcePoolLeaderId : IResourceInterface
+    {
+        Union<string, BaseFunction>? ResourcePoolLeaderId { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesDatabaseToolDbToolsDetails : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ODB.AutonomousDatabaseTypes.DatabaseTool>, IReadOnlyList<Union<Humidifier.ODB.AutonomousDatabaseTypes.DatabaseTool, BaseFunction>>, BaseFunction>? DbToolsDetails { get; set; }
+    }
+
+    public interface IHaveDbVersion : IResourceInterface
+    {
+        Union<string, BaseFunction>? DbVersion { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesEncryptionKeyConfigurationEncryptionKeyConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.EncryptionKeyConfiguration, BaseFunction>? EncryptionKeyConfiguration { get; set; }
+    }
+
+    public interface IHaveIsMtlsConnectionRequired_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsMtlsConnectionRequired { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesScheduledOperationDetailsScheduledOperations : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ODB.AutonomousDatabaseTypes.ScheduledOperationDetails>, IReadOnlyList<Union<Humidifier.ODB.AutonomousDatabaseTypes.ScheduledOperationDetails, BaseFunction>>, BaseFunction>? ScheduledOperations { get; set; }
+    }
+
+    public interface IHaveDbWorkload : IResourceInterface
+    {
+        Union<string, BaseFunction>? DbWorkload { get; set; }
+    }
+
+    public interface IHaveListOfODBAutonomousDatabaseTypesCustomerContactCustomerContactsToSendToOCI : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ODB.AutonomousDatabaseTypes.CustomerContact>, IReadOnlyList<Union<Humidifier.ODB.AutonomousDatabaseTypes.CustomerContact, BaseFunction>>, BaseFunction>? CustomerContactsToSendToOCI { get; set; }
+    }
+
+    public interface IHavePrivateEndpointLabel : IResourceInterface
+    {
+        Union<string, BaseFunction>? PrivateEndpointLabel { get; set; }
+    }
+
+    public interface IHaveCharacterSet : IResourceInterface
+    {
+        Union<string, BaseFunction>? CharacterSet { get; set; }
+    }
+
+    public interface IHaveEncryptionKeyProvider : IResourceInterface
+    {
+        Union<string, BaseFunction>? EncryptionKeyProvider { get; set; }
+    }
+
+    public interface IHaveNcharacterSet : IResourceInterface
+    {
+        Union<string, BaseFunction>? NcharacterSet { get; set; }
+    }
+
+    public interface IHaveByolComputeCountLimit_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? ByolComputeCountLimit { get; set; }
+    }
+
+    public interface IHaveStandbyAllowlistedIpsSource : IResourceInterface
+    {
+        Union<string, BaseFunction>? StandbyAllowlistedIpsSource { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesResourcePoolSummaryResourcePoolSummary : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.ResourcePoolSummary, BaseFunction>? ResourcePoolSummary { get; set; }
+    }
+
+    public interface IHaveIsAutoScalingEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsAutoScalingEnabled { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesAdminPasswordSourceConfigurationAdminPasswordSourceConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.AdminPasswordSourceConfiguration, BaseFunction>? AdminPasswordSourceConfiguration { get; set; }
+    }
+
+    public interface IHaveAutonomousMaintenanceScheduleType : IResourceInterface
+    {
+        Union<string, BaseFunction>? AutonomousMaintenanceScheduleType { get; set; }
+    }
+
+    public interface IHavePrivateEndpointIp : IResourceInterface
+    {
+        Union<string, BaseFunction>? PrivateEndpointIp { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesSourceConfigurationSourceConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.SourceConfiguration, BaseFunction>? SourceConfiguration { get; set; }
+    }
+
+    public interface IHaveIsLocalDataGuardEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsLocalDataGuardEnabled { get; set; }
+    }
+
+    public interface IHaveIsAutoScalingForStorageEnabled_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsAutoScalingForStorageEnabled { get; set; }
+    }
+
+    public interface IHaveAutonomousDatabaseId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AutonomousDatabaseId { get; set; }
+    }
+
     public interface IHaveListOfODBCloudAutonomousVmClusterTypesIamRoleIamRoles : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.ODB.CloudAutonomousVmClusterTypes.IamRole>, IReadOnlyList<Union<Humidifier.ODB.CloudAutonomousVmClusterTypes.IamRole, BaseFunction>>, BaseFunction>? IamRoles { get; set; }
@@ -44092,6 +44962,16 @@ namespace Humidifier.Interfaces
     public interface IHaveOamLinkTypesLinkConfigurationLinkConfiguration : IResourceInterface
     {
         Union<Humidifier.Oam.LinkTypes.LinkConfiguration, BaseFunction>? LinkConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestTelemetryManifest : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifest, BaseFunction>? TelemetryManifest { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesConnectorConfigurationConnectorConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.ConnectorConfiguration, BaseFunction>? ConnectorConfiguration { get; set; }
     }
 
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesCentralizationRuleRule : IResourceInterface
@@ -44814,6 +45694,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? LaunchTemplateMode { get; set; }
     }
 
+    public interface IHavePCSComputeNodeGroupTypesInstanceHealthChecksInstanceHealthChecks : IResourceInterface
+    {
+        Union<Humidifier.PCS.ComputeNodeGroupTypes.InstanceHealthChecks, BaseFunction>? InstanceHealthChecks { get; set; }
+    }
+
     public interface IHavePCSComputeNodeGroupTypesNodeLifecycleActionsNodeLifecycleActions : IResourceInterface
     {
         Union<Humidifier.PCS.ComputeNodeGroupTypes.NodeLifecycleActions, BaseFunction>? NodeLifecycleActions { get; set; }
@@ -45042,11 +45927,6 @@ namespace Humidifier.Interfaces
     public interface IHavePinpointApplicationSettingsTypesCampaignHookCampaignHook : IResourceInterface
     {
         Union<Humidifier.Pinpoint.ApplicationSettingsTypes.CampaignHook, BaseFunction>? CampaignHook { get; set; }
-    }
-
-    public interface IHaveSegmentId : IResourceInterface
-    {
-        Union<string, BaseFunction>? SegmentId { get; set; }
     }
 
     public interface IHaveIsPaused_Boolean : IResourceInterface
@@ -45764,6 +46644,11 @@ namespace Humidifier.Interfaces
         Union<object, BaseFunction>? FlowDefinition { get; set; }
     }
 
+    public interface IHaveListOfQuickSightFlowTypesFlowTagTags : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.QuickSight.FlowTypes.FlowTag>, IReadOnlyList<Union<Humidifier.QuickSight.FlowTypes.FlowTag, BaseFunction>>, BaseFunction>? Tags { get; set; }
+    }
+
     public interface IHaveSharingModel : IResourceInterface
     {
         Union<string, BaseFunction>? SharingModel { get; set; }
@@ -45954,6 +46839,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? VPCConnectionId { get; set; }
     }
 
+    public interface IHaveListOfRAMPermissionTypesPermissionTemplateParameterDeclarationPermissionTemplateParameters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration>, IReadOnlyList<Union<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
+    }
+
     public interface IHavePolicyTemplate_Json : IResourceInterface
     {
         Union<object, BaseFunction>? PolicyTemplate { get; set; }
@@ -45964,9 +46854,9 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? Replace { get; set; }
     }
 
-    public interface IHavePermissionArn : IResourceInterface
+    public interface IHaveListOfRAMPermissionAssociationTypesPermissionTemplateParameterPermissionTemplateParameters : IResourceInterface
     {
-        Union<string, BaseFunction>? PermissionArn { get; set; }
+        Union<IReadOnlyList<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter>, IReadOnlyList<Union<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
     }
 
     public interface IHaveRAMResourceShareTypesResourceShareConfigurationResourceShareConfiguration : IResourceInterface
@@ -45977,6 +46867,11 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfPermissionArns : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PermissionArns { get; set; }
+    }
+
+    public interface IHaveListOfRAMResourceShareTypesPermissionArnTemplateParametersPermissionTemplateParameters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.RAM.ResourceShareTypes.PermissionArnTemplateParameters>, IReadOnlyList<Union<Humidifier.RAM.ResourceShareTypes.PermissionArnTemplateParameters, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
     }
 
     public interface IHaveAllowExternalPrincipals_Boolean : IResourceInterface
@@ -46069,6 +46964,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? EnableHttpEndpoint { get; set; }
     }
 
+    public interface IHaveEnableInternetAccessGateway_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? EnableInternetAccessGateway { get; set; }
+    }
+
     public interface IHaveClusterScalabilityType : IResourceInterface
     {
         Union<string, BaseFunction>? ClusterScalabilityType { get; set; }
@@ -46077,6 +46977,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWithExpressConfiguration_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? WithExpressConfiguration { get; set; }
+    }
+
+    public interface IHaveEnableVPCNetworking_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? EnableVPCNetworking { get; set; }
     }
 
     public interface IHaveDBClusterInstanceClass : IResourceInterface
@@ -46407,6 +47312,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetStorageType : IResourceInterface
     {
         Union<string, BaseFunction>? TargetStorageType { get; set; }
+    }
+
+    public interface IHaveDataRules : IResourceInterface
+    {
+        Union<string, BaseFunction>? DataRules { get; set; }
     }
 
     public interface IHaveOptionGroupDescription : IResourceInterface
@@ -46799,6 +47709,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? RedshiftIdcApplicationArn { get; set; }
     }
 
+    public interface IHaveRedshiftServerlessNamespaceTypesSystemTableIntegrationSystemTableIntegration : IResourceInterface
+    {
+        Union<Humidifier.RedshiftServerless.NamespaceTypes.SystemTableIntegration, BaseFunction>? SystemTableIntegration { get; set; }
+    }
+
     public interface IHaveSnapshotOwnerAccount : IResourceInterface
     {
         Union<string, BaseFunction>? SnapshotOwnerAccount { get; set; }
@@ -46979,6 +47894,16 @@ namespace Humidifier.Interfaces
         Union<Humidifier.ResilienceHubV2.PolicyTypes.MultiAzTargets, BaseFunction>? MultiAz { get; set; }
     }
 
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesThresholdsScoreThresholds : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.Thresholds, BaseFunction>? ScoreThresholds { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesSignalsSignals : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.Signals, BaseFunction>? Signals { get; set; }
+    }
+
     public interface IHaveListOfResilienceHubV2ServiceTypesAssociatedSystemAssociatedSystems : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.ResilienceHubV2.ServiceTypes.AssociatedSystem>, IReadOnlyList<Union<Humidifier.ResilienceHubV2.ServiceTypes.AssociatedSystem, BaseFunction>>, BaseFunction>? AssociatedSystems { get; set; }
@@ -47017,6 +47942,21 @@ namespace Humidifier.Interfaces
     public interface IHaveCriticality : IResourceInterface
     {
         Union<string, BaseFunction>? Criticality { get; set; }
+    }
+
+    public interface IHaveListOfResilienceHubV2TestTemplateTypesActionActions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ResilienceHubV2.TestTemplateTypes.Action>, IReadOnlyList<Union<Humidifier.ResilienceHubV2.TestTemplateTypes.Action, BaseFunction>>, BaseFunction>? Actions { get; set; }
+    }
+
+    public interface IHaveTestBoundary : IResourceInterface
+    {
+        Union<string, BaseFunction>? TestBoundary { get; set; }
+    }
+
+    public interface IHaveEvaluationCriteria : IResourceInterface
+    {
+        Union<string, BaseFunction>? EvaluationCriteria { get; set; }
     }
 
     public interface IHaveSystemIdentifier : IResourceInterface
@@ -47114,14 +48054,14 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? AcceptRoleSessionName { get; set; }
     }
 
-    public interface IHaveSessionPolicy : IResourceInterface
-    {
-        Union<string, BaseFunction>? SessionPolicy { get; set; }
-    }
-
     public interface IHaveListOfRolesAnywhereProfileTypesAttributeMappingAttributeMappings : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping>, IReadOnlyList<Union<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping, BaseFunction>>, BaseFunction>? AttributeMappings { get; set; }
+    }
+
+    public interface IHaveSessionPolicy : IResourceInterface
+    {
+        Union<string, BaseFunction>? SessionPolicy { get; set; }
     }
 
     public interface IHaveDurationSeconds_Double : IResourceInterface
@@ -47347,6 +48287,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAutodefinedReverseFlag : IResourceInterface
     {
         Union<string, BaseFunction>? AutodefinedReverseFlag { get; set; }
+    }
+
+    public interface IHaveListOfRoute53ResolverResolverEndpointTypesUpdateIpAddressUpdateIpAddresses : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress>, IReadOnlyList<Union<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress, BaseFunction>>, BaseFunction>? UpdateIpAddresses { get; set; }
     }
 
     public interface IHaveResolverEndpointType : IResourceInterface
@@ -47824,6 +48769,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.S3Vectors.VectorBucketTypes.EncryptionConfiguration, BaseFunction>? EncryptionConfiguration { get; set; }
     }
 
+    public interface IHaveS3VectorsVectorBucketTypesLoggingConfigurationLoggingConfiguration : IResourceInterface
+    {
+        Union<Humidifier.S3Vectors.VectorBucketTypes.LoggingConfiguration, BaseFunction>? LoggingConfiguration { get; set; }
+    }
+
     public interface IHaveSCNDataIntegrationFlowTypesDataIntegrationFlowTransformationTransformation : IResourceInterface
     {
         Union<Humidifier.SCN.DataIntegrationFlowTypes.DataIntegrationFlowTransformation, BaseFunction>? Transformation { get; set; }
@@ -47889,6 +48839,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.SES.ConfigurationSetTypes.ArchivingOptions, BaseFunction>? ArchivingOptions { get; set; }
     }
 
+    public interface IHaveSESConfigurationSetTypesContactListOptionsContactListOptions : IResourceInterface
+    {
+        Union<Humidifier.SES.ConfigurationSetTypes.ContactListOptions, BaseFunction>? ContactListOptions { get; set; }
+    }
+
     public interface IHaveSESConfigurationSetTypesDeliveryOptionsDeliveryOptions : IResourceInterface
     {
         Union<Humidifier.SES.ConfigurationSetTypes.DeliveryOptions, BaseFunction>? DeliveryOptions { get; set; }
@@ -47904,14 +48859,9 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.SES.ContactListTypes.Topic>, IReadOnlyList<Union<Humidifier.SES.ContactListTypes.Topic, BaseFunction>>, BaseFunction>? Topics { get; set; }
     }
 
-    public interface IHaveContactListName : IResourceInterface
+    public interface IHaveStringDictionaryOfAttributesSchema : IResourceInterface
     {
-        Union<string, BaseFunction>? ContactListName { get; set; }
-    }
-
-    public interface IHaveFromEmailAddress : IResourceInterface
-    {
-        Union<string, BaseFunction>? FromEmailAddress { get; set; }
+        Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? AttributesSchema { get; set; }
     }
 
     public interface IHaveTemplateContent : IResourceInterface
@@ -49619,21 +50569,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.SageMaker.MonitoringScheduleTypes.MonitoringExecutionSummary, BaseFunction>? LastMonitoringExecutionSummary { get; set; }
     }
 
-    public interface IHaveDatapointsToAlert_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? DatapointsToAlert { get; set; }
-    }
-
-    public interface IHaveEvaluationPeriod_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? EvaluationPeriod { get; set; }
-    }
-
-    public interface IHaveMonitoringAlertName : IResourceInterface
-    {
-        Union<string, BaseFunction>? MonitoringAlertName { get; set; }
-    }
-
     public interface IHaveStringListOfAdditionalCodeRepositories : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AdditionalCodeRepositories { get; set; }
@@ -50337,6 +51272,11 @@ namespace Humidifier.Interfaces
     public interface IHaveAutoEnableControls_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? AutoEnableControls { get; set; }
+    }
+
+    public interface IHaveSecurityHubPlan : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecurityHubPlan { get; set; }
     }
 
     public interface IHaveSecurityHubHubV2TypesNetworkScanningNetworkScanning : IResourceInterface
@@ -51054,6 +51994,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Timestream.InfluxDBClusterTypes.MaintenanceSchedule, BaseFunction>? MaintenanceSchedule { get; set; }
     }
 
+    public interface IHaveTimestreamInfluxDBClusterTypesDeploymentConfigurationDeploymentConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Timestream.InfluxDBClusterTypes.DeploymentConfiguration, BaseFunction>? DeploymentConfiguration { get; set; }
+    }
+
     public interface IHaveTimestreamInfluxDBInstanceTypesLogDeliveryConfigurationLogDeliveryConfiguration : IResourceInterface
     {
         Union<Humidifier.Timestream.InfluxDBInstanceTypes.LogDeliveryConfiguration, BaseFunction>? LogDeliveryConfiguration { get; set; }
@@ -51572,6 +52517,11 @@ namespace Humidifier.Interfaces
     public interface IHaveVpcLatticeRuleTypesMatchMatch : IResourceInterface
     {
         Union<Humidifier.VpcLattice.RuleTypes.Match, BaseFunction>? Match { get; set; }
+    }
+
+    public interface IHaveMaxRequestDurationSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxRequestDurationSeconds { get; set; }
     }
 
     public interface IHaveVpcLatticeServiceTypesDnsEntryDnsEntry : IResourceInterface
@@ -52609,6 +53559,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.ACMPCA.CertificateAuthorityTypes.CrlConfiguration, BaseFunction>? CrlConfiguration { get; set; }
     }
 
+    public interface IHaveServiceAffiliationCode : IResourceInterface
+    {
+        Union<string, BaseFunction>? ServiceAffiliationCode { get; set; }
+    }
+
     public interface IHaveListOfACMPCACertificateAuthorityTypesCustomAttributeCustomAttributes : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.ACMPCA.CertificateAuthorityTypes.CustomAttribute>, IReadOnlyList<Union<Humidifier.ACMPCA.CertificateAuthorityTypes.CustomAttribute, BaseFunction>>, BaseFunction>? CustomAttributes { get; set; }
@@ -52707,6 +53662,11 @@ namespace Humidifier.Interfaces
     public interface IHaveApiSelectionMode : IResourceInterface
     {
         Union<string, BaseFunction>? ApiSelectionMode { get; set; }
+    }
+
+    public interface IHaveListOfAPIPortalProductTypesRuleFilterRuleFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.APIPortal.ProductTypes.RuleFilter>, IReadOnlyList<Union<Humidifier.APIPortal.ProductTypes.RuleFilter, BaseFunction>>, BaseFunction>? RuleFilters { get; set; }
     }
 
     public interface IHaveAPIPortalProductApiPageTypesIdentifierPartsIdentifierParts : IResourceInterface
@@ -56899,11 +57859,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.AuditManager.AssessmentTypes.AWSService>, IReadOnlyList<Union<Humidifier.AuditManager.AssessmentTypes.AWSService, BaseFunction>>, BaseFunction>? AwsServices { get; set; }
     }
 
-    public interface IHaveListOfAuditManagerAssessmentFrameworkTypesControlSetControlControls : IResourceInterface
-    {
-        Union<IReadOnlyList<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSetControl>, IReadOnlyList<Union<Humidifier.AuditManager.AssessmentFrameworkTypes.ControlSetControl, BaseFunction>>, BaseFunction>? Controls { get; set; }
-    }
-
     public interface IHaveCapacityDistributionStrategy : IResourceInterface
     {
         Union<string, BaseFunction>? CapacityDistributionStrategy { get; set; }
@@ -57909,6 +58864,136 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? TieringDownSettingsInDays { get; set; }
     }
 
+    public interface IHaveSubnetGateway : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubnetGateway { get; set; }
+    }
+
+    public interface IHaveStringListOfSearchDomains : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SearchDomains { get; set; }
+    }
+
+    public interface IHaveSharePath : IResourceInterface
+    {
+        Union<string, BaseFunction>? SharePath { get; set; }
+    }
+
+    public interface IHaveAlternativeEndpoint : IResourceInterface
+    {
+        Union<string, BaseFunction>? AlternativeEndpoint { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareVcenterConfigurationVmwareVcenter : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.VmwareVcenterConfiguration, BaseFunction>? VmwareVcenter { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareEsxiConfigurationVmwareEsxi : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.VmwareEsxiConfiguration, BaseFunction>? VmwareEsxi { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbClusterConfigurationOracledbCluster : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.OracledbClusterConfiguration, BaseFunction>? OracledbCluster { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesNasShareConfigurationNasShare : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.NasShareConfiguration, BaseFunction>? NasShare { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesMssqlServerConfigurationMssqlServer : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.MssqlServerConfiguration, BaseFunction>? MssqlServer { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbServerConfigurationOracledbServer : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.OracledbServerConfiguration, BaseFunction>? OracledbServer { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesServerHostConfigurationServerHost : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.ServerHostConfiguration, BaseFunction>? ServerHost { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesVmwareVmTargetConfigurationVmwareVm : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.VmwareVmTargetConfiguration, BaseFunction>? VmwareVm { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesNasFilesystemTargetConfigurationNasFilesystem : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.NasFilesystemTargetConfiguration, BaseFunction>? NasFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesOracledbDatabaseTargetConfigurationOracledbDatabase : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.OracledbDatabaseTargetConfiguration, BaseFunction>? OracledbDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesServerFilesystemTargetConfigurationServerFilesystem : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.ServerFilesystemTargetConfiguration, BaseFunction>? ServerFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesMssqlDatabaseTargetConfigurationMssqlDatabase : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.MssqlDatabaseTargetConfiguration, BaseFunction>? MssqlDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesPostBackupScriptPostBackupScript : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.PostBackupScript, BaseFunction>? PostBackupScript { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceProviderTypesPreBackupScriptPreBackupScript : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceProviderTypes.PreBackupScript, BaseFunction>? PreBackupScript { get; set; }
+    }
+
+    public interface IHaveMaxConcurrentVmBackups_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxConcurrentVmBackups { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesVmwareVmTargetConfigurationVmwareVm : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.VmwareVmTargetConfiguration, BaseFunction>? VmwareVm { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesNasFilesystemTargetConfigurationNasFilesystem : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.NasFilesystemTargetConfiguration, BaseFunction>? NasFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesOracledbDatabaseTargetConfigurationOracledbDatabase : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.OracledbDatabaseTargetConfiguration, BaseFunction>? OracledbDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesServerFilesystemTargetConfigurationServerFilesystem : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.ServerFilesystemTargetConfiguration, BaseFunction>? ServerFilesystem { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesMssqlDatabaseTargetConfigurationMssqlDatabase : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.MssqlDatabaseTargetConfiguration, BaseFunction>? MssqlDatabase { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesPostBackupScriptPostBackupScript : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.PostBackupScript, BaseFunction>? PostBackupScript { get; set; }
+    }
+
+    public interface IHaveBackupExternalResourceTargetTypesPreBackupScriptPreBackupScript : IResourceInterface
+    {
+        Union<Humidifier.BackupExternal.ResourceTargetTypes.PreBackupScript, BaseFunction>? PreBackupScript { get; set; }
+    }
+
     public interface IHaveDayOfWeek_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? DayOfWeek { get; set; }
@@ -58207,11 +59292,6 @@ namespace Humidifier.Interfaces
     public interface IHaveSubPath : IResourceInterface
     {
         Union<string, BaseFunction>? SubPath { get; set; }
-    }
-
-    public interface IHaveMedium : IResourceInterface
-    {
-        Union<string, BaseFunction>? Medium { get; set; }
     }
 
     public interface IHaveSizeLimit : IResourceInterface
@@ -60684,6 +61764,11 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SupportedVersions { get; set; }
     }
 
+    public interface IHaveListingFailureMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? ListingFailureMode { get; set; }
+    }
+
     public interface IHaveSearchType : IResourceInterface
     {
         Union<string, BaseFunction>? SearchType { get; set; }
@@ -60947,6 +62032,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreGatewayTargetTypesIamCredentialProviderIamCredentialProvider : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.GatewayTargetTypes.IamCredentialProvider, BaseFunction>? IamCredentialProvider { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreGatewayTargetTypesSvidCredentialProviderSvidCredentialProvider : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.GatewayTargetTypes.SvidCredentialProvider, BaseFunction>? SvidCredentialProvider { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreGatewayTargetTypesApiKeyCredentialProviderApiKeyCredentialProvider : IResourceInterface
@@ -61252,11 +62342,6 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreHarnessTypesNetworkConfigurationNetworkConfiguration : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.HarnessTypes.NetworkConfiguration, BaseFunction>? NetworkConfiguration { get; set; }
-    }
-
-    public interface IHaveAgentRuntimeArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? AgentRuntimeArn { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreHarnessTypesContainerConfigurationContainerConfiguration : IResourceInterface
@@ -61759,6 +62844,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenExchangeGrantTypeConfig, BaseFunction>? TokenExchangeGrantTypeConfig { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfAuthenticationConfigOnBehalfOfAuthenticationConfig : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.OnBehalfOfAuthenticationConfig, BaseFunction>? OnBehalfOfAuthenticationConfig { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSelfManagedLatticeResourceSelfManagedLatticeResource : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.SelfManagedLatticeResource, BaseFunction>? SelfManagedLatticeResource { get; set; }
@@ -61787,6 +62877,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreOAuth2CredentialProviderTypesKmsKeySourceTypeKmsKeySource : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.KmsKeySourceType, BaseFunction>? KmsKeySource { get; set; }
+    }
+
+    public interface IHaveRefreshBeforeExpirySeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? RefreshBeforeExpirySeconds { get; set; }
     }
 
     public interface IHaveStringListOfLogGroupNamePrefixes : IResourceInterface
@@ -62089,6 +63184,26 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.PolicyTypes.CedarPolicy, BaseFunction>? Cedar { get; set; }
     }
 
+    public interface IHaveBedrockAgentCorePolicyEngineTypesPolicyInformationProviderCredentialProviderCredentialProvider : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.PolicyEngineTypes.PolicyInformationProviderCredentialProvider, BaseFunction>? CredentialProvider { get; set; }
+    }
+
+    public interface IHaveJsonDictionaryOfSettings : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, object>, IReadOnlyDictionary<string, Union<object, BaseFunction>>, BaseFunction>? Settings { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCorePolicyEngineTypesApiKeyCredentialProviderApiKey : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.PolicyEngineTypes.ApiKeyCredentialProvider, BaseFunction>? ApiKey { get; set; }
+    }
+
+    public interface IHaveIam_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Iam { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesCodeConfigurationCodeConfiguration : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.CodeConfiguration, BaseFunction>? CodeConfiguration { get; set; }
@@ -62124,6 +63239,21 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleHook, BaseFunction>? Warmup { get; set; }
     }
 
+    public interface IHaveBedrockAgentCoreRuntimeTypesOperatingSystemConfigurationOperatingSystemConfiguration : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.RuntimeTypes.OperatingSystemConfiguration, BaseFunction>? OperatingSystemConfiguration { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesS3CertificateConfigurationS3 : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.RuntimeTypes.S3CertificateConfiguration, BaseFunction>? S3 { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesSecretsManagerCertificateConfigurationSecretsManager : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.RuntimeTypes.SecretsManagerCertificateConfiguration, BaseFunction>? SecretsManager { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesS3LocationS3 : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.S3Location, BaseFunction>? S3 { get; set; }
@@ -62147,6 +63277,11 @@ namespace Humidifier.Interfaces
     public interface IHaveBedrockAgentCoreRuntimeTypesAllowedWorkloadConfigurationAllowedWorkloadConfiguration : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.AllowedWorkloadConfiguration, BaseFunction>? AllowedWorkloadConfiguration { get; set; }
+    }
+
+    public interface IHaveListOfBedrockAgentCoreRuntimeTypesCertificateConfigurationCertificateConfigurations : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.CertificateConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.CertificateConfiguration, BaseFunction>>, BaseFunction>? CertificateConfigurations { get; set; }
     }
 
     public interface IHaveListOfBedrockAgentCoreRuntimeTypesCustomClaimValidationTypeCustomClaims : IResourceInterface
@@ -62189,9 +63324,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.HttpPostLifecycleHookAction, BaseFunction>? HttpPost { get; set; }
     }
 
+    public interface IHavePrivilegeMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? PrivilegeMode { get; set; }
+    }
+
     public interface IHaveBedrockAgentCoreRuntimeTypesVpcConfigNetworkModeConfig : IResourceInterface
     {
         Union<Humidifier.BedrockAgentCore.RuntimeTypes.VpcConfig, BaseFunction>? NetworkModeConfig { get; set; }
+    }
+
+    public interface IHaveBedrockAgentCoreRuntimeTypesLinuxOperatingSystemConfigurationLinux : IResourceInterface
+    {
+        Union<Humidifier.BedrockAgentCore.RuntimeTypes.LinuxOperatingSystemConfiguration, BaseFunction>? Linux { get; set; }
     }
 
     public interface IHaveBedrockAgentCoreRuntimeTypesSelfManagedLatticeResourceSelfManagedLatticeResource : IResourceInterface
@@ -63552,6 +64697,11 @@ namespace Humidifier.Interfaces
     public interface IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisSqlParametersSqlParameters : IResourceInterface
     {
         Union<Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisSqlParameters, BaseFunction>? SqlParameters { get; set; }
+    }
+
+    public interface IHaveCleanRoomsIntermediateTableTypesPopulationAnalysisJobParametersJobParameters : IResourceInterface
+    {
+        Union<Humidifier.CleanRooms.IntermediateTableTypes.PopulationAnalysisJobParameters, BaseFunction>? JobParameters { get; set; }
     }
 
     public interface IHaveCleanRoomsMembershipTypesMembershipModelInferencePaymentConfigModelInference : IResourceInterface
@@ -65024,6 +66174,16 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? StateValues { get; set; }
     }
 
+    public interface IHavePeriodicSpikes_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? PeriodicSpikes { get; set; }
+    }
+
+    public interface IHaveAdaptationSpeed : IResourceInterface
+    {
+        Union<string, BaseFunction>? AdaptationSpeed { get; set; }
+    }
+
     public interface IHaveMetricTimeZone : IResourceInterface
     {
         Union<string, BaseFunction>? MetricTimeZone { get; set; }
@@ -65034,9 +66194,9 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.CloudWatch.AnomalyDetectorTypes.Range>, IReadOnlyList<Union<Humidifier.CloudWatch.AnomalyDetectorTypes.Range, BaseFunction>>, BaseFunction>? ExcludedTimeRanges { get; set; }
     }
 
-    public interface IHavePeriodicSpikes_Boolean : IResourceInterface
+    public interface IHaveOutlierFilteringStrength : IResourceInterface
     {
-        Union<bool, BaseFunction>? PeriodicSpikes { get; set; }
+        Union<string, BaseFunction>? OutlierFilteringStrength { get; set; }
     }
 
     public interface IHaveCloudWatchAnomalyDetectorTypesMetricStatMetricStat : IResourceInterface
@@ -65889,11 +67049,6 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ApplicationArns { get; set; }
     }
 
-    public interface IHaveMatchType : IResourceInterface
-    {
-        Union<string, BaseFunction>? MatchType { get; set; }
-    }
-
     public interface IHaveClaim : IResourceInterface
     {
         Union<string, BaseFunction>? Claim { get; set; }
@@ -65947,6 +67102,31 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfCognitoUserPoolTypesRecoveryOptionRecoveryMechanisms : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Cognito.UserPoolTypes.RecoveryOption>, IReadOnlyList<Union<Humidifier.Cognito.UserPoolTypes.RecoveryOption, BaseFunction>>, BaseFunction>? RecoveryMechanisms { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel4 : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level4 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel2 : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level2 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel3 : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level3 { get; set; }
+    }
+
+    public interface IHaveCognitoUserPoolTypesAcrLevelConfigLevel1 : IResourceInterface
+    {
+        Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level1 { get; set; }
+    }
+
+    public interface IHaveAcrValue : IResourceInterface
+    {
+        Union<string, BaseFunction>? AcrValue { get; set; }
     }
 
     public interface IHaveCognitoUserPoolTypesInviteMessageTemplateInviteMessageTemplate : IResourceInterface
@@ -66182,6 +67362,26 @@ namespace Humidifier.Interfaces
     public interface IHaveCognitoUserPoolDomainTypesFailoverTypeFailover : IResourceInterface
     {
         Union<Humidifier.Cognito.UserPoolDomainTypes.FailoverType, BaseFunction>? Failover { get; set; }
+    }
+
+    public interface IHaveLevel4 : IResourceInterface
+    {
+        Union<string, BaseFunction>? Level4 { get; set; }
+    }
+
+    public interface IHaveLevel2 : IResourceInterface
+    {
+        Union<string, BaseFunction>? Level2 { get; set; }
+    }
+
+    public interface IHaveLevel3 : IResourceInterface
+    {
+        Union<string, BaseFunction>? Level3 { get; set; }
+    }
+
+    public interface IHaveLevel1 : IResourceInterface
+    {
+        Union<string, BaseFunction>? Level1 { get; set; }
     }
 
     public interface IHaveCognitoUserPoolRegionalConfigurationAttachmentTypesInboundFederationInboundFederation : IResourceInterface
@@ -66509,11 +67709,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? UseOnly { get; set; }
     }
 
-    public interface IHaveClientIdentifier : IResourceInterface
-    {
-        Union<string, BaseFunction>? ClientIdentifier { get; set; }
-    }
-
     public interface IHaveConfigConnectorTypesAzureConnectorConfigurationAzure : IResourceInterface
     {
         Union<Humidifier.Config.ConnectorTypes.AzureConnectorConfiguration, BaseFunction>? Azure { get; set; }
@@ -66557,6 +67752,206 @@ namespace Humidifier.Interfaces
     public interface IHaveConcurrentExecutionRatePercentage_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? ConcurrentExecutionRatePercentage { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardFilterCriteriaAndConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria, BaseFunction>>, BaseFunction>? AndConditions { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesDashboardFilterCriteriaOrConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.DashboardFilterCriteria, BaseFunction>>, BaseFunction>? OrConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConfigurationMetricConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricConfiguration, BaseFunction>? MetricConfiguration { get; set; }
+    }
+
+    public interface IHaveOverrides : IResourceInterface
+    {
+        Union<string, BaseFunction>? Overrides { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesTimeRangeTimeRange : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.TimeRange, BaseFunction>? TimeRange { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesDataSegmentFilterCriteriaFilters : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.DataSegmentFilterCriteria, BaseFunction>? Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesStringFilterCriteriaAndConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.StringFilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.StringFilterCriteria, BaseFunction>>, BaseFunction>? AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConditionMetricCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricCondition, BaseFunction>? MetricCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterCriteriaOrConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria, BaseFunction>>, BaseFunction>? OrConditions { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesFilterCriteriaAndConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.FilterCriteria, BaseFunction>>, BaseFunction>? AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesTagConditionTagCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.TagCondition, BaseFunction>? TagCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesWidgetMetricMetrics : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.WidgetMetric>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.WidgetMetric, BaseFunction>>, BaseFunction>? Metrics { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesGroupingGroupings : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.Grouping>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.Grouping, BaseFunction>>, BaseFunction>? Groupings { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricConfigurationOverridesOverrides : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricConfigurationOverrides, BaseFunction>? Overrides { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricExpressionComponentMetricExpressionComponents : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.MetricExpressionComponent>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricExpressionComponent, BaseFunction>>, BaseFunction>? MetricExpressionComponents { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricThresholdThresholds : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.MetricThreshold>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricThreshold, BaseFunction>>, BaseFunction>? Thresholds { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesMetricFilterV2MetricFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.MetricFilterV2>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricFilterV2, BaseFunction>>, BaseFunction>? MetricFilters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsDashboardTypesTagFilterValueValues : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsDashboardTypes.TagFilterValue>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsDashboardTypes.TagFilterValue, BaseFunction>>, BaseFunction>? Values { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesMetricDefinitionMetricDefinition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.MetricDefinition, BaseFunction>? MetricDefinition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsDashboardTypesWidgetMetricOverridesOverrides : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsDashboardTypes.WidgetMetricOverrides, BaseFunction>? Overrides { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesTimeRangeTimeRange : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.TimeRange, BaseFunction>? TimeRange { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesDataSegmentFilterCriteriaFilters : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.DataSegmentFilterCriteria, BaseFunction>? Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesStringFilterCriteriaAndConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.StringFilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.StringFilterCriteria, BaseFunction>>, BaseFunction>? AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricConditionMetricCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricCondition, BaseFunction>? MetricCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesFilterCriteriaOrConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria, BaseFunction>>, BaseFunction>? OrConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesBooleanConditionBooleanCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.BooleanCondition, BaseFunction>? BooleanCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesFilterCriteriaAndConditions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria, BaseFunction>>, BaseFunction>? AndConditions { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesTagConditionTagCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.TagCondition, BaseFunction>? TagCondition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesNumberConditionNumberCondition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.NumberCondition, BaseFunction>? NumberCondition { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesWidgetMetricMetrics : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.WidgetMetric>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.WidgetMetric, BaseFunction>>, BaseFunction>? Metrics { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesFilterCriteriaFilters : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.FilterCriteria, BaseFunction>? Filters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesGroupingGroupings : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.Grouping>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.Grouping, BaseFunction>>, BaseFunction>? Groupings { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesSortOrderSortOrder : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.SortOrder, BaseFunction>? SortOrder { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesDataSegmentDataSegments : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.DataSegment>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.DataSegment, BaseFunction>>, BaseFunction>? DataSegments { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricExpressionComponentMetricExpressionComponents : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.MetricExpressionComponent>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricExpressionComponent, BaseFunction>>, BaseFunction>? MetricExpressionComponents { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricThresholdThresholds : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.MetricThreshold>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricThreshold, BaseFunction>>, BaseFunction>? Thresholds { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesMetricFilterV2MetricFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.MetricFilterV2>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricFilterV2, BaseFunction>>, BaseFunction>? MetricFilters { get; set; }
+    }
+
+    public interface IHaveListOfConnectAnalyticsWidgetTypesTagFilterValueValues : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.AnalyticsWidgetTypes.TagFilterValue>, IReadOnlyList<Union<Humidifier.Connect.AnalyticsWidgetTypes.TagFilterValue, BaseFunction>>, BaseFunction>? Values { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesMetricDefinitionMetricDefinition : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.MetricDefinition, BaseFunction>? MetricDefinition { get; set; }
+    }
+
+    public interface IHaveConnectAnalyticsWidgetTypesWidgetMetricOverridesOverrides : IResourceInterface
+    {
+        Union<Humidifier.Connect.AnalyticsWidgetTypes.WidgetMetricOverrides, BaseFunction>? Overrides { get; set; }
     }
 
     public interface IHaveStrict_Boolean : IResourceInterface
@@ -66634,11 +68029,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementExpression, BaseFunction>? Expression { get; set; }
     }
 
-    public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementConditionCondition : IResourceInterface
-    {
-        Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementCondition, BaseFunction>? Condition { get; set; }
-    }
-
     public interface IHaveListOfConnectEvaluationFormTypesEvaluationFormItemEnablementSourceValueValues : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementSourceValue>, IReadOnlyList<Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementSourceValue, BaseFunction>>, BaseFunction>? Values { get; set; }
@@ -66647,6 +68037,36 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementSourceSource : IResourceInterface
     {
         Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementSource, BaseFunction>? Source { get; set; }
+    }
+
+    public interface IHaveSegmentAttributeKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? SegmentAttributeKey { get; set; }
+    }
+
+    public interface IHaveContactAttributeKey : IResourceInterface
+    {
+        Union<string, BaseFunction>? ContactAttributeKey { get; set; }
+    }
+
+    public interface IHaveEvaluationMetadataField : IResourceInterface
+    {
+        Union<string, BaseFunction>? EvaluationMetadataField { get; set; }
+    }
+
+    public interface IHaveAiMetricsField : IResourceInterface
+    {
+        Union<string, BaseFunction>? AiMetricsField { get; set; }
+    }
+
+    public interface IHaveContactField : IResourceInterface
+    {
+        Union<string, BaseFunction>? ContactField { get; set; }
+    }
+
+    public interface IHaveNumericValue_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? NumericValue { get; set; }
     }
 
     public interface IHaveFormLanguage : IResourceInterface
@@ -66797,6 +68217,11 @@ namespace Humidifier.Interfaces
     public interface IHaveContactInteractionType : IResourceInterface
     {
         Union<string, BaseFunction>? ContactInteractionType { get; set; }
+    }
+
+    public interface IHaveAutomatedParticipantRole : IResourceInterface
+    {
+        Union<string, BaseFunction>? AutomatedParticipantRole { get; set; }
     }
 
     public interface IHaveConnectEvaluationFormTypesEvaluationFormTextQuestionAutomationAutomation : IResourceInterface
@@ -66999,24 +68424,9 @@ namespace Humidifier.Interfaces
         Union<double, BaseFunction>? RetentionPeriodHours { get; set; }
     }
 
-    public interface IHaveMetricId : IResourceInterface
-    {
-        Union<string, BaseFunction>? MetricId { get; set; }
-    }
-
     public interface IHaveListOfConnectMetricTypesMetricFilterMetricFilters : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Connect.MetricTypes.MetricFilter>, IReadOnlyList<Union<Humidifier.Connect.MetricTypes.MetricFilter, BaseFunction>>, BaseFunction>? MetricFilters { get; set; }
-    }
-
-    public interface IHaveAWSIdentityArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? AWSIdentityArn { get; set; }
-    }
-
-    public interface IHaveConnectUserArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? ConnectUserArn { get; set; }
     }
 
     public interface IHaveCalculation : IResourceInterface
@@ -67027,11 +68437,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfConnectMetricTypesCalculationComponentCalculationComponents : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.Connect.MetricTypes.CalculationComponent>, IReadOnlyList<Union<Humidifier.Connect.MetricTypes.CalculationComponent, BaseFunction>>, BaseFunction>? CalculationComponents { get; set; }
-    }
-
-    public interface IHaveMetricFilterKey : IResourceInterface
-    {
-        Union<string, BaseFunction>? MetricFilterKey { get; set; }
     }
 
     public interface IHaveConnectMetricTypesMetricFilterBooleanConditionBooleanCondition : IResourceInterface
@@ -67189,6 +68594,16 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Connect.RuleTypes.CaseSlaConfiguration, BaseFunction>? CaseSlaConfiguration { get; set; }
     }
 
+    public interface IHaveParticipantType : IResourceInterface
+    {
+        Union<string, BaseFunction>? ParticipantType { get; set; }
+    }
+
+    public interface IHaveStringListOfParticipantIdentifiers : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ParticipantIdentifiers { get; set; }
+    }
+
     public interface IHaveTargetSlaMinutes_Double : IResourceInterface
     {
         Union<double, BaseFunction>? TargetSlaMinutes { get; set; }
@@ -67252,6 +68667,11 @@ namespace Humidifier.Interfaces
     public interface IHaveConnectRuleTypesNotificationRecipientTypeRecipient : IResourceInterface
     {
         Union<Humidifier.Connect.RuleTypes.NotificationRecipientType, BaseFunction>? Recipient { get; set; }
+    }
+
+    public interface IHaveConnectRuleTypesAutoEvaluationParticipantSelectionParticipantSelection : IResourceInterface
+    {
+        Union<Humidifier.Connect.RuleTypes.AutoEvaluationParticipantSelection, BaseFunction>? ParticipantSelection { get; set; }
     }
 
     public interface IHaveEvaluationFormArn : IResourceInterface
@@ -67324,9 +68744,89 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Connect.TestCaseTypes.VoiceCallEntryPointParameters, BaseFunction>? VoiceCallEntryPointParameters { get; set; }
     }
 
+    public interface IHaveInputValue : IResourceInterface
+    {
+        Union<string, BaseFunction>? InputValue { get; set; }
+    }
+
+    public interface IHaveMaxTurns_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxTurns { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerPersonaPersona : IResourceInterface
+    {
+        Union<Humidifier.Connect.TestCaseTypes.SyntheticCustomerPersona, BaseFunction>? Persona { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesSyntheticCustomerScenarioScenario : IResourceInterface
+    {
+        Union<Humidifier.Connect.TestCaseTypes.SyntheticCustomerScenario, BaseFunction>? Scenario { get; set; }
+    }
+
+    public interface IHaveVoiceEngine : IResourceInterface
+    {
+        Union<string, BaseFunction>? VoiceEngine { get; set; }
+    }
+
+    public interface IHaveDomainKnowledge : IResourceInterface
+    {
+        Union<string, BaseFunction>? DomainKnowledge { get; set; }
+    }
+
+    public interface IHaveCooperativeness : IResourceInterface
+    {
+        Union<string, BaseFunction>? Cooperativeness { get; set; }
+    }
+
+    public interface IHaveCommunicationStyle : IResourceInterface
+    {
+        Union<string, BaseFunction>? CommunicationStyle { get; set; }
+    }
+
+    public interface IHaveVoice : IResourceInterface
+    {
+        Union<string, BaseFunction>? Voice { get; set; }
+    }
+
+    public interface IHaveEmotionalState : IResourceInterface
+    {
+        Union<string, BaseFunction>? EmotionalState { get; set; }
+    }
+
+    public interface IHaveGoal : IResourceInterface
+    {
+        Union<string, BaseFunction>? Goal { get; set; }
+    }
+
+    public interface IHaveListOfConnectTestCaseTypesScenarioKnownInputKnownInputs : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Connect.TestCaseTypes.ScenarioKnownInput>, IReadOnlyList<Union<Humidifier.Connect.TestCaseTypes.ScenarioKnownInput, BaseFunction>>, BaseFunction>? KnownInputs { get; set; }
+    }
+
+    public interface IHaveConnectTestCaseTypesScenarioStopConditionsStopConditions : IResourceInterface
+    {
+        Union<Humidifier.Connect.TestCaseTypes.ScenarioStopConditions, BaseFunction>? StopConditions { get; set; }
+    }
+
+    public interface IHaveInitialQuery : IResourceInterface
+    {
+        Union<string, BaseFunction>? InitialQuery { get; set; }
+    }
+
+    public interface IHaveExpectedOutcome : IResourceInterface
+    {
+        Union<string, BaseFunction>? ExpectedOutcome { get; set; }
+    }
+
     public interface IHaveSourcePhoneNumber : IResourceInterface
     {
         Union<string, BaseFunction>? SourcePhoneNumber { get; set; }
+    }
+
+    public interface IHaveStringListOfTranscriptionLanguageCodes : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? TranscriptionLanguageCodes { get; set; }
     }
 
     public interface IHaveAfterContactWorkMode : IResourceInterface
@@ -68579,6 +70079,16 @@ namespace Humidifier.Interfaces
         Union<Humidifier.DLM.LifecyclePolicyTypes.EncryptionConfiguration, BaseFunction>? EncryptionConfiguration { get; set; }
     }
 
+    public interface IHaveListOfDLMLifecyclePolicyTypesCrossRegionCopyTargetDestinations : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget>, IReadOnlyList<Union<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyTarget, BaseFunction>>, BaseFunction>? Destinations { get; set; }
+    }
+
+    public interface IHaveDLMLifecyclePolicyTypesCopyIntervalCopyInterval : IResourceInterface
+    {
+        Union<Humidifier.DLM.LifecyclePolicyTypes.CopyInterval, BaseFunction>? CopyInterval { get; set; }
+    }
+
     public interface IHaveDLMLifecyclePolicyTypesCrossRegionCopyDeprecateRuleDeprecateRule : IResourceInterface
     {
         Union<Humidifier.DLM.LifecyclePolicyTypes.CrossRegionCopyDeprecateRule, BaseFunction>? DeprecateRule { get; set; }
@@ -69592,6 +71102,41 @@ namespace Humidifier.Interfaces
     public interface IHaveWitnessRegion : IResourceInterface
     {
         Union<string, BaseFunction>? WitnessRegion { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesPointInTimeTargetTarget : IResourceInterface
+    {
+        Union<Humidifier.DSQL.ClusterTypes.PointInTimeTarget, BaseFunction>? Target { get; set; }
+    }
+
+    public interface IHaveSourceClusterIdentifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceClusterIdentifier { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesTimespecTimespec : IResourceInterface
+    {
+        Union<Humidifier.DSQL.ClusterTypes.Timespec, BaseFunction>? Timespec { get; set; }
+    }
+
+    public interface IHaveDSQLClusterTypesPointInTimeSourcePointInTime : IResourceInterface
+    {
+        Union<Humidifier.DSQL.ClusterTypes.PointInTimeSource, BaseFunction>? PointInTime { get; set; }
+    }
+
+    public interface IHaveNanoseconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? Nanoseconds { get; set; }
+    }
+
+    public interface IHaveSeconds_Long : IResourceInterface
+    {
+        Union<long, BaseFunction>? Seconds { get; set; }
+    }
+
+    public interface IHaveDSQLStreamTypesKinesisTargetDefinitionKinesis : IResourceInterface
+    {
+        Union<Humidifier.DSQL.StreamTypes.KinesisTargetDefinition, BaseFunction>? Kinesis { get; set; }
     }
 
     public interface IHaveDatabaseTableName : IResourceInterface
@@ -70919,6 +72464,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? EnvironmentConfigurationName { get; set; }
     }
 
+    public interface IHaveDataZoneProjectTypesEnvironmentResolvedAccountEnvironmentResolvedAccount : IResourceInterface
+    {
+        Union<Humidifier.DataZone.ProjectTypes.EnvironmentResolvedAccount, BaseFunction>? EnvironmentResolvedAccount { get; set; }
+    }
+
+    public interface IHaveSourceAccountPoolId : IResourceInterface
+    {
+        Union<string, BaseFunction>? SourceAccountPoolId { get; set; }
+    }
+
     public interface IHaveDataZoneProjectTypesMemberMember : IResourceInterface
     {
         Union<Humidifier.DataZone.ProjectTypes.Member, BaseFunction>? Member { get; set; }
@@ -70932,11 +72487,6 @@ namespace Humidifier.Interfaces
     public interface IHaveDataZoneProjectProfileTypesAwsAccountAwsAccount : IResourceInterface
     {
         Union<Humidifier.DataZone.ProjectProfileTypes.AwsAccount, BaseFunction>? AwsAccount { get; set; }
-    }
-
-    public interface IHaveEnvironmentBlueprintId : IResourceInterface
-    {
-        Union<string, BaseFunction>? EnvironmentBlueprintId { get; set; }
     }
 
     public interface IHaveDataZoneProjectProfileTypesEnvironmentConfigurationParametersDetailsConfigurationParameters : IResourceInterface
@@ -71059,9 +72609,19 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ScriptBody { get; set; }
     }
 
+    public interface IHaveDeadlineFleetTypesRegionSelectionConfigurationRegionSelection : IResourceInterface
+    {
+        Union<Humidifier.Deadline.FleetTypes.RegionSelectionConfiguration, BaseFunction>? RegionSelection { get; set; }
+    }
+
     public interface IHaveLastUsedTtlHours_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? LastUsedTtlHours { get; set; }
+    }
+
+    public interface IHaveListOfDeadlineFleetTypesRegionConfigurationRegions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Deadline.FleetTypes.RegionConfiguration>, IReadOnlyList<Union<Humidifier.Deadline.FleetTypes.RegionConfiguration, BaseFunction>>, BaseFunction>? Regions { get; set; }
     }
 
     public interface IHaveDeadlineFleetTypesPersistentVolumeConfigurationPersistentVolumeConfiguration : IResourceInterface
@@ -71072,6 +72632,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeadlineFleetTypesServiceManagedEc2InstanceMarketOptionsInstanceMarketOptions : IResourceInterface
     {
         Union<Humidifier.Deadline.FleetTypes.ServiceManagedEc2InstanceMarketOptions, BaseFunction>? InstanceMarketOptions { get; set; }
+    }
+
+    public interface IHaveDeadlineFleetTypesMultiRegionConfigurationMultiRegionConfiguration : IResourceInterface
+    {
+        Union<Humidifier.Deadline.FleetTypes.MultiRegionConfiguration, BaseFunction>? MultiRegionConfiguration { get; set; }
     }
 
     public interface IHaveDeadlineFleetTypesServiceManagedEc2InstanceCapabilitiesInstanceCapabilities : IResourceInterface
@@ -71109,9 +72674,9 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ResourceConfigurationArns { get; set; }
     }
 
-    public interface IHaveRootPrefix : IResourceInterface
+    public interface IHaveDeadlineQueueTypesMultiRegionJobAttachmentSettingsMultiRegionSettings : IResourceInterface
     {
-        Union<string, BaseFunction>? RootPrefix { get; set; }
+        Union<Humidifier.Deadline.QueueTypes.MultiRegionJobAttachmentSettings, BaseFunction>? MultiRegionSettings { get; set; }
     }
 
     public interface IHaveRunAs : IResourceInterface
@@ -71127,6 +72692,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDeadlineQueueTypesWindowsUserWindows : IResourceInterface
     {
         Union<Humidifier.Deadline.QueueTypes.WindowsUser, BaseFunction>? Windows { get; set; }
+    }
+
+    public interface IHaveListOfDeadlineQueueTypesRegionalJobAttachmentSettingRegions : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting>, IReadOnlyList<Union<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting, BaseFunction>>, BaseFunction>? Regions { get; set; }
     }
 
     public interface IHaveDeadlineQueueTypesPriorityBalancedSchedulingConfigurationPriorityBalanced : IResourceInterface
@@ -73159,6 +74729,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? VpcLattice { get; set; }
     }
 
+    public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionGlobalAccelerator : IResourceInterface
+    {
+        Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? GlobalAccelerator { get; set; }
+    }
+
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcPeering : IResourceInterface
     {
         Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? VpcPeering { get; set; }
@@ -73182,6 +74757,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionNatGateway : IResourceInterface
     {
         Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? NatGateway { get; set; }
+    }
+
+    public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionApiGatewayV2 : IResourceInterface
+    {
+        Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? ApiGatewayV2 { get; set; }
     }
 
     public interface IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionLambda : IResourceInterface
@@ -73229,6 +74809,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? BgpLogOutputFormat { get; set; }
     }
 
+    public interface IHaveListOfEC2VPNConnectionTypesAdditionalKeyExchangeMethodsRequestListValueKeyExchangeMethods : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue, BaseFunction>>, BaseFunction>? KeyExchangeMethods { get; set; }
+    }
+
+    public interface IHaveAdditionalKeyExchangeRound_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? AdditionalKeyExchangeRound { get; set; }
+    }
+
     public interface IHaveEC2VPNConnectionTypesCloudwatchLogOptionsSpecificationCloudwatchLogOptions : IResourceInterface
     {
         Union<Humidifier.EC2.VPNConnectionTypes.CloudwatchLogOptionsSpecification, BaseFunction>? CloudwatchLogOptions { get; set; }
@@ -73254,9 +74844,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? StartupAction { get; set; }
     }
 
-    public interface IHaveJsonListOfPhase2AdditionalKeyExchanges : IResourceInterface
+    public interface IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase2AdditionalKeyExchanges : IResourceInterface
     {
-        Union<IReadOnlyList<object>, IReadOnlyList<Union<object, BaseFunction>>, BaseFunction>? Phase2AdditionalKeyExchanges { get; set; }
+        Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification, BaseFunction>>, BaseFunction>? Phase2AdditionalKeyExchanges { get; set; }
     }
 
     public interface IHaveTunnelInsideCidr : IResourceInterface
@@ -73299,9 +74889,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DPDTimeoutAction { get; set; }
     }
 
-    public interface IHaveJsonListOfPhase1AdditionalKeyExchanges : IResourceInterface
+    public interface IHaveListOfEC2VPNConnectionTypesVpnAdditionalKeyExchangeSpecificationPhase1AdditionalKeyExchanges : IResourceInterface
     {
-        Union<IReadOnlyList<object>, IReadOnlyList<Union<object, BaseFunction>>, BaseFunction>? Phase1AdditionalKeyExchanges { get; set; }
+        Union<IReadOnlyList<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification>, IReadOnlyList<Union<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification, BaseFunction>>, BaseFunction>? Phase1AdditionalKeyExchanges { get; set; }
     }
 
     public interface IHavePhase2LifetimeSeconds_Integer : IResourceInterface
@@ -73394,9 +74984,24 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PublicSigningKeyEndpoint { get; set; }
     }
 
+    public interface IHaveListOfEC2VolumeTypesStandbyAvailabilityZoneStandbyAvailabilityZones : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.EC2.VolumeTypes.StandbyAvailabilityZone>, IReadOnlyList<Union<Humidifier.EC2.VolumeTypes.StandbyAvailabilityZone, BaseFunction>>, BaseFunction>? StandbyAvailabilityZones { get; set; }
+    }
+
+    public interface IHaveForceDetachStandby_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? ForceDetachStandby { get; set; }
+    }
+
     public interface IHaveStringListOfCategories : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Categories { get; set; }
+    }
+
+    public interface IHaveLogoImageBlob : IResourceInterface
+    {
+        Union<string, BaseFunction>? LogoImageBlob { get; set; }
     }
 
     public interface IHaveListOfECRRegistryScanningConfigurationTypesRepositoryFilterRepositoryFilters : IResourceInterface
@@ -74929,11 +76534,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? NodeUnhealthyReason { get; set; }
     }
 
-    public interface IHaveRepairAction : IResourceInterface
-    {
-        Union<string, BaseFunction>? RepairAction { get; set; }
-    }
-
     public interface IHaveMinRepairWaitTimeMins_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? MinRepairWaitTimeMins { get; set; }
@@ -76179,6 +77779,11 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? IgnoreClientCertificateExpiry { get; set; }
     }
 
+    public interface IHaveListOfElasticLoadBalancingV2ListenerTypesClientCertificateIdentityFilterClientCertificateIdentityFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter>, IReadOnlyList<Union<Humidifier.ElasticLoadBalancingV2.ListenerTypes.ClientCertificateIdentityFilter, BaseFunction>>, BaseFunction>? ClientCertificateIdentityFilters { get; set; }
+    }
+
     public interface IHaveAdvertiseTrustStoreCaNames : IResourceInterface
     {
         Union<string, BaseFunction>? AdvertiseTrustStoreCaNames { get; set; }
@@ -76309,6 +77914,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PrivateIPv4Address { get; set; }
     }
 
+    public interface IHaveSecretStatus : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecretStatus { get; set; }
+    }
+
     public interface IHaveQuicServerId : IResourceInterface
     {
         Union<string, BaseFunction>? QuicServerId { get; set; }
@@ -76329,14 +77939,14 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Elasticsearch.DomainTypes.MasterUserOptions, BaseFunction>? MasterUserOptions { get; set; }
     }
 
-    public interface IHaveElasticsearchDomainTypesColdStorageOptionsColdStorageOptions : IResourceInterface
-    {
-        Union<Humidifier.Elasticsearch.DomainTypes.ColdStorageOptions, BaseFunction>? ColdStorageOptions { get; set; }
-    }
-
     public interface IHaveElasticsearchDomainTypesZoneAwarenessConfigZoneAwarenessConfig : IResourceInterface
     {
         Union<Humidifier.Elasticsearch.DomainTypes.ZoneAwarenessConfig, BaseFunction>? ZoneAwarenessConfig { get; set; }
+    }
+
+    public interface IHaveElasticsearchDomainTypesColdStorageOptionsColdStorageOptions : IResourceInterface
+    {
+        Union<Humidifier.Elasticsearch.DomainTypes.ColdStorageOptions, BaseFunction>? ColdStorageOptions { get; set; }
     }
 
     public interface IHaveElementalInferenceFeedTypesDataSourceConfigurationDataSourceConfiguration : IResourceInterface
@@ -77097,11 +78707,6 @@ namespace Humidifier.Interfaces
     public interface IHaveStringDictionaryOfTargets : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Targets { get; set; }
-    }
-
-    public interface IHaveStringListOfStartAfter : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? StartAfter { get; set; }
     }
 
     public interface IHaveEmptyTargetResolutionMode : IResourceInterface
@@ -79564,9 +81169,74 @@ namespace Humidifier.Interfaces
         Union<Humidifier.HealthLake.FHIRDatastoreTypes.KmsEncryptionConfig, BaseFunction>? KmsEncryptionConfig { get; set; }
     }
 
+    public interface IHaveListOfIAMOIDCProviderTypesContextProviderKeyDefinitionKeyDefinitionList : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.IAM.OIDCProviderTypes.ContextProviderKeyDefinition>, IReadOnlyList<Union<Humidifier.IAM.OIDCProviderTypes.ContextProviderKeyDefinition, BaseFunction>>, BaseFunction>? KeyDefinitionList { get; set; }
+    }
+
+    public interface IHaveListOfIAMSAMLProviderTypesContextProviderKeyDefinitionKeyDefinitionList : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.IAM.SAMLProviderTypes.ContextProviderKeyDefinition>, IReadOnlyList<Union<Humidifier.IAM.SAMLProviderTypes.ContextProviderKeyDefinition, BaseFunction>>, BaseFunction>? KeyDefinitionList { get; set; }
+    }
+
     public interface IHavePasswordResetRequired_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? PasswordResetRequired { get; set; }
+    }
+
+    public interface IHaveOidcIssuerUri : IResourceInterface
+    {
+        Union<string, BaseFunction>? OidcIssuerUri { get; set; }
+    }
+
+    public interface IHaveOidcDiscoveryUri : IResourceInterface
+    {
+        Union<string, BaseFunction>? OidcDiscoveryUri { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesX509X509 : IResourceInterface
+    {
+        Union<Humidifier.IAM.WorkloadIdentityProviderTypes.X509, BaseFunction>? X509 { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesJwtVerifierJWT : IResourceInterface
+    {
+        Union<Humidifier.IAM.WorkloadIdentityProviderTypes.JwtVerifier, BaseFunction>? JWT { get; set; }
+    }
+
+    public interface IHaveIAMWorkloadIdentityProviderTypesX509VerifierX509 : IResourceInterface
+    {
+        Union<Humidifier.IAM.WorkloadIdentityProviderTypes.X509Verifier, BaseFunction>? X509 { get; set; }
+    }
+
+    public interface IHaveListOfIAMWorkloadIdentityProviderTypesX509SignerSigners : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.IAM.WorkloadIdentityProviderTypes.X509Signer>, IReadOnlyList<Union<Humidifier.IAM.WorkloadIdentityProviderTypes.X509Signer, BaseFunction>>, BaseFunction>? Signers { get; set; }
+    }
+
+    public interface IHaveSigningDelayInHours_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? SigningDelayInHours { get; set; }
+    }
+
+    public interface IHaveCertificateAuthorityId : IResourceInterface
+    {
+        Union<string, BaseFunction>? CertificateAuthorityId { get; set; }
+    }
+
+    public interface IHaveBundleEndpointUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? BundleEndpointUrl { get; set; }
+    }
+
+    public interface IHaveTemplateDefinitionArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? TemplateDefinitionArn { get; set; }
+    }
+
+    public interface IHaveMapOfIAMWorkloadIdentityTemplateTypesReplacementValuesItemsReplacementValues : IResourceInterface
+    {
+        Union<IReadOnlyDictionary<string, Humidifier.IAM.WorkloadIdentityTemplateTypes.ReplacementValuesItems>, IReadOnlyDictionary<string, Union<Humidifier.IAM.WorkloadIdentityTemplateTypes.ReplacementValuesItems, BaseFunction>>, BaseFunction>? ReplacementValues { get; set; }
     }
 
     public interface IHavePlaybackConfigurationArn : IResourceInterface
@@ -80049,9 +81719,44 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Days { get; set; }
     }
 
+    public interface IHavetlsCertificate : IResourceInterface
+    {
+        Union<string, BaseFunction>? tlsCertificate { get; set; }
+    }
+
+    public interface IHaveStringListOfsecurityGroups : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? securityGroups { get; set; }
+    }
+
+    public interface IHavecodeConnectionsHostArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? codeConnectionsHostArn { get; set; }
+    }
+
+    public interface IHavevpcId : IResourceInterface
+    {
+        Union<string, BaseFunction>? vpcId { get; set; }
+    }
+
+    public interface IHavevpcEndpointId : IResourceInterface
+    {
+        Union<string, BaseFunction>? vpcEndpointId { get; set; }
+    }
+
+    public interface IHaveStringListOfsubnetIds : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? subnetIds { get; set; }
+    }
+
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesCreateGitLabSelfManagedIntegrationDetailgitlabSelfManaged : IResourceInterface
     {
         Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CreateGitLabSelfManagedIntegrationDetail, BaseFunction>? gitlabSelfManaged { get; set; }
+    }
+
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesCreateGitHubEnterpriseIntegrationDetailgithubEnterprise : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.CreateGitHubEnterpriseIntegrationDetail, BaseFunction>? githubEnterprise { get; set; }
     }
 
     public interface IHaveaccessToken : IResourceInterface
@@ -80059,9 +81764,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? accessToken { get; set; }
     }
 
-    public interface IHaveinstanceUrl : IResourceInterface
+    public interface IHavemanifestCode : IResourceInterface
     {
-        Union<string, BaseFunction>? instanceUrl { get; set; }
+        Union<string, BaseFunction>? manifestCode { get; set; }
     }
 
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitLabSelfManagedIntegrationDetailgitlabSelfManaged : IResourceInterface
@@ -80069,19 +81774,24 @@ namespace Humidifier.Interfaces
         Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitLabSelfManagedIntegrationDetail, BaseFunction>? gitlabSelfManaged { get; set; }
     }
 
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubEnterpriseServerIntegrationDetailgithubEnterpriseServer : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubEnterpriseServerIntegrationDetail, BaseFunction>? githubEnterpriseServer { get; set; }
+    }
+
     public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubIntegrationDetailgithub : IResourceInterface
     {
         Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubIntegrationDetail, BaseFunction>? github { get; set; }
     }
 
-    public interface IHavecode : IResourceInterface
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesGitHubEnterpriseServerAppRegistrationDetailappRegistration : IResourceInterface
     {
-        Union<string, BaseFunction>? code { get; set; }
+        Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.GitHubEnterpriseServerAppRegistrationDetail, BaseFunction>? appRegistration { get; set; }
     }
 
-    public interface IHaveinstallationId : IResourceInterface
+    public interface IHaveInspectorV2CodeSecurityIntegrationTypesUpdateGitHubEnterpriseServerAppInstallationDetailappInstallation : IResourceInterface
     {
-        Union<string, BaseFunction>? installationId { get; set; }
+        Union<Humidifier.InspectorV2.CodeSecurityIntegrationTypes.UpdateGitHubEnterpriseServerAppInstallationDetail, BaseFunction>? appInstallation { get; set; }
     }
 
     public interface IHaveauthCode : IResourceInterface
@@ -80399,6 +82109,16 @@ namespace Humidifier.Interfaces
         Union<Humidifier.InspectorV2.FilterTypes.StringFilter, BaseFunction>? FilePath { get; set; }
     }
 
+    public interface IHaveInspectorV2FilterTypesRuntimeReachabilityReasonFilterRuntimeReachabilityReason : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityReasonFilter, BaseFunction>? RuntimeReachabilityReason { get; set; }
+    }
+
+    public interface IHaveInspectorV2FilterTypesRuntimeReachabilityFilterRuntimeReachability : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.FilterTypes.RuntimeReachabilityFilter, BaseFunction>? RuntimeReachability { get; set; }
+    }
+
     public interface IHaveInspectorV2FilterTypesStringFilterArchitecture : IResourceInterface
     {
         Union<Humidifier.InspectorV2.FilterTypes.StringFilter, BaseFunction>? Architecture { get; set; }
@@ -80417,6 +82137,11 @@ namespace Humidifier.Interfaces
     public interface IHaveInspectorV2FilterTypesStringFilterSourceLayerHash : IResourceInterface
     {
         Union<Humidifier.InspectorV2.FilterTypes.StringFilter, BaseFunction>? SourceLayerHash { get; set; }
+    }
+
+    public interface IHaveInspectorV2FilterTypesPurlQualifierFilterPurlQualifier : IResourceInterface
+    {
+        Union<Humidifier.InspectorV2.FilterTypes.PurlQualifierFilter, BaseFunction>? PurlQualifier { get; set; }
     }
 
     public interface IHaveInspectorV2FilterTypesStringFilterSourceLambdaLayerArn : IResourceInterface
@@ -84044,11 +85769,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.LakeFormation.PermissionsTypes.TableWithColumnsResource, BaseFunction>? TableWithColumnsResource { get; set; }
     }
 
-    public interface IHaveLakeFormationPermissionsTypesTableWildcardTableWildcard : IResourceInterface
-    {
-        Union<Humidifier.LakeFormation.PermissionsTypes.TableWildcard, BaseFunction>? TableWildcard { get; set; }
-    }
-
     public interface IHaveLakeFormationPermissionsTypesColumnWildcardColumnWildcard : IResourceInterface
     {
         Union<Humidifier.LakeFormation.PermissionsTypes.ColumnWildcard, BaseFunction>? ColumnWildcard { get; set; }
@@ -84097,11 +85817,6 @@ namespace Humidifier.Interfaces
     public interface IHaveLakeFormationPrincipalPermissionsTypesCatalogResourceCatalog : IResourceInterface
     {
         Union<Humidifier.LakeFormation.PrincipalPermissionsTypes.CatalogResource, BaseFunction>? Catalog { get; set; }
-    }
-
-    public interface IHaveTableWildcard_Json : IResourceInterface
-    {
-        Union<object, BaseFunction>? TableWildcard { get; set; }
     }
 
     public interface IHaveLakeFormationPrincipalPermissionsTypesColumnWildcardColumnWildcard : IResourceInterface
@@ -85429,31 +87144,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ReportEndDate { get; set; }
     }
 
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesSecretsManagerCredentialsProviderSecretsManagerCredentialsProvider : IResourceInterface
-    {
-        Union<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.SecretsManagerCredentialsProvider, BaseFunction>? SecretsManagerCredentialsProvider { get; set; }
-    }
-
-    public interface IHaveProvisioningStatus : IResourceInterface
-    {
-        Union<string, BaseFunction>? ProvisioningStatus { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesServerSettingsServerSettings : IResourceInterface
-    {
-        Union<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.ServerSettings, BaseFunction>? ServerSettings { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesCredentialsProviderRdsSalCredentialsProvider : IResourceInterface
-    {
-        Union<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.CredentialsProvider, BaseFunction>? RdsSalCredentialsProvider { get; set; }
-    }
-
-    public interface IHaveLicenseManagerUserSubscriptionsLicenseServerEndpointTypesRdsSalSettingsRdsSalSettings : IResourceInterface
-    {
-        Union<Humidifier.LicenseManagerUserSubscriptions.LicenseServerEndpointTypes.RdsSalSettings, BaseFunction>? RdsSalSettings { get; set; }
-    }
-
     public interface IHaveAllowPublicOverrides_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? AllowPublicOverrides { get; set; }
@@ -86332,6 +88022,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTotalApplications_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TotalApplications { get; set; }
+    }
+
+    public interface IHaveHealthStatus : IResourceInterface
+    {
+        Union<string, BaseFunction>? HealthStatus { get; set; }
     }
 
     public interface IHaveMPAApprovalTeamTypesMofNApprovalStrategyMofN : IResourceInterface
@@ -87604,14 +89299,39 @@ namespace Humidifier.Interfaces
         Union<Humidifier.MediaConnect.RouterOutputTypes.SecretsManagerEndpointEncryptionConfiguration, BaseFunction>? SecretsManager { get; set; }
     }
 
+    public interface IHaveSwitchingMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? SwitchingMode { get; set; }
+    }
+
+    public interface IHaveMediaConnectRouterOutputTypesFabricSwitchingConfigurationSwitchingConfiguration : IResourceInterface
+    {
+        Union<Humidifier.MediaConnect.RouterOutputTypes.FabricSwitchingConfiguration, BaseFunction>? SwitchingConfiguration { get; set; }
+    }
+
     public interface IHaveRecoveryLatencyMode : IResourceInterface
     {
         Union<string, BaseFunction>? RecoveryLatencyMode { get; set; }
     }
 
+    public interface IHaveImmediate_Json : IResourceInterface
+    {
+        Union<object, BaseFunction>? Immediate { get; set; }
+    }
+
+    public interface IHaveMediaConnectRouterOutputTypesKeyFrameFabricSwitchingConfigurationKeyFrame : IResourceInterface
+    {
+        Union<Humidifier.MediaConnect.RouterOutputTypes.KeyFrameFabricSwitchingConfiguration, BaseFunction>? KeyFrame { get; set; }
+    }
+
     public interface IHaveMediaConnectRouterOutputTypesFlowTransitEncryptionKeyConfigurationEncryptionKeyConfiguration : IResourceInterface
     {
         Union<Humidifier.MediaConnect.RouterOutputTypes.FlowTransitEncryptionKeyConfiguration, BaseFunction>? EncryptionKeyConfiguration { get; set; }
+    }
+
+    public interface IHaveKeyFrameWaitMilliseconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? KeyFrameWaitMilliseconds { get; set; }
     }
 
     public interface IHaveMediaConnectRouterOutputTypesPreferredDayTimeMaintenanceConfigurationPreferredDayTime : IResourceInterface
@@ -87849,19 +89569,24 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? Spec { get; set; }
     }
 
-    public interface IHaveSceneCut_Double : IResourceInterface
-    {
-        Union<double, BaseFunction>? SceneCut { get; set; }
-    }
-
-    public interface IHaveEmbeddingFrequency_Double : IResourceInterface
-    {
-        Union<double, BaseFunction>? EmbeddingFrequency { get; set; }
-    }
-
     public interface IHaveTargetPsnr_Double : IResourceInterface
     {
         Union<double, BaseFunction>? TargetPsnr { get; set; }
+    }
+
+    public interface IHavePsnrLf_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? PsnrLf { get; set; }
+    }
+
+    public interface IHavePsnrHf_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? PsnrHf { get; set; }
+    }
+
+    public interface IHaveStrength_Double : IResourceInterface
+    {
+        Union<double, BaseFunction>? Strength { get; set; }
     }
 
     public interface IHaveDrcProfile : IResourceInterface
@@ -88349,6 +90074,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.MediaLive.ChannelTypes.Scte27DvbSubSourceSettings, BaseFunction>? Scte27SourceSettings { get; set; }
     }
 
+    public interface IHaveMediaLiveChannelTypesWebvttSourceSettingsWebvttSourceSettings : IResourceInterface
+    {
+        Union<Humidifier.MediaLive.ChannelTypes.WebvttSourceSettings, BaseFunction>? WebvttSourceSettings { get; set; }
+    }
+
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsAribSourceSettings : IResourceInterface
     {
         Union<Humidifier.MediaLive.ChannelTypes.EmptyConfigurationSettings, BaseFunction>? AribSourceSettings { get; set; }
@@ -88412,6 +90142,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWatermarkIdLength : IResourceInterface
     {
         Union<string, BaseFunction>? WatermarkIdLength { get; set; }
+    }
+
+    public interface IHaveMediaLiveChannelTypesAbWatermarkingVmaskProfileVmaskProfile : IResourceInterface
+    {
+        Union<Humidifier.MediaLive.ChannelTypes.AbWatermarkingVmaskProfile, BaseFunction>? VmaskProfile { get; set; }
     }
 
     public interface IHaveListOfMediaLiveChannelTypesOutputLocationRefAdditionalDestinationsAlternateDestinations : IResourceInterface
@@ -88572,6 +90307,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaLiveChannelTypesEmbeddedCaptionPositionSettingsPosition : IResourceInterface
     {
         Union<Humidifier.MediaLive.ChannelTypes.EmbeddedCaptionPositionSettings, BaseFunction>? Position { get; set; }
+    }
+
+    public interface IHaveCaptionServiceChannel_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? CaptionServiceChannel { get; set; }
+    }
+
+    public interface IHaveEmbeddedMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? EmbeddedMode { get; set; }
     }
 
     public interface IHaveScte20Detection : IResourceInterface
@@ -88827,6 +90572,11 @@ namespace Humidifier.Interfaces
     public interface IHaveSyntax : IResourceInterface
     {
         Union<string, BaseFunction>? Syntax { get; set; }
+    }
+
+    public interface IHaveMediaLiveChannelTypesDolbyVision84SettingsDolbyVision84Settings : IResourceInterface
+    {
+        Union<Humidifier.MediaLive.ChannelTypes.DolbyVision84Settings, BaseFunction>? DolbyVision84Settings { get; set; }
     }
 
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsDolbyVision81Settings : IResourceInterface
@@ -89439,9 +91189,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.MediaLive.ChannelTypes.MotionGraphicsSettings, BaseFunction>? MotionGraphicsSettings { get; set; }
     }
 
+    public interface IHaveListOfMediaLiveChannelTypesMotionGraphicsOverlayMotionGraphicsOverlays : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.MediaLive.ChannelTypes.MotionGraphicsOverlay>, IReadOnlyList<Union<Humidifier.MediaLive.ChannelTypes.MotionGraphicsOverlay, BaseFunction>>, BaseFunction>? MotionGraphicsOverlays { get; set; }
+    }
+
     public interface IHaveMotionGraphicsInsertion : IResourceInterface
     {
         Union<string, BaseFunction>? MotionGraphicsInsertion { get; set; }
+    }
+
+    public interface IHaveStringListOfVideoDescriptionNames : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? VideoDescriptionNames { get; set; }
     }
 
     public interface IHaveMediaLiveChannelTypesEmptyConfigurationSettingsHtmlMotionGraphicsSettings : IResourceInterface
@@ -90069,6 +91829,16 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.MediaLive.InputTypes.MulticastSource>, IReadOnlyList<Union<Humidifier.MediaLive.InputTypes.MulticastSource, BaseFunction>>, BaseFunction>? Sources { get; set; }
     }
 
+    public interface IHaveSecondaryUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecondaryUrl { get; set; }
+    }
+
+    public interface IHaveSecondarySourceIp : IResourceInterface
+    {
+        Union<string, BaseFunction>? SecondarySourceIp { get; set; }
+    }
+
     public interface IHaveListOfMediaLiveInputTypesRouterDestinationSettingsDestinations : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.MediaLive.InputTypes.RouterDestinationSettings>, IReadOnlyList<Union<Humidifier.MediaLive.InputTypes.RouterDestinationSettings, BaseFunction>>, BaseFunction>? Destinations { get; set; }
@@ -90137,11 +91907,6 @@ namespace Humidifier.Interfaces
     public interface IHaveStringListOfDnsAddresses : IResourceInterface
     {
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? DnsAddresses { get; set; }
-    }
-
-    public interface IHaveSubnetMask : IResourceInterface
-    {
-        Union<string, BaseFunction>? SubnetMask { get; set; }
     }
 
     public interface IHaveInputResolution : IResourceInterface
@@ -90809,9 +92574,14 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? TargetService { get; set; }
     }
 
-    public interface IHaveRunCondition : IResourceInterface
+    public interface IHaveStringListOfNodeFilter : IResourceInterface
     {
-        Union<string, BaseFunction>? RunCondition { get; set; }
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NodeFilter { get; set; }
+    }
+
+    public interface IHaveStringListOfTagFilter : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? TagFilter { get; set; }
     }
 
     public interface IHaveTtlMinimumSeconds_Integer : IResourceInterface
@@ -90837,11 +92607,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorPlaybackConfigurationTypesVastResponseVastResponse : IResourceInterface
     {
         Union<Humidifier.MediaTailor.PlaybackConfigurationTypes.VastResponse, BaseFunction>? VastResponse { get; set; }
-    }
-
-    public interface IHaveStringListOfPublishOptInEventTypes : IResourceInterface
-    {
-        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PublishOptInEventTypes { get; set; }
     }
 
     public interface IHaveMaxConcurrentAdsRequests_Integer : IResourceInterface
@@ -90887,11 +92652,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMediaTailorPlaybackConfigurationTypesClientSideBeaconingConfigurationClientSide : IResourceInterface
     {
         Union<Humidifier.MediaTailor.PlaybackConfigurationTypes.ClientSideBeaconingConfiguration, BaseFunction>? ClientSide { get; set; }
-    }
-
-    public interface IHaveStartUrl : IResourceInterface
-    {
-        Union<string, BaseFunction>? StartUrl { get; set; }
     }
 
     public interface IHaveEndUrl : IResourceInterface
@@ -91219,9 +92979,19 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? VectorSearchDimension { get; set; }
     }
 
+    public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributePredicateAttributeFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributePredicate, BaseFunction>>, BaseFunction>? AttributeFilters { get; set; }
+    }
+
     public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeAttributeFilters : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttribute, BaseFunction>>, BaseFunction>? AttributeFilters { get; set; }
+    }
+
+    public interface IHaveListOfNetworkFirewallContainerAssociationTypesContainerAttributeFilterGroupAttributeFilterGroups : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup>, IReadOnlyList<Union<Humidifier.NetworkFirewall.ContainerAssociationTypes.ContainerAttributeFilterGroup, BaseFunction>>, BaseFunction>? AttributeFilterGroups { get; set; }
     }
 
     public interface IHaveStringListOfPrivateIps : IResourceInterface
@@ -91709,6 +93479,176 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? NotificationHubStatusReason { get; set; }
     }
 
+    public interface IHaveOrdsVersion : IResourceInterface
+    {
+        Union<string, BaseFunction>? OrdsVersion { get; set; }
+    }
+
+    public interface IHaveApexVersion : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApexVersion { get; set; }
+    }
+
+    public interface IHaveHigh : IResourceInterface
+    {
+        Union<string, BaseFunction>? High { get; set; }
+    }
+
+    public interface IHaveLow : IResourceInterface
+    {
+        Union<string, BaseFunction>? Low { get; set; }
+    }
+
+    public interface IHaveDedicated : IResourceInterface
+    {
+        Union<string, BaseFunction>? Dedicated { get; set; }
+    }
+
+    public interface IHaveMongoDbUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? MongoDbUrl { get; set; }
+    }
+
+    public interface IHaveMachineLearningNotebookUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? MachineLearningNotebookUrl { get; set; }
+    }
+
+    public interface IHaveOrdsUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? OrdsUrl { get; set; }
+    }
+
+    public interface IHaveApexUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? ApexUrl { get; set; }
+    }
+
+    public interface IHaveGraphStudioUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? GraphStudioUrl { get; set; }
+    }
+
+    public interface IHaveSqlDevWebUrl : IResourceInterface
+    {
+        Union<string, BaseFunction>? SqlDevWebUrl { get; set; }
+    }
+
+    public interface IHaveTimeOfAutoRefreshStart : IResourceInterface
+    {
+        Union<string, BaseFunction>? TimeOfAutoRefreshStart { get; set; }
+    }
+
+    public interface IHaveRefreshableMode : IResourceInterface
+    {
+        Union<string, BaseFunction>? RefreshableMode { get; set; }
+    }
+
+    public interface IHaveAutoRefreshFrequencyInSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? AutoRefreshFrequencyInSeconds { get; set; }
+    }
+
+    public interface IHaveAutoRefreshPointLagInSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? AutoRefreshPointLagInSeconds { get; set; }
+    }
+
+    public interface IHaveRemoteDisasterRecoveryType : IResourceInterface
+    {
+        Union<string, BaseFunction>? RemoteDisasterRecoveryType { get; set; }
+    }
+
+    public interface IHaveLagTimeInSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? LagTimeInSeconds { get; set; }
+    }
+
+    public interface IHaveMaxIdleTimeInMinutes_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? MaxIdleTimeInMinutes { get; set; }
+    }
+
+    public interface IHaveIsSnapshotStandby_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? IsSnapshotStandby { get; set; }
+    }
+
+    public interface IHaveDisasterRecoveryType : IResourceInterface
+    {
+        Union<string, BaseFunction>? DisasterRecoveryType { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesAwsEncryptionKeyConfigurationAwsEncryptionKey : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.AwsEncryptionKeyConfiguration, BaseFunction>? AwsEncryptionKey { get; set; }
+    }
+
+    public interface IHaveRepeatCadence : IResourceInterface
+    {
+        Union<string, BaseFunction>? RepeatCadence { get; set; }
+    }
+
+    public interface IHaveTimeOfBackup : IResourceInterface
+    {
+        Union<string, BaseFunction>? TimeOfBackup { get; set; }
+    }
+
+    public interface IHaveUseLatestAvailableBackupTimestamp_Boolean : IResourceInterface
+    {
+        Union<bool, BaseFunction>? UseLatestAvailableBackupTimestamp { get; set; }
+    }
+
+    public interface IHavePoolSize_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? PoolSize { get; set; }
+    }
+
+    public interface IHaveAutonomousDatabaseBackupId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AutonomousDatabaseBackupId { get; set; }
+    }
+
+    public interface IHaveScheduledStopTime : IResourceInterface
+    {
+        Union<string, BaseFunction>? ScheduledStopTime { get; set; }
+    }
+
+    public interface IHaveScheduledStartTime : IResourceInterface
+    {
+        Union<string, BaseFunction>? ScheduledStartTime { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesRestoreFromBackupConfigurationRestoreFromBackup : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.RestoreFromBackupConfiguration, BaseFunction>? RestoreFromBackup { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCrossRegionDataGuardConfigurationCrossRegionDataGuard : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.CrossRegionDataGuardConfiguration, BaseFunction>? CrossRegionDataGuard { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCrossRegionDisasterRecoveryConfigurationCrossRegionDisasterRecovery : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.CrossRegionDisasterRecoveryConfiguration, BaseFunction>? CrossRegionDisasterRecovery { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesDatabaseCloneConfigurationDatabaseClone : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.DatabaseCloneConfiguration, BaseFunction>? DatabaseClone { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesPointInTimeRestoreConfigurationPointInTimeRestore : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.PointInTimeRestoreConfiguration, BaseFunction>? PointInTimeRestore { get; set; }
+    }
+
+    public interface IHaveODBAutonomousDatabaseTypesCloneToRefreshableConfigurationCloneToRefreshable : IResourceInterface
+    {
+        Union<Humidifier.ODB.AutonomousDatabaseTypes.CloneToRefreshableConfiguration, BaseFunction>? CloneToRefreshable { get; set; }
+    }
+
     public interface IHaveCustomActionTimeoutInMins_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? CustomActionTimeoutInMins { get; set; }
@@ -91869,6 +93809,96 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Oam.LinkTypes.LinkFilter, BaseFunction>? MetricConfiguration { get; set; }
     }
 
+    public interface IHaveStringListOfStorageAccountIds : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? StorageAccountIds { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesCustomerManagedCustomerManaged : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.CustomerManaged, BaseFunction>? CustomerManaged { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAwsManagedAwsManaged : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AwsManaged, BaseFunction>? AwsManaged { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureFlowLogsInfrastructureFlowLogs : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogsInfrastructure, BaseFunction>? FlowLogs { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureEventHubConfigurationEventHubs : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureEventHubConfiguration>, IReadOnlyList<Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureEventHubConfiguration, BaseFunction>>, BaseFunction>? EventHubs { get; set; }
+    }
+
+    public interface IHaveStringListOfResourceIds : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ResourceIds { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureSubscriptionScopeSubscriptions : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureSubscriptionScope, BaseFunction>? Subscriptions { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesTagFilterTagFilters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ObservabilityAdmin.ConnectorTypes.TagFilter>, IReadOnlyList<Union<Humidifier.ObservabilityAdmin.ConnectorTypes.TagFilter, BaseFunction>>, BaseFunction>? TagFilters { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureResourceIdScopeResources : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureResourceIdScope>, IReadOnlyList<Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureResourceIdScope, BaseFunction>>, BaseFunction>? Resources { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureScopeScope : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureScope, BaseFunction>? Scope { get; set; }
+    }
+
+    public interface IHaveStringListOfTelemetryTypes : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? TelemetryTypes { get; set; }
+    }
+
+    public interface IHaveStringListOfIds : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Ids { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureConnectorConfigurationAzure : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureConnectorConfiguration, BaseFunction>? Azure { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureFlowLogStorageAccountScopeStorageAccounts : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogStorageAccountScope>, IReadOnlyList<Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureFlowLogStorageAccountScope, BaseFunction>>, BaseFunction>? StorageAccounts { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestInfrastructureInfrastructure : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestInfrastructure, BaseFunction>? Infrastructure { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesTelemetryManifestSourceSource : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.TelemetryManifestSource, BaseFunction>? Source { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminConnectorTypesAzureInfrastructureAzure : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureInfrastructure, BaseFunction>? Azure { get; set; }
+    }
+
+    public interface IHaveListOfObservabilityAdminConnectorTypesAzureScopeItemAzure : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureScopeItem>, IReadOnlyList<Union<Humidifier.ObservabilityAdmin.ConnectorTypes.AzureScopeItem, BaseFunction>>, BaseFunction>? Azure { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesCentralizationRuleDestinationDestination : IResourceInterface
     {
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.CentralizationRuleDestination, BaseFunction>? Destination { get; set; }
@@ -91879,6 +93909,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.CentralizationRuleSource, BaseFunction>? Source { get; set; }
     }
 
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationProfilesConfigurationDestinationProfilesConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationProfilesConfiguration, BaseFunction>? DestinationProfilesConfiguration { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationLogsConfigurationDestinationLogsConfiguration : IResourceInterface
     {
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationLogsConfiguration, BaseFunction>? DestinationLogsConfiguration { get; set; }
@@ -91887,6 +93922,11 @@ namespace Humidifier.Interfaces
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesDestinationMetricsConfigurationDestinationMetricsConfiguration : IResourceInterface
     {
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.DestinationMetricsConfiguration, BaseFunction>? DestinationMetricsConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceProfilesConfigurationSourceProfilesConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.SourceProfilesConfiguration, BaseFunction>? SourceProfilesConfiguration { get; set; }
     }
 
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesSourceMetricsConfigurationSourceMetricsConfiguration : IResourceInterface
@@ -91914,6 +93954,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.TagPropagationConfiguration, BaseFunction>? TagPropagationConfiguration { get; set; }
     }
 
+    public interface IHaveLogGroupDeletionProtection : IResourceInterface
+    {
+        Union<string, BaseFunction>? LogGroupDeletionProtection { get; set; }
+    }
+
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesLogsBackupConfigurationBackupConfiguration : IResourceInterface
     {
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.LogsBackupConfiguration, BaseFunction>? BackupConfiguration { get; set; }
@@ -91922,6 +93967,11 @@ namespace Humidifier.Interfaces
     public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesMetricsBackupConfigurationBackupConfiguration : IResourceInterface
     {
         Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.MetricsBackupConfiguration, BaseFunction>? BackupConfiguration { get; set; }
+    }
+
+    public interface IHaveObservabilityAdminOrganizationCentralizationRuleTypesProfilesBackupConfigurationBackupConfiguration : IResourceInterface
+    {
+        Union<Humidifier.ObservabilityAdmin.OrganizationCentralizationRuleTypes.ProfilesBackupConfiguration, BaseFunction>? BackupConfiguration { get; set; }
     }
 
     public interface IHaveLogGroupNamePattern : IResourceInterface
@@ -91937,6 +93987,11 @@ namespace Humidifier.Interfaces
     public interface IHaveEncryptionConflictResolutionStrategy : IResourceInterface
     {
         Union<string, BaseFunction>? EncryptionConflictResolutionStrategy { get; set; }
+    }
+
+    public interface IHaveCentralizeWithDataProtection : IResourceInterface
+    {
+        Union<string, BaseFunction>? CentralizeWithDataProtection { get; set; }
     }
 
     public interface IHaveEncryptedLogGroupStrategy : IResourceInterface
@@ -91957,6 +94012,11 @@ namespace Humidifier.Interfaces
     public interface IHaveMetricsSelectionCriteria : IResourceInterface
     {
         Union<string, BaseFunction>? MetricsSelectionCriteria { get; set; }
+    }
+
+    public interface IHaveProfilesSelectionCriteria : IResourceInterface
+    {
+        Union<string, BaseFunction>? ProfilesSelectionCriteria { get; set; }
     }
 
     public interface IHaveTagConflictResolutionStrategy : IResourceInterface
@@ -93069,6 +95129,11 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PublicIpAddress { get; set; }
     }
 
+    public interface IHavePCSClusterTypesJobSubmitScriptSourceScriptSource : IResourceInterface
+    {
+        Union<Humidifier.PCS.ClusterTypes.JobSubmitScriptSource, BaseFunction>? ScriptSource { get; set; }
+    }
+
     public interface IHavePCSClusterTypesJwtKeyJwtKey : IResourceInterface
     {
         Union<Humidifier.PCS.ClusterTypes.JwtKey, BaseFunction>? JwtKey { get; set; }
@@ -93082,6 +95147,11 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfPCSClusterTypesSlurmdbdCustomSettingSlurmdbdCustomSettings : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.PCS.ClusterTypes.SlurmdbdCustomSetting>, IReadOnlyList<Union<Humidifier.PCS.ClusterTypes.SlurmdbdCustomSetting, BaseFunction>>, BaseFunction>? SlurmdbdCustomSettings { get; set; }
+    }
+
+    public interface IHaveListOfPCSClusterTypesJobSubmitPluginJobSubmitPlugins : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.PCS.ClusterTypes.JobSubmitPlugin>, IReadOnlyList<Union<Humidifier.PCS.ClusterTypes.JobSubmitPlugin, BaseFunction>>, BaseFunction>? JobSubmitPlugins { get; set; }
     }
 
     public interface IHaveListOfPCSClusterTypesCgroupCustomSettingCgroupCustomSettings : IResourceInterface
@@ -93107,6 +95177,21 @@ namespace Humidifier.Interfaces
     public interface IHavePCSClusterTypesSlurmRestSlurmRest : IResourceInterface
     {
         Union<Humidifier.PCS.ClusterTypes.SlurmRest, BaseFunction>? SlurmRest { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesDeepHealthCheckOnStartOnStart : IResourceInterface
+    {
+        Union<Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthCheckOnStart, BaseFunction>? OnStart { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesHealthMonitoringHealthMonitoring : IResourceInterface
+    {
+        Union<Humidifier.PCS.ComputeNodeGroupTypes.HealthMonitoring, BaseFunction>? HealthMonitoring { get; set; }
+    }
+
+    public interface IHavePCSComputeNodeGroupTypesDeepHealthChecksDeepHealthChecks : IResourceInterface
+    {
+        Union<Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthChecks, BaseFunction>? DeepHealthChecks { get; set; }
     }
 
     public interface IHaveScriptCachingPolicy : IResourceInterface
@@ -93142,16 +95227,6 @@ namespace Humidifier.Interfaces
     public interface IHaveListOfPCSComputeNodeGroupTypesNodeLifecycleScriptNodeReady : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.PCS.ComputeNodeGroupTypes.NodeLifecycleScript>, IReadOnlyList<Union<Humidifier.PCS.ComputeNodeGroupTypes.NodeLifecycleScript, BaseFunction>>, BaseFunction>? NodeReady { get; set; }
-    }
-
-    public interface IHaveChecksum : IResourceInterface
-    {
-        Union<string, BaseFunction>? Checksum { get; set; }
-    }
-
-    public interface IHaveS3VersionId : IResourceInterface
-    {
-        Union<string, BaseFunction>? S3VersionId { get; set; }
     }
 
     public interface IHaveGresCustomSettings_Json : IResourceInterface
@@ -107049,6 +109124,11 @@ namespace Humidifier.Interfaces
         Union<Humidifier.QuickSight.TopicV2Types.DataSetRelationEndpoint, BaseFunction>? Right { get; set; }
     }
 
+    public interface IHaveListOfRAMResourceShareTypesPermissionTemplateParameterPermissionTemplateParameters : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.RAM.ResourceShareTypes.PermissionTemplateParameter>, IReadOnlyList<Union<Humidifier.RAM.ResourceShareTypes.PermissionTemplateParameter, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
+    }
+
     public interface IHaveExclusiveAccountAccess_Boolean : IResourceInterface
     {
         Union<bool, BaseFunction>? ExclusiveAccountAccess { get; set; }
@@ -107152,6 +109232,26 @@ namespace Humidifier.Interfaces
     public interface IHaveTargetMember : IResourceInterface
     {
         Union<string, BaseFunction>? TargetMember { get; set; }
+    }
+
+    public interface IHaveReplicationLagMilliseconds_Long : IResourceInterface
+    {
+        Union<long, BaseFunction>? ReplicationLagMilliseconds { get; set; }
+    }
+
+    public interface IHaveTablesDropped_Long : IResourceInterface
+    {
+        Union<long, BaseFunction>? TablesDropped { get; set; }
+    }
+
+    public interface IHaveTablesReplicating_Long : IResourceInterface
+    {
+        Union<long, BaseFunction>? TablesReplicating { get; set; }
+    }
+
+    public interface IHaveTablesErrored_Long : IResourceInterface
+    {
+        Union<long, BaseFunction>? TablesErrored { get; set; }
     }
 
     public interface IHaveOptionVersion : IResourceInterface
@@ -107564,11 +109664,6 @@ namespace Humidifier.Interfaces
         Union<bool, BaseFunction>? EnabledAll { get; set; }
     }
 
-    public interface IHaveS3TableNamespace : IResourceInterface
-    {
-        Union<string, BaseFunction>? S3TableNamespace { get; set; }
-    }
-
     public interface IHaveStringDictionaryOfLastIngestionTimes : IResourceInterface
     {
         Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? LastIngestionTimes { get; set; }
@@ -107592,6 +109687,11 @@ namespace Humidifier.Interfaces
     public interface IHaveDestinationKmsKeyId : IResourceInterface
     {
         Union<string, BaseFunction>? DestinationKmsKeyId { get; set; }
+    }
+
+    public interface IHaveStringListOfSystemTables : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SystemTables { get; set; }
     }
 
     public interface IHaveListOfRedshiftServerlessWorkgroupTypesVpcEndpointVpcEndpoints : IResourceInterface
@@ -107822,6 +109922,61 @@ namespace Humidifier.Interfaces
     public interface IHaveTimeBetweenBackupsInMinutes_Integer : IResourceInterface
     {
         Union<int, BaseFunction>? TimeBetweenBackupsInMinutes { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeFindingSeverityFailureModeFindingSeverity : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeFindingSeverity, BaseFunction>? FailureModeFindingSeverity { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesPolicyAchievabilityPolicyAchievability : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.PolicyAchievability, BaseFunction>? PolicyAchievability { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeAssessmentRecencyFailureModeAssessmentRecency : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeAssessmentRecency, BaseFunction>? FailureModeAssessmentRecency { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeFindingResolutionRateFailureModeFindingResolutionRate : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeFindingResolutionRate, BaseFunction>? FailureModeFindingResolutionRate { get; set; }
+    }
+
+    public interface IHaveStalenessThresholdDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? StalenessThresholdDays { get; set; }
+    }
+
+    public interface IHaveResolutionTargetDays_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? ResolutionTargetDays { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesTestRunSuccessRateTestRunSuccessRate : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.TestRunSuccessRate, BaseFunction>? TestRunSuccessRate { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesResilienceTestingResilienceTesting : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.ResilienceTesting, BaseFunction>? ResilienceTesting { get; set; }
+    }
+
+    public interface IHaveResilienceHubV2ScoringConfigurationTypesFailureModeAssessmentFailureModeAssessment : IResourceInterface
+    {
+        Union<Humidifier.ResilienceHubV2.ScoringConfigurationTypes.FailureModeAssessment, BaseFunction>? FailureModeAssessment { get; set; }
+    }
+
+    public interface IHaveFair_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? Fair { get; set; }
+    }
+
+    public interface IHaveGood_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? Good { get; set; }
     }
 
     public interface IHaveSystemArn : IResourceInterface
@@ -108199,6 +110354,21 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Route53RecoveryReadiness.ResourceSetTypes.NLBResource, BaseFunction>? NLBResource { get; set; }
     }
 
+    public interface IHaveImportFromFirewallDomainListId : IResourceInterface
+    {
+        Union<string, BaseFunction>? ImportFromFirewallDomainListId { get; set; }
+    }
+
+    public interface IHaveAutoAllowlistFirewallDomainListId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AutoAllowlistFirewallDomainListId { get; set; }
+    }
+
+    public interface IHaveInitialDataTimeframeHours_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? InitialDataTimeframeHours { get; set; }
+    }
+
     public interface IHaveQtype : IResourceInterface
     {
         Union<string, BaseFunction>? Qtype { get; set; }
@@ -108239,9 +110409,19 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Route53Resolver.FirewallRuleGroupTypes.FirewallAdvancedContentCategoryConfig, BaseFunction>? FirewallAdvancedContentCategory { get; set; }
     }
 
+    public interface IHaveRoute53ResolverFirewallRuleGroupTypesAutoAllowlistConfigAutoAllowlist : IResourceInterface
+    {
+        Union<Humidifier.Route53Resolver.FirewallRuleGroupTypes.AutoAllowlistConfig, BaseFunction>? AutoAllowlist { get; set; }
+    }
+
     public interface IHavePartner : IResourceInterface
     {
         Union<string, BaseFunction>? Partner { get; set; }
+    }
+
+    public interface IHaveIpId : IResourceInterface
+    {
+        Union<string, BaseFunction>? IpId { get; set; }
     }
 
     public interface IHaveServerNameIndication : IResourceInterface
@@ -109384,24 +111564,19 @@ namespace Humidifier.Interfaces
         Union<int, BaseFunction>? MaxSnapshotAgeHours { get; set; }
     }
 
-    public interface IHaveTargetPrefix : IResourceInterface
-    {
-        Union<string, BaseFunction>? TargetPrefix { get; set; }
-    }
-
     public interface IHaveS3TablesTableBucketTypesTargetObjectKeyFormatTargetObjectKeyFormat : IResourceInterface
     {
         Union<Humidifier.S3Tables.TableBucketTypes.TargetObjectKeyFormat, BaseFunction>? TargetObjectKeyFormat { get; set; }
     }
 
-    public interface IHaveTargetBucket : IResourceInterface
-    {
-        Union<string, BaseFunction>? TargetBucket { get; set; }
-    }
-
     public interface IHaveListOfS3TablesTableBucketTypesReplicationRuleRules : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.S3Tables.TableBucketTypes.ReplicationRule>, IReadOnlyList<Union<Humidifier.S3Tables.TableBucketTypes.ReplicationRule, BaseFunction>>, BaseFunction>? Rules { get; set; }
+    }
+
+    public interface IHaveS3TablesTableBucketTypesReplicationMetricsMetrics : IResourceInterface
+    {
+        Union<Humidifier.S3Tables.TableBucketTypes.ReplicationMetrics, BaseFunction>? Metrics { get; set; }
     }
 
     public interface IHaveDestinationTableBucketARN : IResourceInterface
@@ -109437,6 +111612,16 @@ namespace Humidifier.Interfaces
     public interface IHaveMetadataKey : IResourceInterface
     {
         Union<string, BaseFunction>? MetadataKey { get; set; }
+    }
+
+    public interface IHaveS3VectorsVectorBucketTypesTargetObjectKeyFormatTargetObjectKeyFormat : IResourceInterface
+    {
+        Union<Humidifier.S3Vectors.VectorBucketTypes.TargetObjectKeyFormat, BaseFunction>? TargetObjectKeyFormat { get; set; }
+    }
+
+    public interface IHaveS3VectorsVectorBucketTypesPartitionedPrefixPartitionedPrefix : IResourceInterface
+    {
+        Union<Humidifier.S3Vectors.VectorBucketTypes.PartitionedPrefix, BaseFunction>? PartitionedPrefix { get; set; }
     }
 
     public interface IHaveSCNDataIntegrationFlowTypesDatasetSourceConfigurationDatasetSource : IResourceInterface
@@ -109529,9 +111714,29 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? ConditionThresholdEnabled { get; set; }
     }
 
+    public interface IHaveSESConfigurationSetTypesListManagementOptionsListManagementOptions : IResourceInterface
+    {
+        Union<Humidifier.SES.ConfigurationSetTypes.ListManagementOptions, BaseFunction>? ListManagementOptions { get; set; }
+    }
+
     public interface IHaveMaxDeliverySeconds_Double : IResourceInterface
     {
         Union<double, BaseFunction>? MaxDeliverySeconds { get; set; }
+    }
+
+    public interface IHaveReplyToDisplayName : IResourceInterface
+    {
+        Union<string, BaseFunction>? ReplyToDisplayName { get; set; }
+    }
+
+    public interface IHaveReplyToLocalPartPrefix : IResourceInterface
+    {
+        Union<string, BaseFunction>? ReplyToLocalPartPrefix { get; set; }
+    }
+
+    public interface IHaveReplyRuleSetArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? ReplyRuleSetArn { get; set; }
     }
 
     public interface IHaveConfidenceVerdictThreshold : IResourceInterface
@@ -109547,6 +111752,11 @@ namespace Humidifier.Interfaces
     public interface IHaveHttpsPolicy : IResourceInterface
     {
         Union<string, BaseFunction>? HttpsPolicy { get; set; }
+    }
+
+    public interface IHaveSESConfigurationSetTypesMessageThreadingMessageThreading : IResourceInterface
+    {
+        Union<Humidifier.SES.ConfigurationSetTypes.MessageThreading, BaseFunction>? MessageThreading { get; set; }
     }
 
     public interface IHaveSESConfigurationSetTypesConditionThresholdConditionThreshold : IResourceInterface
@@ -109597,6 +111807,11 @@ namespace Humidifier.Interfaces
     public interface IHaveTopicARN : IResourceInterface
     {
         Union<string, BaseFunction>? TopicARN { get; set; }
+    }
+
+    public interface IHaveSubscriptionManagement : IResourceInterface
+    {
+        Union<string, BaseFunction>? SubscriptionManagement { get; set; }
     }
 
     public interface IHaveDefaultSubscriptionStatus : IResourceInterface
@@ -109679,6 +111894,21 @@ namespace Humidifier.Interfaces
         Union<object, BaseFunction>? NoAuthentication { get; set; }
     }
 
+    public interface IHaveHarnessQualifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? HarnessQualifier { get; set; }
+    }
+
+    public interface IHaveAgentHarnessArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? AgentHarnessArn { get; set; }
+    }
+
+    public interface IHaveRuntimeQualifier : IResourceInterface
+    {
+        Union<string, BaseFunction>? RuntimeQualifier { get; set; }
+    }
+
     public interface IHaveTargetArchive : IResourceInterface
     {
         Union<string, BaseFunction>? TargetArchive { get; set; }
@@ -109692,11 +111922,6 @@ namespace Humidifier.Interfaces
     public interface IHaveMailboxArn : IResourceInterface
     {
         Union<string, BaseFunction>? MailboxArn { get; set; }
-    }
-
-    public interface IHaveRetryTimeMinutes_Integer : IResourceInterface
-    {
-        Union<int, BaseFunction>? RetryTimeMinutes { get; set; }
     }
 
     public interface IHaveRelay : IResourceInterface
@@ -109714,6 +111939,26 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ReplaceWith { get; set; }
     }
 
+    public interface IHaveSESMailManagerRuleSetTypesReplyEngineEngine : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.ReplyEngine, BaseFunction>? Engine { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesLambdaReplyEngineLambda : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.LambdaReplyEngine, BaseFunction>? Lambda { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAgentCoreHarnessReplyEngineAgentCoreHarness : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.AgentCoreHarnessReplyEngine, BaseFunction>? AgentCoreHarness { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAgentCoreRuntimeReplyEngineAgentCoreRuntime : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.AgentCoreRuntimeReplyEngine, BaseFunction>? AgentCoreRuntime { get; set; }
+    }
+
     public interface IHaveListOfSESMailManagerRuleSetTypesRuleActionActions : IResourceInterface
     {
         Union<IReadOnlyList<Humidifier.SES.MailManagerRuleSetTypes.RuleAction>, IReadOnlyList<Union<Humidifier.SES.MailManagerRuleSetTypes.RuleAction, BaseFunction>>, BaseFunction>? Actions { get; set; }
@@ -109729,19 +111974,9 @@ namespace Humidifier.Interfaces
         Union<IReadOnlyList<Humidifier.SES.MailManagerRuleSetTypes.RuleCondition>, IReadOnlyList<Union<Humidifier.SES.MailManagerRuleSetTypes.RuleCondition, BaseFunction>>, BaseFunction>? Unless { get; set; }
     }
 
-    public interface IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader : IResourceInterface
-    {
-        Union<Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction, BaseFunction>? AddHeader { get; set; }
-    }
-
     public interface IHaveSESMailManagerRuleSetTypesRelayActionRelay : IResourceInterface
     {
         Union<Humidifier.SES.MailManagerRuleSetTypes.RelayAction, BaseFunction>? Relay { get; set; }
-    }
-
-    public interface IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox : IResourceInterface
-    {
-        Union<Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction, BaseFunction>? DeliverToMailbox { get; set; }
     }
 
     public interface IHaveSESMailManagerRuleSetTypesArchiveActionArchive : IResourceInterface
@@ -109759,16 +111994,6 @@ namespace Humidifier.Interfaces
         Union<Humidifier.SES.MailManagerRuleSetTypes.S3Action, BaseFunction>? WriteToS3 { get; set; }
     }
 
-    public interface IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns : IResourceInterface
-    {
-        Union<Humidifier.SES.MailManagerRuleSetTypes.SnsAction, BaseFunction>? PublishToSns { get; set; }
-    }
-
-    public interface IHaveSESMailManagerRuleSetTypesBounceActionBounce : IResourceInterface
-    {
-        Union<Humidifier.SES.MailManagerRuleSetTypes.BounceAction, BaseFunction>? Bounce { get; set; }
-    }
-
     public interface IHaveSESMailManagerRuleSetTypesDeliverToQBusinessActionDeliverToQBusiness : IResourceInterface
     {
         Union<Humidifier.SES.MailManagerRuleSetTypes.DeliverToQBusinessAction, BaseFunction>? DeliverToQBusiness { get; set; }
@@ -109782,6 +112007,31 @@ namespace Humidifier.Interfaces
     public interface IHaveSESMailManagerRuleSetTypesSendActionSend : IResourceInterface
     {
         Union<Humidifier.SES.MailManagerRuleSetTypes.SendAction, BaseFunction>? Send { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesAddHeaderActionAddHeader : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.AddHeaderAction, BaseFunction>? AddHeader { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesDeliverToMailboxActionDeliverToMailbox : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.DeliverToMailboxAction, BaseFunction>? DeliverToMailbox { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesSnsActionPublishToSns : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.SnsAction, BaseFunction>? PublishToSns { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesReplyActionReply : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.ReplyAction, BaseFunction>? Reply { get; set; }
+    }
+
+    public interface IHaveSESMailManagerRuleSetTypesBounceActionBounce : IResourceInterface
+    {
+        Union<Humidifier.SES.MailManagerRuleSetTypes.BounceAction, BaseFunction>? Bounce { get; set; }
     }
 
     public interface IHaveSESMailManagerRuleSetTypesInvokeLambdaActionInvokeLambda : IResourceInterface
@@ -110844,6 +113094,16 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? PatchingStrategy { get; set; }
     }
 
+    public interface IHaveIdleWaitWindowInSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? IdleWaitWindowInSeconds { get; set; }
+    }
+
+    public interface IHaveSageMakerClusterTypesDrainPolicyDrainPolicy : IResourceInterface
+    {
+        Union<Humidifier.SageMaker.ClusterTypes.DrainPolicy, BaseFunction>? DrainPolicy { get; set; }
+    }
+
     public interface IHaveSageMakerClusterTypesPatchSchedulePatchSchedule : IResourceInterface
     {
         Union<Humidifier.SageMaker.ClusterTypes.PatchSchedule, BaseFunction>? PatchSchedule { get; set; }
@@ -110977,6 +113237,16 @@ namespace Humidifier.Interfaces
     public interface IHaveSageMakerClusterTypesRollingUpdatePolicyRollingUpdatePolicy : IResourceInterface
     {
         Union<Humidifier.SageMaker.ClusterTypes.RollingUpdatePolicy, BaseFunction>? RollingUpdatePolicy { get; set; }
+    }
+
+    public interface IHaveOnDrainTimeout : IResourceInterface
+    {
+        Union<string, BaseFunction>? OnDrainTimeout { get; set; }
+    }
+
+    public interface IHaveDrainTimeoutInSeconds_Integer : IResourceInterface
+    {
+        Union<int, BaseFunction>? DrainTimeoutInSeconds { get; set; }
     }
 
     public interface IHaveSageMakerClusterTypesClusterOrchestratorSlurmConfigSlurm : IResourceInterface
@@ -112849,11 +115119,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? DataAnalysisEndTime { get; set; }
     }
 
-    public interface IHaveSageMakerMonitoringScheduleAlertTypesModelDashboardIndicatorActionModelDashboardIndicator : IResourceInterface
-    {
-        Union<Humidifier.SageMaker.MonitoringScheduleAlertTypes.ModelDashboardIndicatorAction, BaseFunction>? ModelDashboardIndicator { get; set; }
-    }
-
     public interface IHaveMinimumInstanceMetadataServiceVersion : IResourceInterface
     {
         Union<string, BaseFunction>? MinimumInstanceMetadataServiceVersion { get; set; }
@@ -113384,11 +115649,6 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? UserPool { get; set; }
     }
 
-    public interface IHaveJwksUri : IResourceInterface
-    {
-        Union<string, BaseFunction>? JwksUri { get; set; }
-    }
-
     public interface IHaveLogoutEndpoint : IResourceInterface
     {
         Union<string, BaseFunction>? LogoutEndpoint { get; set; }
@@ -113524,19 +115784,9 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? MasterSecretArn { get; set; }
     }
 
-    public interface IHaveRotationLambdaName : IResourceInterface
-    {
-        Union<string, BaseFunction>? RotationLambdaName { get; set; }
-    }
-
     public interface IHaveRotationType : IResourceInterface
     {
         Union<string, BaseFunction>? RotationType { get; set; }
-    }
-
-    public interface IHaveVpcSecurityGroupIds : IResourceInterface
-    {
-        Union<string, BaseFunction>? VpcSecurityGroupIds { get; set; }
     }
 
     public interface IHaveMasterSecretKmsKeyArn : IResourceInterface
@@ -113549,14 +115799,29 @@ namespace Humidifier.Interfaces
         Union<string, BaseFunction>? SuperuserSecretArn { get; set; }
     }
 
-    public interface IHaveSuperuserSecretKmsKeyArn : IResourceInterface
-    {
-        Union<string, BaseFunction>? SuperuserSecretKmsKeyArn { get; set; }
-    }
-
     public interface IHaveVpcSubnetIds : IResourceInterface
     {
         Union<string, BaseFunction>? VpcSubnetIds { get; set; }
+    }
+
+    public interface IHaveRotationLambdaName : IResourceInterface
+    {
+        Union<string, BaseFunction>? RotationLambdaName { get; set; }
+    }
+
+    public interface IHaveVpcSecurityGroupIds : IResourceInterface
+    {
+        Union<string, BaseFunction>? VpcSecurityGroupIds { get; set; }
+    }
+
+    public interface IHavePermissionsBoundaryArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? PermissionsBoundaryArn { get; set; }
+    }
+
+    public interface IHaveSuperuserSecretKmsKeyArn : IResourceInterface
+    {
+        Union<string, BaseFunction>? SuperuserSecretKmsKeyArn { get; set; }
     }
 
     public interface IHaveAutomaticallyAfterDays_Integer : IResourceInterface
@@ -115289,9 +117554,24 @@ namespace Humidifier.Interfaces
         Union<Humidifier.Timestream.InfluxDBBackupTypes.S3Configuration, BaseFunction>? S3Configuration { get; set; }
     }
 
+    public interface IHaveTimestreamInfluxDBClusterTypesInfluxDBv3EnterpriseDeploymentConfigurationInfluxDBv3Enterprise : IResourceInterface
+    {
+        Union<Humidifier.Timestream.InfluxDBClusterTypes.InfluxDBv3EnterpriseDeploymentConfiguration, BaseFunction>? InfluxDBv3Enterprise { get; set; }
+    }
+
+    public interface IHaveListOfTimestreamInfluxDBClusterTypesNodeGroupNodeGroups : IResourceInterface
+    {
+        Union<IReadOnlyList<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup>, IReadOnlyList<Union<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup, BaseFunction>>, BaseFunction>? NodeGroups { get; set; }
+    }
+
     public interface IHaveTimestreamInfluxDBClusterTypesS3ConfigurationS3Configuration : IResourceInterface
     {
         Union<Humidifier.Timestream.InfluxDBClusterTypes.S3Configuration, BaseFunction>? S3Configuration { get; set; }
+    }
+
+    public interface IHaveStringListOfInstanceModes : IResourceInterface
+    {
+        Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? InstanceModes { get; set; }
     }
 
     public interface IHaveTimestreamInfluxDBInstanceTypesS3ConfigurationS3Configuration : IResourceInterface
@@ -117137,6 +119417,11 @@ namespace Humidifier.Interfaces
     public interface IHaveWisdomAIAgentTypesAssociationConfigurationDataAssociationConfigurationData : IResourceInterface
     {
         Union<Humidifier.Wisdom.AIAgentTypes.AssociationConfigurationData, BaseFunction>? AssociationConfigurationData { get; set; }
+    }
+
+    public interface IHaveAssociationId : IResourceInterface
+    {
+        Union<string, BaseFunction>? AssociationId { get; set; }
     }
 
     public interface IHaveWisdomAIAgentTypesKnowledgeBaseAssociationConfigurationDataKnowledgeBaseAssociationConfigurationData : IResourceInterface

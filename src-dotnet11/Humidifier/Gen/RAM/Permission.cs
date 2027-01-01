@@ -1,8 +1,9 @@
 namespace Humidifier.RAM
 {
     using global::System.Collections.Generic;
+    using PermissionTypes;
 
-    public class Permission : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveResourceType, IHavePolicyTemplate_Json, IHaveName
+    public class Permission : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStatus, IHaveResourceType, IHaveListOfRAMPermissionTypesPermissionTemplateParameterDeclarationPermissionTemplateParameters, IHavePolicyTemplate_Json, IHaveName
     {
         public class Attributes
         {
@@ -13,6 +14,14 @@ namespace Humidifier.RAM
         }
 
         public override string AWSTypeName { get => AWS.RAM.Permission; }
+        /// <summary>
+        /// Status
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permission.html#cfn-ram-permission-status
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? Status { get; set; }
 
         /// <summary>
         /// ResourceType
@@ -23,6 +32,15 @@ namespace Humidifier.RAM
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? ResourceType { get; set; }
+        /// <summary>
+        /// PermissionTemplateParameters
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permission.html#cfn-ram-permission-permissiontemplateparameters
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: List
+        /// ItemType: PermissionTemplateParameterDeclaration
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration>, IReadOnlyList<Union<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration, BaseFunction>>, BaseFunction>? PermissionTemplateParameters { get; set; }
 
         /// <summary>
         /// PolicyTemplate
@@ -43,5 +61,36 @@ namespace Humidifier.RAM
         /// </summary>
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
+    }
+
+    namespace PermissionTypes
+    {
+        public class PermissionTemplateParameterDeclaration : Humidifier.Base.BaseSubResource, IHaveType, IHaveDescription, IHaveName
+        {
+            /// <summary>
+            /// Type
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-type
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Type { get; set; }
+            /// <summary>
+            /// Description
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-description
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Description { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-name
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
+        }
     }
 }

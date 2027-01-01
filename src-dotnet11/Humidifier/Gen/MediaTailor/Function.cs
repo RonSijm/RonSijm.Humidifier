@@ -3,7 +3,7 @@ namespace Humidifier.MediaTailor
     using global::System.Collections.Generic;
     using FunctionTypes;
 
-    public class Function : Humidifier.Base.BaseResource, IHaveTags, IHaveFunctionId, IHaveMediaTailorFunctionTypesAwsServiceRequestConfigurationAwsServiceRequestConfiguration, IHaveMediaTailorFunctionTypesConcurrentExecutorConfigurationConcurrentExecutorConfiguration, IHaveDescription, IHaveFunctionType, IHaveMediaTailorFunctionTypesSequentialExecutorConfigurationSequentialExecutorConfiguration, IHaveMediaTailorFunctionTypesVastRequestConfigurationVastRequestConfiguration, IHaveMediaTailorFunctionTypesHttpRequestConfigurationHttpRequestConfiguration, IHaveMediaTailorFunctionTypesCustomOutputConfigurationCustomOutputConfiguration
+    public class Function : Humidifier.Base.BaseResource, IHaveTags, IHaveFunctionId, IHaveMediaTailorFunctionTypesAwsServiceRequestConfigurationAwsServiceRequestConfiguration, IHaveMediaTailorFunctionTypesConcurrentExecutorConfigurationConcurrentExecutorConfiguration, IHaveDescription, IHaveFunctionType, IHaveMediaTailorFunctionTypesSequentialExecutorConfigurationSequentialExecutorConfiguration, IHaveMediaTailorFunctionTypesHlsTagProcessorConfigurationHlsTagProcessorConfiguration, IHaveMediaTailorFunctionTypesDashNodeProcessorConfigurationDashNodeProcessorConfiguration, IHaveMediaTailorFunctionTypesVastRequestConfigurationVastRequestConfiguration, IHaveMediaTailorFunctionTypesHttpRequestConfigurationHttpRequestConfiguration, IHaveMediaTailorFunctionTypesCustomOutputConfigurationCustomOutputConfiguration
     {
         public class Attributes
         {
@@ -63,6 +63,22 @@ namespace Humidifier.MediaTailor
         /// Type: SequentialExecutorConfiguration
         /// </summary>
         public Union<Humidifier.MediaTailor.FunctionTypes.SequentialExecutorConfiguration, BaseFunction>? SequentialExecutorConfiguration { get; set; }
+        /// <summary>
+        /// HlsTagProcessorConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-hlstagprocessorconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: HlsTagProcessorConfiguration
+        /// </summary>
+        public Union<Humidifier.MediaTailor.FunctionTypes.HlsTagProcessorConfiguration, BaseFunction>? HlsTagProcessorConfiguration { get; set; }
+        /// <summary>
+        /// DashNodeProcessorConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-dashnodeprocessorconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DashNodeProcessorConfiguration
+        /// </summary>
+        public Union<Humidifier.MediaTailor.FunctionTypes.DashNodeProcessorConfiguration, BaseFunction>? DashNodeProcessorConfiguration { get; set; }
         /// <summary>
         /// VastRequestConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mediatailor-function.html#cfn-mediatailor-function-vastrequestconfiguration
@@ -253,6 +269,44 @@ namespace Humidifier.MediaTailor
             public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Output { get; set; }
         }
 
+        public class DashNodeProcessorConfiguration : Humidifier.Base.BaseSubResource, IHaveRuntime, IHaveRunCondition, IHaveStringDictionaryOfOutput, IHaveStringListOfNodeFilter
+        {
+            /// <summary>
+            /// Runtime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-runtime
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Runtime { get; set; }
+            /// <summary>
+            /// RunCondition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-runcondition
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RunCondition { get; set; }
+            /// <summary>
+            /// Output
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-output
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: Map
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Output { get; set; }
+            /// <summary>
+            /// NodeFilter
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-dashnodeprocessorconfiguration.html#cfn-mediatailor-function-dashnodeprocessorconfiguration-nodefilter
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? NodeFilter { get; set; }
+        }
+
         public class FunctionRef : Humidifier.Base.BaseSubResource, IHaveFunctionId, IHaveRunCondition, IHaveAlias
         {
             /// <summary>
@@ -279,6 +333,44 @@ namespace Humidifier.MediaTailor
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Alias { get; set; }
+        }
+
+        public class HlsTagProcessorConfiguration : Humidifier.Base.BaseSubResource, IHaveRuntime, IHaveRunCondition, IHaveStringDictionaryOfOutput, IHaveStringListOfTagFilter
+        {
+            /// <summary>
+            /// Runtime
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-runtime
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Runtime { get; set; }
+            /// <summary>
+            /// RunCondition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-runcondition
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RunCondition { get; set; }
+            /// <summary>
+            /// Output
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-output
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: Map
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Output { get; set; }
+            /// <summary>
+            /// TagFilter
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-function-hlstagprocessorconfiguration.html#cfn-mediatailor-function-hlstagprocessorconfiguration-tagfilter
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? TagFilter { get; set; }
         }
 
         public class HttpRequestCacheConfiguration : Humidifier.Base.BaseSubResource, IHaveTtlMinimumSeconds_Integer, IHaveTtlMaximumSeconds_Integer, IHaveKey

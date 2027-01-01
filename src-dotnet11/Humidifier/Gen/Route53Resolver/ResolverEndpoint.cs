@@ -3,7 +3,7 @@ namespace Humidifier.Route53Resolver
     using global::System.Collections.Generic;
     using ResolverEndpointTypes;
 
-    public class ResolverEndpoint : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStringListOfProtocols, IHaveOutpostArn, IHaveResolverEndpointType, IHaveDirection, IHaveStringListOfSecurityGroupIds, IHaveName, IHaveListOfRoute53ResolverResolverEndpointTypesIpAddressRequestIpAddresses, IHaveTargetNameServerMetricsEnabled_Boolean, IHaveRniEnhancedMetricsEnabled_Boolean, IHaveIpv6InternetAccessEnabled_Boolean, IHavePreferredInstanceType, IHaveDns64Enabled_Boolean
+    public class ResolverEndpoint : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStringListOfProtocols, IHaveListOfRoute53ResolverResolverEndpointTypesUpdateIpAddressUpdateIpAddresses, IHaveOutpostArn, IHaveResolverEndpointType, IHaveDirection, IHaveStringListOfSecurityGroupIds, IHaveName, IHaveListOfRoute53ResolverResolverEndpointTypesIpAddressRequestIpAddresses, IHaveTargetNameServerMetricsEnabled_Boolean, IHaveRniEnhancedMetricsEnabled_Boolean, IHaveIpv6InternetAccessEnabled_Boolean, IHavePreferredInstanceType, IHaveDns64Enabled_Boolean
     {
         public class Attributes
         {
@@ -25,6 +25,15 @@ namespace Humidifier.Route53Resolver
         /// PrimitiveItemType: String
         /// </summary>
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? Protocols { get; set; }
+        /// <summary>
+        /// UpdateIpAddresses
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53resolver-resolverendpoint.html#cfn-route53resolver-resolverendpoint-updateipaddresses
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: UpdateIpAddress
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress>, IReadOnlyList<Union<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress, BaseFunction>>, BaseFunction>? UpdateIpAddresses { get; set; }
         /// <summary>
         /// OutpostArn
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53resolver-resolverendpoint.html#cfn-route53resolver-resolverendpoint-outpostarn
@@ -153,6 +162,26 @@ namespace Humidifier.Route53Resolver
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? SubnetId { get; set; }
+        }
+
+        public class UpdateIpAddress : Humidifier.Base.BaseSubResource, IHaveIpId, IHaveIpv6
+        {
+            /// <summary>
+            /// IpId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-resolverendpoint-updateipaddress.html#cfn-route53resolver-resolverendpoint-updateipaddress-ipid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? IpId { get; set; }
+            /// <summary>
+            /// Ipv6
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-resolverendpoint-updateipaddress.html#cfn-route53resolver-resolverendpoint-updateipaddress-ipv6
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Ipv6 { get; set; }
         }
     }
 }

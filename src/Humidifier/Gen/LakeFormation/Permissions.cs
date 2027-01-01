@@ -5,6 +5,11 @@ namespace Humidifier.LakeFormation
 
     public class Permissions : Humidifier.Base.BaseResource, IHavePermissionsWithGrantOption
     {
+        public class Attributes
+        {
+            public static string Id =  "Id" ;
+        }
+
         public override string AWSTypeName { get => AWS.LakeFormation.Permissions; }
 
         /// <summary>
@@ -54,7 +59,7 @@ namespace Humidifier.LakeFormation
             /// ExcludedColumnNames
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-columnwildcard.html#cfn-lakeformation-permissions-columnwildcard-excludedcolumnnames
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: List
             /// PrimitiveItemType: String
             /// </summary>
@@ -67,7 +72,7 @@ namespace Humidifier.LakeFormation
             /// DataLakePrincipalIdentifier
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-datalakeprincipal.html#cfn-lakeformation-permissions-datalakeprincipal-datalakeprincipalidentifier
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic DataLakePrincipalIdentifier { get; set; }
@@ -79,7 +84,7 @@ namespace Humidifier.LakeFormation
             /// S3Resource
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-datalocationresource.html#cfn-lakeformation-permissions-datalocationresource-s3resource
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic S3Resource { get; set; }
@@ -87,7 +92,7 @@ namespace Humidifier.LakeFormation
             /// CatalogId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-datalocationresource.html#cfn-lakeformation-permissions-datalocationresource-catalogid
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic CatalogId { get; set; }
@@ -99,7 +104,7 @@ namespace Humidifier.LakeFormation
             /// CatalogId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-databaseresource.html#cfn-lakeformation-permissions-databaseresource-catalogid
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic CatalogId { get; set; }
@@ -107,7 +112,7 @@ namespace Humidifier.LakeFormation
             /// Name
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-databaseresource.html#cfn-lakeformation-permissions-databaseresource-name
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic Name { get; set; }
@@ -119,7 +124,7 @@ namespace Humidifier.LakeFormation
             /// TableResource
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-resource.html#cfn-lakeformation-permissions-resource-tableresource
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: TableResource
             /// </summary>
             public Humidifier.LakeFormation.PermissionsTypes.TableResource TableResource { get; set; }
@@ -127,7 +132,7 @@ namespace Humidifier.LakeFormation
             /// DatabaseResource
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-resource.html#cfn-lakeformation-permissions-resource-databaseresource
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: DatabaseResource
             /// </summary>
             public Humidifier.LakeFormation.PermissionsTypes.DatabaseResource DatabaseResource { get; set; }
@@ -135,7 +140,7 @@ namespace Humidifier.LakeFormation
             /// DataLocationResource
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-resource.html#cfn-lakeformation-permissions-resource-datalocationresource
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: DataLocationResource
             /// </summary>
             public Humidifier.LakeFormation.PermissionsTypes.DataLocationResource DataLocationResource { get; set; }
@@ -143,19 +148,19 @@ namespace Humidifier.LakeFormation
             /// TableWithColumnsResource
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-resource.html#cfn-lakeformation-permissions-resource-tablewithcolumnsresource
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: TableWithColumnsResource
             /// </summary>
             public Humidifier.LakeFormation.PermissionsTypes.TableWithColumnsResource TableWithColumnsResource { get; set; }
         }
 
-        public class TableResource : Humidifier.Base.BaseSubResource, IHaveName, IHaveDatabaseName, IHaveCatalogId
+        public class TableResource : Humidifier.Base.BaseSubResource, IHaveName, IHaveDatabaseName, IHaveCatalogId, IHaveTableWildcard
         {
             /// <summary>
             /// DatabaseName
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tableresource.html#cfn-lakeformation-permissions-tableresource-databasename
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic DatabaseName { get; set; }
@@ -163,7 +168,7 @@ namespace Humidifier.LakeFormation
             /// CatalogId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tableresource.html#cfn-lakeformation-permissions-tableresource-catalogid
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic CatalogId { get; set; }
@@ -171,22 +176,18 @@ namespace Humidifier.LakeFormation
             /// TableWildcard
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tableresource.html#cfn-lakeformation-permissions-tableresource-tablewildcard
             /// Required: False
-            /// UpdateType: Mutable
-            /// Type: TableWildcard
+            /// UpdateType: Immutable
+            /// PrimitiveType: Json
             /// </summary>
-            public Humidifier.LakeFormation.PermissionsTypes.TableWildcard TableWildcard { get; set; }
+            public dynamic TableWildcard { get; set; }
             /// <summary>
             /// Name
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tableresource.html#cfn-lakeformation-permissions-tableresource-name
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic Name { get; set; }
-        }
-
-        public class TableWildcard : Humidifier.Base.BaseSubResource
-        {
         }
 
         public class TableWithColumnsResource : Humidifier.Base.BaseSubResource, IHaveName, IHaveDatabaseName, IHaveCatalogId, IHaveColumnNames
@@ -195,7 +196,7 @@ namespace Humidifier.LakeFormation
             /// ColumnNames
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tablewithcolumnsresource.html#cfn-lakeformation-permissions-tablewithcolumnsresource-columnnames
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: List
             /// PrimitiveItemType: String
             /// </summary>
@@ -204,7 +205,7 @@ namespace Humidifier.LakeFormation
             /// DatabaseName
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tablewithcolumnsresource.html#cfn-lakeformation-permissions-tablewithcolumnsresource-databasename
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic DatabaseName { get; set; }
@@ -212,7 +213,7 @@ namespace Humidifier.LakeFormation
             /// CatalogId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tablewithcolumnsresource.html#cfn-lakeformation-permissions-tablewithcolumnsresource-catalogid
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic CatalogId { get; set; }
@@ -220,7 +221,7 @@ namespace Humidifier.LakeFormation
             /// Name
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tablewithcolumnsresource.html#cfn-lakeformation-permissions-tablewithcolumnsresource-name
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// PrimitiveType: String
             /// </summary>
             public dynamic Name { get; set; }
@@ -228,7 +229,7 @@ namespace Humidifier.LakeFormation
             /// ColumnWildcard
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lakeformation-permissions-tablewithcolumnsresource.html#cfn-lakeformation-permissions-tablewithcolumnsresource-columnwildcard
             /// Required: False
-            /// UpdateType: Mutable
+            /// UpdateType: Immutable
             /// Type: ColumnWildcard
             /// </summary>
             public Humidifier.LakeFormation.PermissionsTypes.ColumnWildcard ColumnWildcard { get; set; }

@@ -28,7 +28,7 @@ namespace Humidifier.DataZone
         /// ProjectProfileId
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-datazone-project.html#cfn-datazone-project-projectprofileid
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Conditional
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? ProjectProfileId { get; set; }
@@ -115,7 +115,7 @@ namespace Humidifier.DataZone
 
     namespace ProjectTypes
     {
-        public class EnvironmentConfigurationUserParameter : Humidifier.Base.BaseSubResource, IHaveEnvironmentId, IHaveListOfDataZoneProjectTypesEnvironmentParameterEnvironmentParameters, IHaveEnvironmentConfigurationName
+        public class EnvironmentConfigurationUserParameter : Humidifier.Base.BaseSubResource, IHaveEnvironmentId, IHaveListOfDataZoneProjectTypesEnvironmentParameterEnvironmentParameters, IHaveEnvironmentConfigurationName, IHaveEnvironmentBlueprintId, IHaveDataZoneProjectTypesEnvironmentResolvedAccountEnvironmentResolvedAccount
         {
             /// <summary>
             /// EnvironmentId
@@ -142,6 +142,22 @@ namespace Humidifier.DataZone
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? EnvironmentConfigurationName { get; set; }
+            /// <summary>
+            /// EnvironmentBlueprintId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-environmentconfigurationuserparameter.html#cfn-datazone-project-environmentconfigurationuserparameter-environmentblueprintid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? EnvironmentBlueprintId { get; set; }
+            /// <summary>
+            /// EnvironmentResolvedAccount
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-environmentconfigurationuserparameter.html#cfn-datazone-project-environmentconfigurationuserparameter-environmentresolvedaccount
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: EnvironmentResolvedAccount
+            /// </summary>
+            public Union<Humidifier.DataZone.ProjectTypes.EnvironmentResolvedAccount, BaseFunction>? EnvironmentResolvedAccount { get; set; }
         }
 
         public class EnvironmentParameter : Humidifier.Base.BaseSubResource, IHaveValue, IHaveName
@@ -164,6 +180,34 @@ namespace Humidifier.DataZone
             public Union<string, BaseFunction>? Name { get; set; }
         }
 
+        public class EnvironmentResolvedAccount : Humidifier.Base.BaseSubResource, IHaveRegionName, IHaveAwsAccountId, IHaveSourceAccountPoolId
+        {
+            /// <summary>
+            /// RegionName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-environmentresolvedaccount.html#cfn-datazone-project-environmentresolvedaccount-regionname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RegionName { get; set; }
+            /// <summary>
+            /// AwsAccountId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-environmentresolvedaccount.html#cfn-datazone-project-environmentresolvedaccount-awsaccountid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AwsAccountId { get; set; }
+            /// <summary>
+            /// SourceAccountPoolId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-environmentresolvedaccount.html#cfn-datazone-project-environmentresolvedaccount-sourceaccountpoolid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SourceAccountPoolId { get; set; }
+        }
+
         public class Member : Humidifier.Base.BaseSubResource, IHaveUserIdentifier, IHaveGroupIdentifier
         {
             /// <summary>
@@ -184,7 +228,7 @@ namespace Humidifier.DataZone
             public Union<string, BaseFunction>? GroupIdentifier { get; set; }
         }
 
-        public class ProjectMembershipAssignment : Humidifier.Base.BaseSubResource, IHaveDesignation, IHaveDataZoneProjectTypesMemberMember
+        public class ProjectMembershipAssignment : Humidifier.Base.BaseSubResource, IHaveDesignation, IHaveUserCreatedDesignationId, IHaveDataZoneProjectTypesMemberMember
         {
             /// <summary>
             /// Designation
@@ -194,6 +238,14 @@ namespace Humidifier.DataZone
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Designation { get; set; }
+            /// <summary>
+            /// UserCreatedDesignationId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-projectmembershipassignment.html#cfn-datazone-project-projectmembershipassignment-usercreateddesignationid
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? UserCreatedDesignationId { get; set; }
             /// <summary>
             /// Member
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-project-projectmembershipassignment.html#cfn-datazone-project-projectmembershipassignment-member

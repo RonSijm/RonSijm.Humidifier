@@ -76,7 +76,7 @@ namespace Humidifier.IAM
 
     namespace UserTypes
     {
-        public class LoginProfile : Humidifier.Base.BaseSubResource, IHavePasswordResetRequired_Boolean, IHavePassword
+        public class LoginProfile : Humidifier.Base.BaseSubResource, IHavePasswordResetRequired_Boolean, IHaveMaxSigninSessionDuration_Integer, IHavePassword
         {
             /// <summary>
             /// PasswordResetRequired
@@ -86,6 +86,14 @@ namespace Humidifier.IAM
             /// PrimitiveType: Boolean
             /// </summary>
             public Union<bool, BaseFunction>? PasswordResetRequired { get; set; }
+            /// <summary>
+            /// MaxSigninSessionDuration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-user-loginprofile.html#cfn-iam-user-loginprofile-maxsigninsessionduration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? MaxSigninSessionDuration { get; set; }
             /// <summary>
             /// Password
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-user-loginprofile.html#cfn-iam-user-loginprofile-password

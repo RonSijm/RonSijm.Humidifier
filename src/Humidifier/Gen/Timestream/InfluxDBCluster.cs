@@ -170,6 +170,14 @@ namespace Humidifier.Timestream
         /// </summary>
         public Humidifier.Timestream.InfluxDBClusterTypes.MaintenanceSchedule MaintenanceSchedule { get; set; }
         /// <summary>
+        /// DeploymentConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-timestream-influxdbcluster.html#cfn-timestream-influxdbcluster-deploymentconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DeploymentConfiguration
+        /// </summary>
+        public Humidifier.Timestream.InfluxDBClusterTypes.DeploymentConfiguration DeploymentConfiguration { get; set; }
+        /// <summary>
         /// Password
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-timestream-influxdbcluster.html#cfn-timestream-influxdbcluster-password
         /// Required: False
@@ -181,6 +189,31 @@ namespace Humidifier.Timestream
 
     namespace InfluxDBClusterTypes
     {
+        public class DeploymentConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// InfluxDBv3Enterprise
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-deploymentconfiguration.html#cfn-timestream-influxdbcluster-deploymentconfiguration-influxdbv3enterprise
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: InfluxDBv3EnterpriseDeploymentConfiguration
+            /// </summary>
+            public Humidifier.Timestream.InfluxDBClusterTypes.InfluxDBv3EnterpriseDeploymentConfiguration InfluxDBv3Enterprise { get; set; }
+        }
+
+        public class InfluxDBv3EnterpriseDeploymentConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// NodeGroups
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-influxdbv3enterprisedeploymentconfiguration.html#cfn-timestream-influxdbcluster-influxdbv3enterprisedeploymentconfiguration-nodegroups
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: NodeGroup
+            /// </summary>
+            public List<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup> NodeGroups { get; set; }
+        }
+
         public class LogDeliveryConfiguration : Humidifier.Base.BaseSubResource
         {
             /// <summary>
@@ -231,6 +264,35 @@ namespace Humidifier.Timestream
             /// PrimitiveType: Integer
             /// </summary>
             public dynamic Count { get; set; }
+        }
+
+        public class NodeGroup : Humidifier.Base.BaseSubResource, IHaveInstanceType, IHaveCount
+        {
+            /// <summary>
+            /// InstanceModes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-instancemodes
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic InstanceModes { get; set; }
+            /// <summary>
+            /// Count
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-count
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic Count { get; set; }
+            /// <summary>
+            /// InstanceType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-instancetype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic InstanceType { get; set; }
         }
 
         public class S3Configuration : Humidifier.Base.BaseSubResource, IHaveEnabled, IHaveBucketName

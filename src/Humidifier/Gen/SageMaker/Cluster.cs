@@ -133,6 +133,22 @@ namespace Humidifier.SageMaker
             /// </summary>
             public dynamic PatchingStrategy { get; set; }
             /// <summary>
+            /// IdleWaitWindowInSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-idlewaitwindowinseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic IdleWaitWindowInSeconds { get; set; }
+            /// <summary>
+            /// DrainPolicy
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-drainpolicy
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DrainPolicy
+            /// </summary>
+            public Humidifier.SageMaker.ClusterTypes.DrainPolicy DrainPolicy { get; set; }
+            /// <summary>
             /// PatchSchedule
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-patchschedule
             /// Required: False
@@ -463,6 +479,14 @@ namespace Humidifier.SageMaker
             /// </summary>
             public dynamic InstanceType { get; set; }
             /// <summary>
+            /// DeploymentConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-clusterinstancegroup.html#cfn-sagemaker-cluster-clusterinstancegroup-deploymentconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DeploymentConfig
+            /// </summary>
+            public Humidifier.SageMaker.ClusterTypes.DeploymentConfig DeploymentConfig { get; set; }
+            /// <summary>
             /// AutoPatchConfig
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-clusterinstancegroup.html#cfn-sagemaker-cluster-clusterinstancegroup-autopatchconfig
             /// Required: False
@@ -788,6 +812,26 @@ namespace Humidifier.SageMaker
             /// Type: RollingUpdatePolicy
             /// </summary>
             public Humidifier.SageMaker.ClusterTypes.RollingUpdatePolicy RollingUpdatePolicy { get; set; }
+        }
+
+        public class DrainPolicy : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// OnDrainTimeout
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-drainpolicy.html#cfn-sagemaker-cluster-drainpolicy-ondraintimeout
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic OnDrainTimeout { get; set; }
+            /// <summary>
+            /// DrainTimeoutInSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-drainpolicy.html#cfn-sagemaker-cluster-drainpolicy-draintimeoutinseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic DrainTimeoutInSeconds { get; set; }
         }
 
         public class EnvironmentConfig : Humidifier.Base.BaseSubResource

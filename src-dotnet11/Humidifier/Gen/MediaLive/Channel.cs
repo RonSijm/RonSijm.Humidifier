@@ -3,7 +3,7 @@ namespace Humidifier.MediaLive
     using global::System.Collections.Generic;
     using ChannelTypes;
 
-    public class Channel : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveListOfMediaLiveChannelTypesInputAttachmentInputAttachments, IHaveMediaLiveChannelTypesInputSpecificationInputSpecification, IHaveStringListOfChannelSecurityGroups, IHaveListOfMediaLiveChannelTypesOutputDestinationDestinations, IHaveDryRun_Boolean, IHaveMediaLiveChannelTypesVpcOutputSettingsVpc, IHaveMediaLiveChannelTypesChannelEngineVersionRequestChannelEngineVersion, IHaveMediaLiveChannelTypesMaintenanceCreateSettingsMaintenance, IHaveLogLevel, IHaveRoleArn, IHaveName, IHaveChannelClass, IHaveMediaLiveChannelTypesEncoderSettingsEncoderSettings, IHaveMediaLiveChannelTypesLinkedChannelSettingsLinkedChannelSettings, IHaveMediaLiveChannelTypesAnywhereSettingsAnywhereSettings, IHaveMediaLiveChannelTypesCdiInputSpecificationCdiInputSpecification, IHaveTags_Json, IHaveMediaLiveChannelTypesInferenceSettingsInferenceSettings
+    public class Channel : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveListOfMediaLiveChannelTypesInputAttachmentInputAttachments, IHaveMediaLiveChannelTypesInputSpecificationInputSpecification, IHaveStringListOfChannelSecurityGroups, IHaveListOfMediaLiveChannelTypesOutputDestinationDestinations, IHaveDryRun_Boolean, IHaveMediaLiveChannelTypesVpcOutputSettingsVpc, IHaveMediaLiveChannelTypesChannelEngineVersionRequestChannelEngineVersion, IHaveMediaLiveChannelTypesMaintenanceCreateSettingsMaintenance, IHaveMediaLiveChannelTypesJpegXsInputSpecificationJpegXsInputSpecification, IHaveLogLevel, IHaveRoleArn, IHaveName, IHaveChannelClass, IHaveMediaLiveChannelTypesEncoderSettingsEncoderSettings, IHaveMediaLiveChannelTypesLinkedChannelSettingsLinkedChannelSettings, IHaveMediaLiveChannelTypesAnywhereSettingsAnywhereSettings, IHaveMediaLiveChannelTypesCdiInputSpecificationCdiInputSpecification, IHaveTags_Json, IHaveMediaLiveChannelTypesInferenceSettingsInferenceSettings
     {
         public class Attributes
         {
@@ -79,6 +79,14 @@ namespace Humidifier.MediaLive
         /// Type: MaintenanceCreateSettings
         /// </summary>
         public Union<Humidifier.MediaLive.ChannelTypes.MaintenanceCreateSettings, BaseFunction>? Maintenance { get; set; }
+        /// <summary>
+        /// JpegXsInputSpecification
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-medialive-channel.html#cfn-medialive-channel-jpegxsinputspecification
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: JpegXsInputSpecification
+        /// </summary>
+        public Union<Humidifier.MediaLive.ChannelTypes.JpegXsInputSpecification, BaseFunction>? JpegXsInputSpecification { get; set; }
         /// <summary>
         /// LogLevel
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-medialive-channel.html#cfn-medialive-channel-loglevel
@@ -232,8 +240,24 @@ namespace Humidifier.MediaLive
             public Union<string, BaseFunction>? Profile { get; set; }
         }
 
-        public class AbWatermarkingCustomProfile : Humidifier.Base.BaseSubResource, IHaveSceneCut_Double, IHaveEmbeddingFrequency_Double, IHaveTargetPsnr_Double
+        public class AbWatermarkingCustomProfile : Humidifier.Base.BaseSubResource, IHaveInitialOffset_Integer, IHaveFrequencyMode, IHaveSceneCut_Double, IHaveEmbeddingFrequency_Double, IHaveTargetPsnr_Double
         {
+            /// <summary>
+            /// InitialOffset
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingcustomprofile.html#cfn-medialive-channel-abwatermarkingcustomprofile-initialoffset
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? InitialOffset { get; set; }
+            /// <summary>
+            /// FrequencyMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingcustomprofile.html#cfn-medialive-channel-abwatermarkingcustomprofile-frequencymode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? FrequencyMode { get; set; }
             /// <summary>
             /// SceneCut
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingcustomprofile.html#cfn-medialive-channel-abwatermarkingcustomprofile-scenecut
@@ -258,6 +282,74 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: Double
             /// </summary>
             public Union<double, BaseFunction>? TargetPsnr { get; set; }
+        }
+
+        public class AbWatermarkingVmaskProfile : Humidifier.Base.BaseSubResource, IHaveInitialOffset_Integer, IHaveFrequencyMode, IHavePreset, IHaveSceneCut_Double, IHaveEmbeddingFrequency_Double, IHavePsnrLf_Double, IHavePsnrHf_Double, IHaveStrength_Double
+        {
+            /// <summary>
+            /// InitialOffset
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-initialoffset
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? InitialOffset { get; set; }
+            /// <summary>
+            /// FrequencyMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-frequencymode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? FrequencyMode { get; set; }
+            /// <summary>
+            /// Preset
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-preset
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Preset { get; set; }
+            /// <summary>
+            /// SceneCut
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-scenecut
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? SceneCut { get; set; }
+            /// <summary>
+            /// EmbeddingFrequency
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-embeddingfrequency
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? EmbeddingFrequency { get; set; }
+            /// <summary>
+            /// PsnrLf
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-psnrlf
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? PsnrLf { get; set; }
+            /// <summary>
+            /// PsnrHf
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-psnrhf
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? PsnrHf { get; set; }
+            /// <summary>
+            /// Strength
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-abwatermarkingvmaskprofile.html#cfn-medialive-channel-abwatermarkingvmaskprofile-strength
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? Strength { get; set; }
         }
 
         public class Ac3Settings : Humidifier.Base.BaseSubResource, IHaveCodingMode, IHaveDrcProfile, IHaveMetadataControl, IHaveDialnorm_Integer, IHaveLfeFilter, IHaveBitstreamMode, IHaveAttenuationControl, IHaveBitrate_Double
@@ -1894,7 +1986,7 @@ namespace Humidifier.MediaLive
             public Union<string, BaseFunction>? Name { get; set; }
         }
 
-        public class CaptionSelectorSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesScte27DvbSubSourceSettingsDvbSubSourceSettings, IHaveMediaLiveChannelTypesScte27DvbSubSourceSettingsScte27SourceSettings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsAribSourceSettings, IHaveMediaLiveChannelTypesEmbeddedSourceSettingsEmbeddedSourceSettings, IHaveMediaLiveChannelTypesScte20SourceSettingsScte20SourceSettings, IHaveMediaLiveChannelTypesTeletextSourceSettingsTeletextSourceSettings, IHaveMediaLiveChannelTypesSmartSubtitleSourceSettingsSmartSubtitleSourceSettings, IHaveMediaLiveChannelTypesAncillarySourceSettingsAncillarySourceSettings
+        public class CaptionSelectorSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesScte27DvbSubSourceSettingsDvbSubSourceSettings, IHaveMediaLiveChannelTypesScte27DvbSubSourceSettingsScte27SourceSettings, IHaveMediaLiveChannelTypesWebvttSourceSettingsWebvttSourceSettings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsAribSourceSettings, IHaveMediaLiveChannelTypesEmbeddedSourceSettingsEmbeddedSourceSettings, IHaveMediaLiveChannelTypesScte20SourceSettingsScte20SourceSettings, IHaveMediaLiveChannelTypesTeletextSourceSettingsTeletextSourceSettings, IHaveMediaLiveChannelTypesSmartSubtitleSourceSettingsSmartSubtitleSourceSettings, IHaveMediaLiveChannelTypesAncillarySourceSettingsAncillarySourceSettings
         {
             /// <summary>
             /// DvbSubSourceSettings
@@ -1912,6 +2004,14 @@ namespace Humidifier.MediaLive
             /// Type: Scte27DvbSubSourceSettings
             /// </summary>
             public Union<Humidifier.MediaLive.ChannelTypes.Scte27DvbSubSourceSettings, BaseFunction>? Scte27SourceSettings { get; set; }
+            /// <summary>
+            /// WebvttSourceSettings
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-captionselectorsettings.html#cfn-medialive-channel-captionselectorsettings-webvttsourcesettings
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: WebvttSourceSettings
+            /// </summary>
+            public Union<Humidifier.MediaLive.ChannelTypes.WebvttSourceSettings, BaseFunction>? WebvttSourceSettings { get; set; }
             /// <summary>
             /// AribSourceSettings
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-captionselectorsettings.html#cfn-medialive-channel-captionselectorsettings-aribsourcesettings
@@ -2156,7 +2256,7 @@ namespace Humidifier.MediaLive
             public Union<string, BaseFunction>? Id3NameModifier { get; set; }
         }
 
-        public class CmafIngestMediaPackageV2AbWatermarkerIrdetoSettings : Humidifier.Base.BaseSubResource, IHaveWatermarkIdLength, IHaveListOfMediaLiveChannelTypesOutputLocationRefAdditionalDestinationsAlternateDestinations, IHavePolyPeriod_Integer, IHaveMediaLiveChannelTypesOutputLocationRefAlternateDestination, IHaveLicense, IHaveMediaLiveChannelTypesAbWatermarkingCustomProfileCustomProfile, IHaveOperatorId_Integer, IHaveProfile
+        public class CmafIngestMediaPackageV2AbWatermarkerIrdetoSettings : Humidifier.Base.BaseSubResource, IHaveWatermarkIdLength, IHaveMediaLiveChannelTypesAbWatermarkingVmaskProfileVmaskProfile, IHaveListOfMediaLiveChannelTypesOutputLocationRefAdditionalDestinationsAlternateDestinations, IHavePolyPeriod_Integer, IHaveMediaLiveChannelTypesOutputLocationRefAlternateDestination, IHaveLicense, IHaveMediaLiveChannelTypesAbWatermarkingCustomProfileCustomProfile, IHaveOperatorId_Integer, IHaveProfile
         {
             /// <summary>
             /// WatermarkIdLength
@@ -2166,6 +2266,14 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? WatermarkIdLength { get; set; }
+            /// <summary>
+            /// VmaskProfile
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestmediapackagev2abwatermarkerirdetosettings.html#cfn-medialive-channel-cmafingestmediapackagev2abwatermarkerirdetosettings-vmaskprofile
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AbWatermarkingVmaskProfile
+            /// </summary>
+            public Union<Humidifier.MediaLive.ChannelTypes.AbWatermarkingVmaskProfile, BaseFunction>? VmaskProfile { get; set; }
             /// <summary>
             /// AdditionalDestinationsAlternateDestinations
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-cmafingestmediapackagev2abwatermarkerirdetosettings.html#cfn-medialive-channel-cmafingestmediapackagev2abwatermarkerirdetosettings-additionaldestinationsalternatedestinations
@@ -2300,6 +2408,10 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? CustomEpoch { get; set; }
+        }
+
+        public class DolbyVision84Settings : Humidifier.Base.BaseSubResource
+        {
         }
 
         public class DvbNitSettings : Humidifier.Base.BaseSubResource, IHaveNetworkName, IHaveRepInterval_Integer, IHaveNetworkId_Integer
@@ -2666,7 +2778,7 @@ namespace Humidifier.MediaLive
             public Union<int, BaseFunction>? YPositionLine { get; set; }
         }
 
-        public class EmbeddedDestinationSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesEmbeddedCaptionPositionSettingsPosition, IHaveStyleControl
+        public class EmbeddedDestinationSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesEmbeddedCaptionPositionSettingsPosition, IHaveCaptionServiceChannel_Integer, IHaveStyleControl, IHaveEmbeddedMode
         {
             /// <summary>
             /// Position
@@ -2677,6 +2789,14 @@ namespace Humidifier.MediaLive
             /// </summary>
             public Union<Humidifier.MediaLive.ChannelTypes.EmbeddedCaptionPositionSettings, BaseFunction>? Position { get; set; }
             /// <summary>
+            /// CaptionServiceChannel
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-embeddeddestinationsettings.html#cfn-medialive-channel-embeddeddestinationsettings-captionservicechannel
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? CaptionServiceChannel { get; set; }
+            /// <summary>
             /// StyleControl
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-embeddeddestinationsettings.html#cfn-medialive-channel-embeddeddestinationsettings-stylecontrol
             /// Required: False
@@ -2684,6 +2804,14 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? StyleControl { get; set; }
+            /// <summary>
+            /// EmbeddedMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-embeddeddestinationsettings.html#cfn-medialive-channel-embeddeddestinationsettings-embeddedmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? EmbeddedMode { get; set; }
         }
 
         public class EmbeddedSourceSettings : Humidifier.Base.BaseSubResource, IHaveSource608ChannelNumber_Integer, IHaveScte20Detection, IHaveSource608TrackNumber_Integer, IHaveConvert608To708
@@ -3622,8 +3750,16 @@ namespace Humidifier.MediaLive
             public Union<int, BaseFunction>? GopNumBFrames { get; set; }
         }
 
-        public class H265ColorSpaceSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsRec601Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsRec709Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsColorSpacePassthroughSettings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsDolbyVision81Settings, IHaveMediaLiveChannelTypesHdr10SettingsHdr10Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsHlg2020Settings
+        public class H265ColorSpaceSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesDolbyVision84SettingsDolbyVision84Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsRec601Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsRec709Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsColorSpacePassthroughSettings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsDolbyVision81Settings, IHaveMediaLiveChannelTypesHdr10SettingsHdr10Settings, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsHlg2020Settings
         {
+            /// <summary>
+            /// DolbyVision84Settings
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-h265colorspacesettings.html#cfn-medialive-channel-h265colorspacesettings-dolbyvision84settings
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DolbyVision84Settings
+            /// </summary>
+            public Union<Humidifier.MediaLive.ChannelTypes.DolbyVision84Settings, BaseFunction>? DolbyVision84Settings { get; set; }
             /// <summary>
             /// Rec601Settings
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-h265colorspacesettings.html#cfn-medialive-channel-h265colorspacesettings-rec601settings
@@ -5029,6 +5165,34 @@ namespace Humidifier.MediaLive
             public Union<string, BaseFunction>? Resolution { get; set; }
         }
 
+        public class JpegXsInputSpecification : Humidifier.Base.BaseSubResource, IHaveCodec, IHaveMaximumBitrate, IHaveResolution
+        {
+            /// <summary>
+            /// Codec
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-jpegxsinputspecification.html#cfn-medialive-channel-jpegxsinputspecification-codec
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Codec { get; set; }
+            /// <summary>
+            /// MaximumBitrate
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-jpegxsinputspecification.html#cfn-medialive-channel-jpegxsinputspecification-maximumbitrate
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? MaximumBitrate { get; set; }
+            /// <summary>
+            /// Resolution
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-jpegxsinputspecification.html#cfn-medialive-channel-jpegxsinputspecification-resolution
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Resolution { get; set; }
+        }
+
         public class KeyProviderSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesStaticKeySettingsStaticKeySettings
         {
             /// <summary>
@@ -5977,7 +6141,7 @@ namespace Humidifier.MediaLive
             public Union<Humidifier.MediaLive.ChannelTypes.CmafIngestMediaPackageV2AbWatermarkerIrdetoSettings, BaseFunction>? MediaPackageV2AbWatermarkerIrdetoSettings { get; set; }
         }
 
-        public class MotionGraphicsConfiguration : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesMotionGraphicsSettingsMotionGraphicsSettings, IHaveMotionGraphicsInsertion
+        public class MotionGraphicsConfiguration : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesMotionGraphicsSettingsMotionGraphicsSettings, IHaveListOfMediaLiveChannelTypesMotionGraphicsOverlayMotionGraphicsOverlays, IHaveMotionGraphicsInsertion
         {
             /// <summary>
             /// MotionGraphicsSettings
@@ -5988,6 +6152,15 @@ namespace Humidifier.MediaLive
             /// </summary>
             public Union<Humidifier.MediaLive.ChannelTypes.MotionGraphicsSettings, BaseFunction>? MotionGraphicsSettings { get; set; }
             /// <summary>
+            /// MotionGraphicsOverlays
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicsconfiguration.html#cfn-medialive-channel-motiongraphicsconfiguration-motiongraphicsoverlays
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: MotionGraphicsOverlay
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.MediaLive.ChannelTypes.MotionGraphicsOverlay>, IReadOnlyList<Union<Humidifier.MediaLive.ChannelTypes.MotionGraphicsOverlay, BaseFunction>>, BaseFunction>? MotionGraphicsOverlays { get; set; }
+            /// <summary>
             /// MotionGraphicsInsertion
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicsconfiguration.html#cfn-medialive-channel-motiongraphicsconfiguration-motiongraphicsinsertion
             /// Required: False
@@ -5995,6 +6168,27 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? MotionGraphicsInsertion { get; set; }
+        }
+
+        public class MotionGraphicsOverlay : Humidifier.Base.BaseSubResource, IHaveStringListOfVideoDescriptionNames, IHaveName
+        {
+            /// <summary>
+            /// VideoDescriptionNames
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicsoverlay.html#cfn-medialive-channel-motiongraphicsoverlay-videodescriptionnames
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? VideoDescriptionNames { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-motiongraphicsoverlay.html#cfn-medialive-channel-motiongraphicsoverlay-name
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
         }
 
         public class MotionGraphicsSettings : Humidifier.Base.BaseSubResource, IHaveMediaLiveChannelTypesEmptyConfigurationSettingsHtmlMotionGraphicsSettings
@@ -8076,6 +8270,26 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? StyleControl { get; set; }
+        }
+
+        public class WebvttSourceSettings : Humidifier.Base.BaseSubResource, IHaveGroupId, IHaveName
+        {
+            /// <summary>
+            /// GroupId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-webvttsourcesettings.html#cfn-medialive-channel-webvttsourcesettings-groupid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? GroupId { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-channel-webvttsourcesettings.html#cfn-medialive-channel-webvttsourcesettings-name
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Name { get; set; }
         }
     }
 }

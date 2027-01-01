@@ -3,7 +3,7 @@ namespace Humidifier.Config
     using global::System.Collections.Generic;
     using OrganizationConfigRuleTypes;
 
-    public class OrganizationConfigRule : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveConfigOrganizationConfigRuleTypesOrganizationManagedRuleMetadataOrganizationManagedRuleMetadata, IHaveOrganizationConfigRuleName, IHaveConfigOrganizationConfigRuleTypesOrganizationCustomRuleMetadataOrganizationCustomRuleMetadata, IHaveStringListOfExcludedAccounts, IHaveConfigOrganizationConfigRuleTypesOrganizationCustomPolicyRuleMetadataOrganizationCustomPolicyRuleMetadata
+    public class OrganizationConfigRule : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveConfigOrganizationConfigRuleTypesOrganizationManagedRuleMetadataOrganizationManagedRuleMetadata, IHaveOrganizationConfigRuleName, IHaveConfigOrganizationConfigRuleTypesOrganizationCustomRuleMetadataOrganizationCustomRuleMetadata, IHaveStringListOfExcludedAccounts, IHaveConfigOrganizationConfigRuleTypesOrganizationCustomPolicyRuleMetadataOrganizationCustomPolicyRuleMetadata
     {
         public class Attributes
         {
@@ -45,6 +45,15 @@ namespace Humidifier.Config
         /// Type: OrganizationCustomPolicyRuleMetadata
         /// </summary>
         public Union<Humidifier.Config.OrganizationConfigRuleTypes.OrganizationCustomPolicyRuleMetadata, BaseFunction>? OrganizationCustomPolicyRuleMetadata { get; set; }
+        /// <summary>
+        /// Tags
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-organizationconfigrule.html#cfn-config-organizationconfigrule-tags
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: Tag
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
     }
 
     namespace OrganizationConfigRuleTypes

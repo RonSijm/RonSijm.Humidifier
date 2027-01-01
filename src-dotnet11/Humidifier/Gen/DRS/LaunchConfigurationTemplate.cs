@@ -3,7 +3,7 @@ namespace Humidifier.DRS
     using global::System.Collections.Generic;
     using LaunchConfigurationTemplateTypes;
 
-    public class LaunchConfigurationTemplate : Humidifier.Base.BaseResource, IHaveTags, IHaveTargetInstanceTypeRightSizingMethod, IHaveLaunchIntoSourceInstance_Boolean, IHaveCopyPrivateIp_Boolean, IHaveLaunchDisposition, IHavePostLaunchEnabled_Boolean, IHaveExportBucketArn, IHaveDRSLaunchConfigurationTemplateTypesLicensingLicensing, IHaveCopyTags_Boolean
+    public class LaunchConfigurationTemplate : Humidifier.Base.BaseResource, IHaveTags, IHaveTargetInstanceTypeRightSizingMethod, IHaveLaunchIntoSourceInstance_Boolean, IHaveRecoveryMode, IHaveCopyPrivateIp_Boolean, IHaveLaunchDisposition, IHavePostLaunchEnabled_Boolean, IHaveExportBucketArn, IHaveDRSLaunchConfigurationTemplateTypesLicensingLicensing, IHaveCopyTags_Boolean
     {
         public class Attributes
         {
@@ -28,6 +28,14 @@ namespace Humidifier.DRS
         /// PrimitiveType: Boolean
         /// </summary>
         public Union<bool, BaseFunction>? LaunchIntoSourceInstance { get; set; }
+        /// <summary>
+        /// RecoveryMode
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-drs-launchconfigurationtemplate.html#cfn-drs-launchconfigurationtemplate-recoverymode
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? RecoveryMode { get; set; }
         /// <summary>
         /// CopyPrivateIp
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-drs-launchconfigurationtemplate.html#cfn-drs-launchconfigurationtemplate-copyprivateip

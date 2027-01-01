@@ -16,6 +16,14 @@ namespace Humidifier.VpcLattice
 
         public override string AWSTypeName { get => AWS.VpcLattice.Service; }
         /// <summary>
+        /// MaxRequestDurationSeconds
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-maxrequestdurationseconds
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Integer
+        /// </summary>
+        public dynamic MaxRequestDurationSeconds { get; set; }
+        /// <summary>
         /// DnsEntry
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-dnsentry
         /// Required: False
@@ -50,14 +58,6 @@ namespace Humidifier.VpcLattice
         public List<Humidifier.Tag> Tags { get; set; }
         public dynamic Name { get => GivenName; set => GivenName = value; }
         /// <summary>
-        /// CertificateArn
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-certificatearn
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic CertificateArn { get; set; }
-        /// <summary>
         /// IdleTimeoutSeconds
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-idletimeoutseconds
         /// Required: False
@@ -65,6 +65,14 @@ namespace Humidifier.VpcLattice
         /// PrimitiveType: Integer
         /// </summary>
         public dynamic IdleTimeoutSeconds { get; set; }
+        /// <summary>
+        /// CertificateArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-vpclattice-service.html#cfn-vpclattice-service-certificatearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic CertificateArn { get; set; }
     }
 
     namespace ServiceTypes

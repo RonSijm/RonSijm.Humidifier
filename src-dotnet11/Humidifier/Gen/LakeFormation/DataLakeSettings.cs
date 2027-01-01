@@ -3,8 +3,14 @@ namespace Humidifier.LakeFormation
     using global::System.Collections.Generic;
     using DataLakeSettingsTypes;
 
-    public class DataLakeSettings : Humidifier.Base.BaseResource, IHaveAllowExternalDataFiltering_Boolean, IHaveLakeFormationDataLakeSettingsTypesExternalDataFilteringAllowListExternalDataFilteringAllowList, IHaveLakeFormationDataLakeSettingsTypesCreateTableDefaultPermissionsCreateTableDefaultPermissions, IHaveMutationType, IHaveParameters_Json, IHaveLakeFormationDataLakeSettingsTypesReadOnlyAdminsReadOnlyAdmins, IHaveAllowFullTableExternalDataAccess_Boolean, IHaveLakeFormationDataLakeSettingsTypesAdminsAdmins, IHaveLakeFormationDataLakeSettingsTypesCreateDatabaseDefaultPermissionsCreateDatabaseDefaultPermissions, IHaveStringListOfAuthorizedSessionTagValueList, IHaveStringListOfTrustedResourceOwners
+    public class DataLakeSettings : Humidifier.Base.BaseResource, IHaveAllowExternalDataFiltering_Boolean, IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalExternalDataFilteringAllowList, IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateTableDefaultPermissions, IHaveMutationType, IHaveStringDictionaryOfParameters, IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalReadOnlyAdmins, IHaveAllowFullTableExternalDataAccess_Boolean, IHaveListOfLakeFormationDataLakeSettingsTypesDataLakePrincipalAdmins, IHaveListOfLakeFormationDataLakeSettingsTypesPrincipalPermissionsCreateDatabaseDefaultPermissions, IHaveStringListOfAuthorizedSessionTagValueList, IHaveStringListOfTrustedResourceOwners
     {
+        public class Attributes
+        {
+            public static string UniqueId =  "UniqueId" ;
+            public static string CatalogId =  "CatalogId" ;
+        }
+
         public override string AWSTypeName { get => AWS.LakeFormation.DataLakeSettings; }
         /// <summary>
         /// AllowExternalDataFiltering
@@ -19,17 +25,19 @@ namespace Humidifier.LakeFormation
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-externaldatafilteringallowlist
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: ExternalDataFilteringAllowList
+        /// Type: List
+        /// ItemType: DataLakePrincipal
         /// </summary>
-        public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.ExternalDataFilteringAllowList, BaseFunction>? ExternalDataFilteringAllowList { get; set; }
+        public Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? ExternalDataFilteringAllowList { get; set; }
         /// <summary>
         /// CreateTableDefaultPermissions
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-createtabledefaultpermissions
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: CreateTableDefaultPermissions
+        /// Type: List
+        /// ItemType: PrincipalPermissions
         /// </summary>
-        public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.CreateTableDefaultPermissions, BaseFunction>? CreateTableDefaultPermissions { get; set; }
+        public Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions, BaseFunction>>, BaseFunction>? CreateTableDefaultPermissions { get; set; }
         /// <summary>
         /// MutationType
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-mutationtype
@@ -43,17 +51,19 @@ namespace Humidifier.LakeFormation
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-parameters
         /// Required: False
         /// UpdateType: Mutable
-        /// PrimitiveType: Json
+        /// Type: Map
+        /// PrimitiveItemType: String
         /// </summary>
-        public Union<object, BaseFunction>? Parameters { get; set; }
+        public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? Parameters { get; set; }
         /// <summary>
         /// ReadOnlyAdmins
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-readonlyadmins
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: ReadOnlyAdmins
+        /// Type: List
+        /// ItemType: DataLakePrincipal
         /// </summary>
-        public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.ReadOnlyAdmins, BaseFunction>? ReadOnlyAdmins { get; set; }
+        public Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? ReadOnlyAdmins { get; set; }
         /// <summary>
         /// AllowFullTableExternalDataAccess
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-allowfulltableexternaldataaccess
@@ -67,17 +77,19 @@ namespace Humidifier.LakeFormation
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-admins
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: Admins
+        /// Type: List
+        /// ItemType: DataLakePrincipal
         /// </summary>
-        public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.Admins, BaseFunction>? Admins { get; set; }
+        public Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>>, BaseFunction>? Admins { get; set; }
         /// <summary>
         /// CreateDatabaseDefaultPermissions
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-createdatabasedefaultpermissions
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: CreateDatabaseDefaultPermissions
+        /// Type: List
+        /// ItemType: PrincipalPermissions
         /// </summary>
-        public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.CreateDatabaseDefaultPermissions, BaseFunction>? CreateDatabaseDefaultPermissions { get; set; }
+        public Union<IReadOnlyList<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions>, IReadOnlyList<Union<Humidifier.LakeFormation.DataLakeSettingsTypes.PrincipalPermissions, BaseFunction>>, BaseFunction>? CreateDatabaseDefaultPermissions { get; set; }
         /// <summary>
         /// AuthorizedSessionTagValueList
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lakeformation-datalakesettings.html#cfn-lakeformation-datalakesettings-authorizedsessiontagvaluelist
@@ -100,18 +112,6 @@ namespace Humidifier.LakeFormation
 
     namespace DataLakeSettingsTypes
     {
-        public class Admins : Humidifier.Base.BaseSubResource
-        {
-        }
-
-        public class CreateDatabaseDefaultPermissions : Humidifier.Base.BaseSubResource
-        {
-        }
-
-        public class CreateTableDefaultPermissions : Humidifier.Base.BaseSubResource
-        {
-        }
-
         public class DataLakePrincipal : Humidifier.Base.BaseSubResource, IHaveDataLakePrincipalIdentifier
         {
             /// <summary>
@@ -122,10 +122,6 @@ namespace Humidifier.LakeFormation
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? DataLakePrincipalIdentifier { get; set; }
-        }
-
-        public class ExternalDataFilteringAllowList : Humidifier.Base.BaseSubResource
-        {
         }
 
         public class PrincipalPermissions : Humidifier.Base.BaseSubResource, IHaveStringListOfPermissions, IHaveLakeFormationDataLakeSettingsTypesDataLakePrincipalPrincipal
@@ -147,10 +143,6 @@ namespace Humidifier.LakeFormation
             /// Type: DataLakePrincipal
             /// </summary>
             public Union<Humidifier.LakeFormation.DataLakeSettingsTypes.DataLakePrincipal, BaseFunction>? Principal { get; set; }
-        }
-
-        public class ReadOnlyAdmins : Humidifier.Base.BaseSubResource
-        {
         }
     }
 }

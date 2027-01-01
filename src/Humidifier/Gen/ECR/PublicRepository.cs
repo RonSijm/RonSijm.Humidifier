@@ -7,6 +7,7 @@ namespace Humidifier.ECR
     {
         public class Attributes
         {
+            public static string RepositoryUri =  "RepositoryUri" ;
             public static string Arn =  "Arn" ;
         }
 
@@ -67,6 +68,14 @@ namespace Humidifier.ECR
             /// PrimitiveItemType: String
             /// </summary>
             public dynamic OperatingSystems { get; set; }
+            /// <summary>
+            /// LogoImageBlob
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-publicrepository-repositorycatalogdata.html#cfn-ecr-publicrepository-repositorycatalogdata-logoimageblob
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic LogoImageBlob { get; set; }
             /// <summary>
             /// UsageText
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ecr-publicrepository-repositorycatalogdata.html#cfn-ecr-publicrepository-repositorycatalogdata-usagetext

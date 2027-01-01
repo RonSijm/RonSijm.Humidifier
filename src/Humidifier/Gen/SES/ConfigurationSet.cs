@@ -55,6 +55,14 @@ namespace Humidifier.SES
         /// </summary>
         public Humidifier.SES.ConfigurationSetTypes.ArchivingOptions ArchivingOptions { get; set; }
         /// <summary>
+        /// ContactListOptions
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-configurationset.html#cfn-ses-configurationset-contactlistoptions
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: ContactListOptions
+        /// </summary>
+        public Humidifier.SES.ConfigurationSetTypes.ContactListOptions ContactListOptions { get; set; }
+        /// <summary>
         /// DeliveryOptions
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ses-configurationset.html#cfn-ses-configurationset-deliveryoptions
         /// Required: False
@@ -108,6 +116,18 @@ namespace Humidifier.SES
             public dynamic ConditionThresholdEnabled { get; set; }
         }
 
+        public class ContactListOptions : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// ListManagementOptions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-contactlistoptions.html#cfn-ses-configurationset-contactlistoptions-listmanagementoptions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: ListManagementOptions
+            /// </summary>
+            public Humidifier.SES.ConfigurationSetTypes.ListManagementOptions ListManagementOptions { get; set; }
+        }
+
         public class DashboardOptions : Humidifier.Base.BaseSubResource, IHaveEngagementMetrics
         {
             /// <summary>
@@ -158,6 +178,62 @@ namespace Humidifier.SES
             /// PrimitiveType: String
             /// </summary>
             public dynamic OptimizedSharedDelivery { get; set; }
+        }
+
+        public class ListManagementOptions : Humidifier.Base.BaseSubResource, IHaveTopicName
+        {
+            /// <summary>
+            /// ContactListName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-listmanagementoptions.html#cfn-ses-configurationset-listmanagementoptions-contactlistname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ContactListName { get; set; }
+            /// <summary>
+            /// TopicName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-listmanagementoptions.html#cfn-ses-configurationset-listmanagementoptions-topicname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic TopicName { get; set; }
+        }
+
+        public class MessageThreading : Humidifier.Base.BaseSubResource, IHaveStatus
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Status { get; set; }
+            /// <summary>
+            /// ReplyToDisplayName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replytodisplayname
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ReplyToDisplayName { get; set; }
+            /// <summary>
+            /// ReplyToLocalPartPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replytolocalpartprefix
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ReplyToLocalPartPrefix { get; set; }
+            /// <summary>
+            /// ReplyRuleSetArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-messagethreading.html#cfn-ses-configurationset-messagethreading-replyrulesetarn
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ReplyRuleSetArn { get; set; }
         }
 
         public class OverallConfidenceThreshold : Humidifier.Base.BaseSubResource
@@ -235,6 +311,14 @@ namespace Humidifier.SES
             /// PrimitiveType: String
             /// </summary>
             public dynamic CustomRedirectDomain { get; set; }
+            /// <summary>
+            /// MessageThreading
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ses-configurationset-trackingoptions.html#cfn-ses-configurationset-trackingoptions-messagethreading
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MessageThreading
+            /// </summary>
+            public Humidifier.SES.ConfigurationSetTypes.MessageThreading MessageThreading { get; set; }
         }
 
         public class ValidationOptions : Humidifier.Base.BaseSubResource

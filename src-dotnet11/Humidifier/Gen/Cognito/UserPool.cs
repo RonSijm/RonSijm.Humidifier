@@ -3,7 +3,7 @@ namespace Humidifier.Cognito
     using global::System.Collections.Generic;
     using UserPoolTypes;
 
-    public class UserPool : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveStringDictionaryOfUserPoolTags, IHaveCognitoUserPoolTypesPoliciesPolicies, IHaveCognitoUserPoolTypesKeyConfigurationKeyConfiguration, IHaveListOfCognitoUserPoolTypesSchemaAttributeSchema, IHaveCognitoUserPoolTypesAdminCreateUserConfigAdminCreateUserConfig, IHaveUserPoolTier, IHaveCognitoUserPoolTypesUsernameConfigurationUsernameConfiguration, IHaveUserPoolName, IHaveSmsVerificationMessage, IHaveCognitoUserPoolTypesUserAttributeUpdateSettingsUserAttributeUpdateSettings, IHaveCognitoUserPoolTypesEmailConfigurationEmailConfiguration, IHaveCognitoUserPoolTypesSmsConfigurationSmsConfiguration, IHaveEmailVerificationSubject, IHaveWebAuthnRelyingPartyID, IHaveEmailAuthenticationSubject, IHaveCognitoUserPoolTypesAccountRecoverySettingAccountRecoverySetting, IHaveCognitoUserPoolTypesVerificationMessageTemplateVerificationMessageTemplate, IHaveCognitoUserPoolTypesIssuerConfigurationIssuerConfiguration, IHaveMfaConfiguration, IHaveDeletionProtection, IHaveWebAuthnFactorConfiguration, IHaveSmsAuthenticationMessage, IHaveCognitoUserPoolTypesDcrConfigurationDcrConfiguration, IHaveWebAuthnUserVerification, IHaveCognitoUserPoolTypesUserPoolAddOnsUserPoolAddOns, IHaveEmailAuthenticationMessage, IHaveStringListOfAliasAttributes, IHaveStringListOfEnabledMfas, IHaveCognitoUserPoolTypesLambdaConfigLambdaConfig, IHaveStringListOfUsernameAttributes, IHaveStringListOfAutoVerifiedAttributes, IHaveCognitoUserPoolTypesDeviceConfigurationDeviceConfiguration, IHaveEmailVerificationMessage
+    public class UserPool : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveStringDictionaryOfUserPoolTags, IHaveCognitoUserPoolTypesPoliciesPolicies, IHaveCognitoUserPoolTypesKeyConfigurationKeyConfiguration, IHaveListOfCognitoUserPoolTypesSchemaAttributeSchema, IHaveCognitoUserPoolTypesAdminCreateUserConfigAdminCreateUserConfig, IHaveUserPoolTier, IHaveCognitoUserPoolTypesUsernameConfigurationUsernameConfiguration, IHaveUserPoolName, IHaveSmsVerificationMessage, IHaveCognitoUserPoolTypesUserAttributeUpdateSettingsUserAttributeUpdateSettings, IHaveCognitoUserPoolTypesEmailConfigurationEmailConfiguration, IHaveCognitoUserPoolTypesSmsConfigurationSmsConfiguration, IHaveEmailVerificationSubject, IHaveWebAuthnRelyingPartyID, IHaveEmailAuthenticationSubject, IHaveCognitoUserPoolTypesAccountRecoverySettingAccountRecoverySetting, IHaveCognitoUserPoolTypesAcrConfigurationAcrConfiguration, IHaveCognitoUserPoolTypesVerificationMessageTemplateVerificationMessageTemplate, IHaveCognitoUserPoolTypesIssuerConfigurationIssuerConfiguration, IHaveMfaConfiguration, IHaveDeletionProtection, IHaveWebAuthnFactorConfiguration, IHaveSmsAuthenticationMessage, IHaveCognitoUserPoolTypesDcrConfigurationDcrConfiguration, IHaveWebAuthnUserVerification, IHaveCognitoUserPoolTypesUserPoolAddOnsUserPoolAddOns, IHaveEmailAuthenticationMessage, IHaveStringListOfAliasAttributes, IHaveStringListOfEnabledMfas, IHaveCognitoUserPoolTypesLambdaConfigLambdaConfig, IHaveStringListOfUsernameAttributes, IHaveStringListOfAutoVerifiedAttributes, IHaveCognitoUserPoolTypesDeviceConfigurationDeviceConfiguration, IHaveEmailVerificationMessage
     {
         public class Attributes
         {
@@ -137,6 +137,14 @@ namespace Humidifier.Cognito
         /// Type: AccountRecoverySetting
         /// </summary>
         public Union<Humidifier.Cognito.UserPoolTypes.AccountRecoverySetting, BaseFunction>? AccountRecoverySetting { get; set; }
+        /// <summary>
+        /// AcrConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpool.html#cfn-cognito-userpool-acrconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AcrConfiguration
+        /// </summary>
+        public Union<Humidifier.Cognito.UserPoolTypes.AcrConfiguration, BaseFunction>? AcrConfiguration { get; set; }
         /// <summary>
         /// VerificationMessageTemplate
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpool.html#cfn-cognito-userpool-verificationmessagetemplate
@@ -292,6 +300,54 @@ namespace Humidifier.Cognito
             /// ItemType: RecoveryOption
             /// </summary>
             public Union<IReadOnlyList<Humidifier.Cognito.UserPoolTypes.RecoveryOption>, IReadOnlyList<Union<Humidifier.Cognito.UserPoolTypes.RecoveryOption, BaseFunction>>, BaseFunction>? RecoveryMechanisms { get; set; }
+        }
+
+        public class AcrConfiguration : Humidifier.Base.BaseSubResource, IHaveCognitoUserPoolTypesAcrLevelConfigLevel4, IHaveCognitoUserPoolTypesAcrLevelConfigLevel2, IHaveCognitoUserPoolTypesAcrLevelConfigLevel3, IHaveCognitoUserPoolTypesAcrLevelConfigLevel1
+        {
+            /// <summary>
+            /// Level4
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrconfiguration.html#cfn-cognito-userpool-acrconfiguration-level4
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AcrLevelConfig
+            /// </summary>
+            public Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level4 { get; set; }
+            /// <summary>
+            /// Level2
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrconfiguration.html#cfn-cognito-userpool-acrconfiguration-level2
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AcrLevelConfig
+            /// </summary>
+            public Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level2 { get; set; }
+            /// <summary>
+            /// Level3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrconfiguration.html#cfn-cognito-userpool-acrconfiguration-level3
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AcrLevelConfig
+            /// </summary>
+            public Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level3 { get; set; }
+            /// <summary>
+            /// Level1
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrconfiguration.html#cfn-cognito-userpool-acrconfiguration-level1
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AcrLevelConfig
+            /// </summary>
+            public Union<Humidifier.Cognito.UserPoolTypes.AcrLevelConfig, BaseFunction>? Level1 { get; set; }
+        }
+
+        public class AcrLevelConfig : Humidifier.Base.BaseSubResource, IHaveAcrValue
+        {
+            /// <summary>
+            /// AcrValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-acrlevelconfig.html#cfn-cognito-userpool-acrlevelconfig-acrvalue
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AcrValue { get; set; }
         }
 
         public class AdminCreateUserConfig : Humidifier.Base.BaseSubResource, IHaveCognitoUserPoolTypesInviteMessageTemplateInviteMessageTemplate, IHaveUnusedAccountValidityDays_Integer, IHaveAllowAdminCreateUserOnly_Boolean

@@ -166,8 +166,16 @@ namespace Humidifier.S3Tables
             public Union<IReadOnlyList<Humidifier.S3Tables.TableBucketTypes.ReplicationRule>, IReadOnlyList<Union<Humidifier.S3Tables.TableBucketTypes.ReplicationRule, BaseFunction>>, BaseFunction>? Rules { get; set; }
         }
 
-        public class ReplicationDestination : Humidifier.Base.BaseSubResource, IHaveDestinationTableBucketARN
+        public class ReplicationDestination : Humidifier.Base.BaseSubResource, IHaveS3TablesTableBucketTypesReplicationMetricsMetrics, IHaveDestinationTableBucketARN
         {
+            /// <summary>
+            /// Metrics
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationdestination.html#cfn-s3tables-tablebucket-replicationdestination-metrics
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ReplicationMetrics
+            /// </summary>
+            public Union<Humidifier.S3Tables.TableBucketTypes.ReplicationMetrics, BaseFunction>? Metrics { get; set; }
             /// <summary>
             /// DestinationTableBucketARN
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationdestination.html#cfn-s3tables-tablebucket-replicationdestination-destinationtablebucketarn
@@ -176,6 +184,18 @@ namespace Humidifier.S3Tables
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? DestinationTableBucketARN { get; set; }
+        }
+
+        public class ReplicationMetrics : Humidifier.Base.BaseSubResource, IHaveStatus
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationmetrics.html#cfn-s3tables-tablebucket-replicationmetrics-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Status { get; set; }
         }
 
         public class ReplicationRule : Humidifier.Base.BaseSubResource, IHaveListOfS3TablesTableBucketTypesReplicationDestinationDestinations

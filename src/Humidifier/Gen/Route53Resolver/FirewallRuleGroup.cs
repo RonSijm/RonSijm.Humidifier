@@ -43,6 +43,34 @@ namespace Humidifier.Route53Resolver
 
     namespace FirewallRuleGroupTypes
     {
+        public class AutoAllowlistConfig : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// ImportFromFirewallDomainListId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-importfromfirewalldomainlistid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ImportFromFirewallDomainListId { get; set; }
+            /// <summary>
+            /// AutoAllowlistFirewallDomainListId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-autoallowlistfirewalldomainlistid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic AutoAllowlistFirewallDomainListId { get; set; }
+            /// <summary>
+            /// InitialDataTimeframeHours
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-initialdatatimeframehours
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic InitialDataTimeframeHours { get; set; }
+        }
+
         public class FirewallAdvancedContentCategoryConfig : Humidifier.Base.BaseSubResource, IHaveCategory
         {
             /// <summary>
@@ -209,6 +237,14 @@ namespace Humidifier.Route53Resolver
             /// Type: FirewallAdvancedContentCategoryConfig
             /// </summary>
             public Humidifier.Route53Resolver.FirewallRuleGroupTypes.FirewallAdvancedContentCategoryConfig FirewallAdvancedContentCategory { get; set; }
+            /// <summary>
+            /// AutoAllowlist
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-firewallruletype.html#cfn-route53resolver-firewallrulegroup-firewallruletype-autoallowlist
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AutoAllowlistConfig
+            /// </summary>
+            public Humidifier.Route53Resolver.FirewallRuleGroupTypes.AutoAllowlistConfig AutoAllowlist { get; set; }
         }
 
         public class PartnerThreatProtectionConfig : Humidifier.Base.BaseSubResource

@@ -145,7 +145,7 @@ namespace Humidifier.APIPortal
             public Union<object, BaseFunction>? None { get; set; }
         }
 
-        public class CognitoConfig : Humidifier.Base.BaseSubResource, IHaveUserPoolDomain, IHaveAppClientId, IHaveUserPoolArn
+        public class CognitoConfig : Humidifier.Base.BaseSubResource, IHaveUserPoolDomain, IHaveAppClientId, IHaveIdentityPoolId, IHaveUserPoolArn
         {
             /// <summary>
             /// UserPoolDomain
@@ -163,6 +163,14 @@ namespace Humidifier.APIPortal
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? AppClientId { get; set; }
+            /// <summary>
+            /// IdentityPoolId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apiportal-portal-cognitoconfig.html#cfn-apiportal-portal-cognitoconfig-identitypoolid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? IdentityPoolId { get; set; }
             /// <summary>
             /// UserPoolArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apiportal-portal-cognitoconfig.html#cfn-apiportal-portal-cognitoconfig-userpoolarn

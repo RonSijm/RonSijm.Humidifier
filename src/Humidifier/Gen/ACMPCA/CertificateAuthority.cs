@@ -64,6 +64,14 @@ namespace Humidifier.ACMPCA
         /// PrimitiveType: String
         /// </summary>
         public dynamic KeyStorageSecurityStandard { get; set; }
+        /// <summary>
+        /// ServiceAffiliation
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-acmpca-certificateauthority.html#cfn-acmpca-certificateauthority-serviceaffiliation
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: ServiceAffiliation
+        /// </summary>
+        public Humidifier.ACMPCA.CertificateAuthorityTypes.ServiceAffiliation ServiceAffiliation { get; set; }
 
         /// <summary>
         /// Subject
@@ -480,6 +488,18 @@ namespace Humidifier.ACMPCA
             /// Type: CrlConfiguration
             /// </summary>
             public Humidifier.ACMPCA.CertificateAuthorityTypes.CrlConfiguration CrlConfiguration { get; set; }
+        }
+
+        public class ServiceAffiliation : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// ServiceAffiliationCode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-acmpca-certificateauthority-serviceaffiliation.html#cfn-acmpca-certificateauthority-serviceaffiliation-serviceaffiliationcode
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ServiceAffiliationCode { get; set; }
         }
 
         public class Subject : Humidifier.Base.BaseSubResource, IHaveTitle, IHaveState, IHaveSerialNumber, IHaveOrganization, IHaveCountry, IHaveCommonName, IHaveOrganizationalUnit, IHaveLocality, IHaveGivenName, IHaveGenerationQualifier, IHaveInitials, IHaveSurname, IHaveDistinguishedNameQualifier, IHavePseudonym

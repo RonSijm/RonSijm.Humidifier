@@ -86,6 +86,14 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public dynamic AdditionalModelRequestFields { get; set; }
             /// <summary>
+            /// PromptCachingConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-bedrockevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-bedrockevaluatormodelconfig-promptcachingconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PromptCachingConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration PromptCachingConfig { get; set; }
+            /// <summary>
             /// ModelId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-bedrockevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-bedrockevaluatormodelconfig-modelid
             /// Required: True
@@ -393,6 +401,14 @@ namespace Humidifier.BedrockAgentCore
             /// </summary>
             public dynamic TopP { get; set; }
             /// <summary>
+            /// PromptCachingConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig-promptcachingconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: PromptCachingConfiguration
+            /// </summary>
+            public Humidifier.BedrockAgentCore.EvaluatorTypes.PromptCachingConfiguration PromptCachingConfig { get; set; }
+            /// <summary>
             /// ModelId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig.html#cfn-bedrockagentcore-evaluator-openresponsesevaluatormodelconfig-modelid
             /// Required: True
@@ -400,6 +416,18 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public dynamic ModelId { get; set; }
+        }
+
+        public class PromptCachingConfiguration : Humidifier.Base.BaseSubResource, IHaveMode
+        {
+            /// <summary>
+            /// Mode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-evaluator-promptcachingconfiguration.html#cfn-bedrockagentcore-evaluator-promptcachingconfiguration-mode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Mode { get; set; }
         }
 
         public class RatingScale : Humidifier.Base.BaseSubResource

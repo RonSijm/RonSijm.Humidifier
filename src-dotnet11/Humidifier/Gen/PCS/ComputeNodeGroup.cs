@@ -3,7 +3,7 @@ namespace Humidifier.PCS
     using global::System.Collections.Generic;
     using ComputeNodeGroupTypes;
 
-    public class ComputeNodeGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveSshKeyName, IHaveClusterId, IHavePCSComputeNodeGroupTypesSpotOptionsSpotOptions, IHavePCSComputeNodeGroupTypesSlurmConfigurationSlurmConfiguration, IHaveLaunchTemplateMode, IHaveStringListOfSecurityGroupIds, IHaveStringListOfSubnetIds, IHaveName, IHavePCSComputeNodeGroupTypesNodeLifecycleActionsNodeLifecycleActions, IHavePCSComputeNodeGroupTypesScalingConfigurationScalingConfiguration, IHaveListOfPCSComputeNodeGroupTypesInstanceConfigInstanceConfigs, IHavePurchaseOption, IHavePCSComputeNodeGroupTypesCustomLaunchTemplateCustomLaunchTemplate, IHaveStringDictionaryOfTags, IHaveAmiId, IHaveIamInstanceProfileArn
+    public class ComputeNodeGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveSshKeyName, IHaveClusterId, IHavePCSComputeNodeGroupTypesSpotOptionsSpotOptions, IHavePCSComputeNodeGroupTypesSlurmConfigurationSlurmConfiguration, IHaveLaunchTemplateMode, IHaveStringListOfSecurityGroupIds, IHaveStringListOfSubnetIds, IHavePCSComputeNodeGroupTypesInstanceHealthChecksInstanceHealthChecks, IHaveName, IHavePCSComputeNodeGroupTypesNodeLifecycleActionsNodeLifecycleActions, IHavePCSComputeNodeGroupTypesScalingConfigurationScalingConfiguration, IHaveListOfPCSComputeNodeGroupTypesInstanceConfigInstanceConfigs, IHavePurchaseOption, IHavePCSComputeNodeGroupTypesCustomLaunchTemplateCustomLaunchTemplate, IHaveStringDictionaryOfTags, IHaveAmiId, IHaveIamInstanceProfileArn
     {
         public class Attributes
         {
@@ -76,6 +76,14 @@ namespace Humidifier.PCS
         /// </summary>
         [Required]
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SubnetIds { get; set; }
+        /// <summary>
+        /// InstanceHealthChecks
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-pcs-computenodegroup.html#cfn-pcs-computenodegroup-instancehealthchecks
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: InstanceHealthChecks
+        /// </summary>
+        public Union<Humidifier.PCS.ComputeNodeGroupTypes.InstanceHealthChecks, BaseFunction>? InstanceHealthChecks { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
         /// <summary>
         /// NodeLifecycleActions
@@ -173,6 +181,38 @@ namespace Humidifier.PCS
             public Union<string, BaseFunction>? TemplateId { get; set; }
         }
 
+        public class DeepHealthCheckOnStart : Humidifier.Base.BaseSubResource, IHaveRepairAction, IHaveProfile
+        {
+            /// <summary>
+            /// RepairAction
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-deephealthcheckonstart.html#cfn-pcs-computenodegroup-deephealthcheckonstart-repairaction
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RepairAction { get; set; }
+            /// <summary>
+            /// Profile
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-deephealthcheckonstart.html#cfn-pcs-computenodegroup-deephealthcheckonstart-profile
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Profile { get; set; }
+        }
+
+        public class DeepHealthChecks : Humidifier.Base.BaseSubResource, IHavePCSComputeNodeGroupTypesDeepHealthCheckOnStartOnStart
+        {
+            /// <summary>
+            /// OnStart
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-deephealthchecks.html#cfn-pcs-computenodegroup-deephealthchecks-onstart
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: DeepHealthCheckOnStart
+            /// </summary>
+            public Union<Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthCheckOnStart, BaseFunction>? OnStart { get; set; }
+        }
+
         public class ErrorInfo : Humidifier.Base.BaseSubResource, IHaveMessage, IHaveCode
         {
             /// <summary>
@@ -193,6 +233,26 @@ namespace Humidifier.PCS
             public Union<string, BaseFunction>? Code { get; set; }
         }
 
+        public class HealthMonitoring : Humidifier.Base.BaseSubResource, IHaveRepairAction, IHaveMode
+        {
+            /// <summary>
+            /// RepairAction
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-healthmonitoring.html#cfn-pcs-computenodegroup-healthmonitoring-repairaction
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RepairAction { get; set; }
+            /// <summary>
+            /// Mode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-healthmonitoring.html#cfn-pcs-computenodegroup-healthmonitoring-mode
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Mode { get; set; }
+        }
+
         public class InstanceConfig : Humidifier.Base.BaseSubResource, IHaveInstanceType
         {
             /// <summary>
@@ -203,6 +263,26 @@ namespace Humidifier.PCS
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? InstanceType { get; set; }
+        }
+
+        public class InstanceHealthChecks : Humidifier.Base.BaseSubResource, IHavePCSComputeNodeGroupTypesHealthMonitoringHealthMonitoring, IHavePCSComputeNodeGroupTypesDeepHealthChecksDeepHealthChecks
+        {
+            /// <summary>
+            /// HealthMonitoring
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-instancehealthchecks.html#cfn-pcs-computenodegroup-instancehealthchecks-healthmonitoring
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: HealthMonitoring
+            /// </summary>
+            public Union<Humidifier.PCS.ComputeNodeGroupTypes.HealthMonitoring, BaseFunction>? HealthMonitoring { get; set; }
+            /// <summary>
+            /// DeepHealthChecks
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-pcs-computenodegroup-instancehealthchecks.html#cfn-pcs-computenodegroup-instancehealthchecks-deephealthchecks
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DeepHealthChecks
+            /// </summary>
+            public Union<Humidifier.PCS.ComputeNodeGroupTypes.DeepHealthChecks, BaseFunction>? DeepHealthChecks { get; set; }
         }
 
         public class NodeLifecycleActions : Humidifier.Base.BaseSubResource, IHaveScriptCachingPolicy, IHavePCSComputeNodeGroupTypesNodeLifecycleStagesStages

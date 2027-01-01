@@ -506,6 +506,18 @@ namespace Humidifier.Deadline
             public Union<int, BaseFunction>? Min { get; set; }
         }
 
+        public class MultiRegionConfiguration : Humidifier.Base.BaseSubResource, IHaveDeadlineFleetTypesRegionSelectionConfigurationRegionSelection
+        {
+            /// <summary>
+            /// RegionSelection
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-multiregionconfiguration.html#cfn-deadline-fleet-multiregionconfiguration-regionselection
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: RegionSelectionConfiguration
+            /// </summary>
+            public Union<Humidifier.Deadline.FleetTypes.RegionSelectionConfiguration, BaseFunction>? RegionSelection { get; set; }
+        }
+
         public class PersistentVolumeConfiguration : Humidifier.Base.BaseSubResource, IHaveMountPath, IHaveSizeGiB_Integer, IHaveThroughputMiB_Integer, IHaveIops_Integer, IHaveLastUsedTtlHours_Integer
         {
             /// <summary>
@@ -550,6 +562,31 @@ namespace Humidifier.Deadline
             public Union<int, BaseFunction>? LastUsedTtlHours { get; set; }
         }
 
+        public class RegionConfiguration : Humidifier.Base.BaseSubResource, IHaveRegion
+        {
+            /// <summary>
+            /// Region
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-regionconfiguration.html#cfn-deadline-fleet-regionconfiguration-region
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Region { get; set; }
+        }
+
+        public class RegionSelectionConfiguration : Humidifier.Base.BaseSubResource, IHaveListOfDeadlineFleetTypesRegionConfigurationRegions
+        {
+            /// <summary>
+            /// Regions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-regionselectionconfiguration.html#cfn-deadline-fleet-regionselectionconfiguration-regions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: RegionConfiguration
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.Deadline.FleetTypes.RegionConfiguration>, IReadOnlyList<Union<Humidifier.Deadline.FleetTypes.RegionConfiguration, BaseFunction>>, BaseFunction>? Regions { get; set; }
+        }
+
         public class ServiceManagedEc2AutoScalingConfiguration : Humidifier.Base.BaseSubResource, IHaveStandbyWorkerCount_Integer, IHaveScaleOutWorkersPerMinute_Integer, IHaveWorkerIdleDurationSeconds_Integer
         {
             /// <summary>
@@ -578,7 +615,7 @@ namespace Humidifier.Deadline
             public Union<int, BaseFunction>? WorkerIdleDurationSeconds { get; set; }
         }
 
-        public class ServiceManagedEc2FleetConfiguration : Humidifier.Base.BaseSubResource, IHaveDeadlineFleetTypesPersistentVolumeConfigurationPersistentVolumeConfiguration, IHaveStorageProfileId, IHaveDeadlineFleetTypesServiceManagedEc2InstanceMarketOptionsInstanceMarketOptions, IHaveDeadlineFleetTypesServiceManagedEc2InstanceCapabilitiesInstanceCapabilities, IHaveDeadlineFleetTypesVpcConfigurationVpcConfiguration, IHaveDeadlineFleetTypesServiceManagedEc2AutoScalingConfigurationAutoScalingConfiguration
+        public class ServiceManagedEc2FleetConfiguration : Humidifier.Base.BaseSubResource, IHaveDeadlineFleetTypesPersistentVolumeConfigurationPersistentVolumeConfiguration, IHaveStorageProfileId, IHaveDeadlineFleetTypesServiceManagedEc2InstanceMarketOptionsInstanceMarketOptions, IHaveDeadlineFleetTypesMultiRegionConfigurationMultiRegionConfiguration, IHaveDeadlineFleetTypesServiceManagedEc2InstanceCapabilitiesInstanceCapabilities, IHaveDeadlineFleetTypesVpcConfigurationVpcConfiguration, IHaveDeadlineFleetTypesServiceManagedEc2AutoScalingConfigurationAutoScalingConfiguration
         {
             /// <summary>
             /// PersistentVolumeConfiguration
@@ -604,6 +641,14 @@ namespace Humidifier.Deadline
             /// Type: ServiceManagedEc2InstanceMarketOptions
             /// </summary>
             public Union<Humidifier.Deadline.FleetTypes.ServiceManagedEc2InstanceMarketOptions, BaseFunction>? InstanceMarketOptions { get; set; }
+            /// <summary>
+            /// MultiRegionConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-servicemanagedec2fleetconfiguration.html#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-multiregionconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MultiRegionConfiguration
+            /// </summary>
+            public Union<Humidifier.Deadline.FleetTypes.MultiRegionConfiguration, BaseFunction>? MultiRegionConfiguration { get; set; }
             /// <summary>
             /// InstanceCapabilities
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-fleet-servicemanagedec2fleetconfiguration.html#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-instancecapabilities

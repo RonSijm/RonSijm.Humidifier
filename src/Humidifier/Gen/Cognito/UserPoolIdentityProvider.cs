@@ -1,6 +1,7 @@
 namespace Humidifier.Cognito
 {
     using global::System.Collections.Generic;
+    using UserPoolIdentityProviderTypes;
 
     public class UserPoolIdentityProvider : Humidifier.Base.BaseResource, IHaveUserPoolId, IHaveProviderType, IHaveProviderName
     {
@@ -34,6 +35,14 @@ namespace Humidifier.Cognito
         /// PrimitiveItemType: String
         /// </summary>
         public Dictionary<string, dynamic> AttributeMapping { get; set; }
+        /// <summary>
+        /// AcrMapping
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolidentityprovider.html#cfn-cognito-userpoolidentityprovider-acrmapping
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: AcrMapping
+        /// </summary>
+        public Humidifier.Cognito.UserPoolIdentityProviderTypes.AcrMapping AcrMapping { get; set; }
 
         /// <summary>
         /// ProviderDetails
@@ -64,5 +73,44 @@ namespace Humidifier.Cognito
         /// PrimitiveItemType: String
         /// </summary>
         public dynamic IdpIdentifiers { get; set; }
+    }
+
+    namespace UserPoolIdentityProviderTypes
+    {
+        public class AcrMapping : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// Level4
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolidentityprovider-acrmapping.html#cfn-cognito-userpoolidentityprovider-acrmapping-level4
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Level4 { get; set; }
+            /// <summary>
+            /// Level2
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolidentityprovider-acrmapping.html#cfn-cognito-userpoolidentityprovider-acrmapping-level2
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Level2 { get; set; }
+            /// <summary>
+            /// Level3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolidentityprovider-acrmapping.html#cfn-cognito-userpoolidentityprovider-acrmapping-level3
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Level3 { get; set; }
+            /// <summary>
+            /// Level1
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpoolidentityprovider-acrmapping.html#cfn-cognito-userpoolidentityprovider-acrmapping-level1
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Level1 { get; set; }
+        }
     }
 }

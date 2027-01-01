@@ -1,6 +1,7 @@
 namespace Humidifier.RAM
 {
     using global::System.Collections.Generic;
+    using PermissionAssociationTypes;
 
     public class PermissionAssociation : Humidifier.Base.BaseResource
     {
@@ -43,5 +44,38 @@ namespace Humidifier.RAM
         /// </summary>
         [Required]
         public dynamic PermissionArn { get; set; }
+        /// <summary>
+        /// PermissionTemplateParameters
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permissionassociation.html#cfn-ram-permissionassociation-permissiontemplateparameters
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: PermissionTemplateParameter
+        /// </summary>
+        public List<Humidifier.RAM.PermissionAssociationTypes.PermissionTemplateParameter> PermissionTemplateParameters { get; set; }
+    }
+
+    namespace PermissionAssociationTypes
+    {
+        public class PermissionTemplateParameter : Humidifier.Base.BaseSubResource, IHaveName, IHaveValues
+        {
+            /// <summary>
+            /// Values
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permissionassociation-permissiontemplateparameter.html#cfn-ram-permissionassociation-permissiontemplateparameter-values
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic Values { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permissionassociation-permissiontemplateparameter.html#cfn-ram-permissionassociation-permissiontemplateparameter-name
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Name { get; set; }
+        }
     }
 }

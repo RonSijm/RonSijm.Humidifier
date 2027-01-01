@@ -243,11 +243,6 @@ public class AWS
         public const string InstrumentationConfig = "AWS::ApplicationSignals::InstrumentationConfig";
         public const string ServiceLevelObjective = "AWS::ApplicationSignals::ServiceLevelObjective";
     }
-    public class Artifact
-    {
-        public const string ComplianceInquiry = "AWS::Artifact::ComplianceInquiry";
-        public const string Report = "AWS::Artifact::Report";
-    }
     public class Assurance
     {
         public const string Environment = "AWS::Assurance::Environment";
@@ -265,7 +260,6 @@ public class AWS
     public class AuditManager
     {
         public const string Assessment = "AWS::AuditManager::Assessment";
-        public const string AssessmentFramework = "AWS::AuditManager::AssessmentFramework";
     }
     public class AutoScaling
     {
@@ -312,6 +306,13 @@ public class AWS
         public const string RestoreTestingPlan = "AWS::Backup::RestoreTestingPlan";
         public const string RestoreTestingSelection = "AWS::Backup::RestoreTestingSelection";
         public const string TieringConfiguration = "AWS::Backup::TieringConfiguration";
+    }
+    public class BackupExternal
+    {
+        public const string Appliance = "AWS::BackupExternal::Appliance";
+        public const string ApplianceNode = "AWS::BackupExternal::ApplianceNode";
+        public const string ResourceProvider = "AWS::BackupExternal::ResourceProvider";
+        public const string ResourceTarget = "AWS::BackupExternal::ResourceTarget";
     }
     public class BackupGateway
     {
@@ -550,6 +551,7 @@ public class AWS
         public const string Stack = "AWS::CloudFormation::Stack";
         public const string StackSet = "AWS::CloudFormation::StackSet";
         public const string TypeActivation = "AWS::CloudFormation::TypeActivation";
+        public const string TypePolicy = "AWS::CloudFormation::TypePolicy";
         public const string WaitCondition = "AWS::CloudFormation::WaitCondition";
         public const string WaitConditionHandle = "AWS::CloudFormation::WaitConditionHandle";
     }
@@ -704,10 +706,6 @@ public class AWS
         public const string UserPoolUser = "AWS::Cognito::UserPoolUser";
         public const string UserPoolUserToGroupAttachment = "AWS::Cognito::UserPoolUserToGroupAttachment";
     }
-    public class CognitoSync
-    {
-        public const string Dataset = "AWS::CognitoSync::Dataset";
-    }
     public class Comprehend
     {
         public const string DocumentClassificationJob = "AWS::Comprehend::DocumentClassificationJob";
@@ -745,8 +743,11 @@ public class AWS
     {
         public const string AWSManagedView = "AWS::Connect::AWSManagedView";
         public const string AgentStatus = "AWS::Connect::AgentStatus";
+        public const string AnalyticsDashboard = "AWS::Connect::AnalyticsDashboard";
+        public const string AnalyticsWidget = "AWS::Connect::AnalyticsWidget";
         public const string ApprovedOrigin = "AWS::Connect::ApprovedOrigin";
         public const string ContactFlow = "AWS::Connect::ContactFlow";
+        public const string ContactFlowAlias = "AWS::Connect::ContactFlowAlias";
         public const string ContactFlowModule = "AWS::Connect::ContactFlowModule";
         public const string ContactFlowModuleAlias = "AWS::Connect::ContactFlowModuleAlias";
         public const string ContactFlowModuleVersion = "AWS::Connect::ContactFlowModuleVersion";
@@ -791,6 +792,8 @@ public class AWS
     public class ConnectCampaignsV2
     {
         public const string Campaign = "AWS::ConnectCampaignsV2::Campaign";
+        public const string InstanceIntegration = "AWS::ConnectCampaignsV2::InstanceIntegration";
+        public const string InstanceOnboarding = "AWS::ConnectCampaignsV2::InstanceOnboarding";
     }
     public class ControlCatalog
     {
@@ -863,6 +866,7 @@ public class AWS
     public class DSQL
     {
         public const string Cluster = "AWS::DSQL::Cluster";
+        public const string Stream = "AWS::DSQL::Stream";
     }
     public class DataBrew
     {
@@ -993,6 +997,7 @@ public class AWS
     }
     public class DynamoDB
     {
+        public const string Backup = "AWS::DynamoDB::Backup";
         public const string Export = "AWS::DynamoDB::Export";
         public const string GlobalTable = "AWS::DynamoDB::GlobalTable";
         public const string Stream = "AWS::DynamoDB::Stream";
@@ -1080,7 +1085,6 @@ public class AWS
         public const string RouteServerPeer = "AWS::EC2::RouteServerPeer";
         public const string RouteServerPropagation = "AWS::EC2::RouteServerPropagation";
         public const string RouteTable = "AWS::EC2::RouteTable";
-        public const string SecondaryNetwork = "AWS::EC2::SecondaryNetwork";
         public const string SecurityGroup = "AWS::EC2::SecurityGroup";
         public const string SecurityGroupEgress = "AWS::EC2::SecurityGroupEgress";
         public const string SecurityGroupIngress = "AWS::EC2::SecurityGroupIngress";
@@ -1518,6 +1522,8 @@ public class AWS
         public const string UserPolicy = "AWS::IAM::UserPolicy";
         public const string UserToGroupAddition = "AWS::IAM::UserToGroupAddition";
         public const string VirtualMFADevice = "AWS::IAM::VirtualMFADevice";
+        public const string WorkloadIdentityProvider = "AWS::IAM::WorkloadIdentityProvider";
+        public const string WorkloadIdentityTemplate = "AWS::IAM::WorkloadIdentityTemplate";
     }
     public class IVS
     {
@@ -1777,6 +1783,7 @@ public class AWS
         public const string EventInvokeConfig = "AWS::Lambda::EventInvokeConfig";
         public const string EventSourceMapping = "AWS::Lambda::EventSourceMapping";
         public const string Function = "AWS::Lambda::Function";
+        public const string Layer = "AWS::Lambda::Layer";
         public const string LayerVersion = "AWS::Lambda::LayerVersion";
         public const string LayerVersionPermission = "AWS::Lambda::LayerVersionPermission";
         public const string MicrovmImage = "AWS::Lambda::MicrovmImage";
@@ -1815,10 +1822,6 @@ public class AWS
     public class LicenseManagerLinuxSubscriptions
     {
         public const string SubscriptionProvider = "AWS::LicenseManagerLinuxSubscriptions::SubscriptionProvider";
-    }
-    public class LicenseManagerUserSubscriptions
-    {
-        public const string LicenseServerEndpoint = "AWS::LicenseManagerUserSubscriptions::LicenseServerEndpoint";
     }
     public class Lightsail
     {
@@ -2128,6 +2131,8 @@ public class AWS
     }
     public class ODB
     {
+        public const string AutonomousDatabase = "AWS::ODB::AutonomousDatabase";
+        public const string AutonomousDatabaseBackup = "AWS::ODB::AutonomousDatabaseBackup";
         public const string CloudAutonomousVmCluster = "AWS::ODB::CloudAutonomousVmCluster";
         public const string CloudExadataInfrastructure = "AWS::ODB::CloudExadataInfrastructure";
         public const string CloudVmCluster = "AWS::ODB::CloudVmCluster";
@@ -2147,6 +2152,7 @@ public class AWS
     }
     public class ObservabilityAdmin
     {
+        public const string Connector = "AWS::ObservabilityAdmin::Connector";
         public const string DatasetIntegration = "AWS::ObservabilityAdmin::DatasetIntegration";
         public const string OrganizationCentralizationRule = "AWS::ObservabilityAdmin::OrganizationCentralizationRule";
         public const string OrganizationTelemetryRule = "AWS::ObservabilityAdmin::OrganizationTelemetryRule";
@@ -2479,9 +2485,11 @@ public class AWS
     public class ResilienceHubV2
     {
         public const string Policy = "AWS::ResilienceHubV2::Policy";
+        public const string ScoringConfiguration = "AWS::ResilienceHubV2::ScoringConfiguration";
         public const string Service = "AWS::ResilienceHubV2::Service";
         public const string ServiceFunction = "AWS::ResilienceHubV2::ServiceFunction";
         public const string System = "AWS::ResilienceHubV2::System";
+        public const string TestTemplate = "AWS::ResilienceHubV2::TestTemplate";
         public const string UserJourney = "AWS::ResilienceHubV2::UserJourney";
     }
     public class ResourceExplorer2
@@ -2791,7 +2799,6 @@ public class AWS
         public const string ModelPackageGroup = "AWS::SageMaker::ModelPackageGroup";
         public const string ModelQualityJobDefinition = "AWS::SageMaker::ModelQualityJobDefinition";
         public const string MonitoringSchedule = "AWS::SageMaker::MonitoringSchedule";
-        public const string MonitoringScheduleAlert = "AWS::SageMaker::MonitoringScheduleAlert";
         public const string NotebookInstance = "AWS::SageMaker::NotebookInstance";
         public const string NotebookInstanceLifecycleConfig = "AWS::SageMaker::NotebookInstanceLifecycleConfig";
         public const string OptimizationJob = "AWS::SageMaker::OptimizationJob";

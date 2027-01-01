@@ -7,6 +7,7 @@ namespace Humidifier.Logs
         public class Attributes
         {
             public static string Arn =  "Arn" ;
+            public static string LogGroupArn =  "LogGroupArn" ;
         }
 
         public override string AWSTypeName { get => AWS.Logs.LogGroup; }

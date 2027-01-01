@@ -22,6 +22,14 @@ namespace Humidifier.CloudWatch
         /// </summary>
         public List<Humidifier.CloudWatch.OTelEnrichmentTypes.OTelEnrichmentMetricSelector> IncludeFilters { get; set; }
         /// <summary>
+        /// EnableTagEnrichment
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-otelenrichment.html#cfn-cloudwatch-otelenrichment-enabletagenrichment
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public dynamic EnableTagEnrichment { get; set; }
+        /// <summary>
         /// ExcludeFilters
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudwatch-otelenrichment.html#cfn-cloudwatch-otelenrichment-excludefilters
         /// Required: False

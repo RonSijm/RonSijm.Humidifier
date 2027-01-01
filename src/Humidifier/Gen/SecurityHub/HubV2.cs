@@ -13,6 +13,14 @@ namespace Humidifier.SecurityHub
 
         public override string AWSTypeName { get => AWS.SecurityHub.HubV2; }
         /// <summary>
+        /// SecurityHubPlan
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-hubv2.html#cfn-securityhub-hubv2-securityhubplan
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic SecurityHubPlan { get; set; }
+        /// <summary>
         /// NetworkScanning
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-securityhub-hubv2.html#cfn-securityhub-hubv2-networkscanning
         /// Required: False

@@ -38,6 +38,14 @@ namespace Humidifier.BedrockAgentCore
         [Required]
         public dynamic AuthorizerType { get; set; }
         /// <summary>
+        /// WorkloadIdentityTemplateArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-workloadidentitytemplatearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic WorkloadIdentityTemplateArn { get; set; }
+        /// <summary>
         /// DomainOverride
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-domainoverride
         /// Required: False
@@ -93,7 +101,7 @@ namespace Humidifier.BedrockAgentCore
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-gateway.html#cfn-bedrockagentcore-gateway-protocoltype
         /// Required: False
         /// UpdateType: Mutable
-        /// PrimitiveType: Json
+        /// PrimitiveType: String
         /// </summary>
         public dynamic ProtocolType { get; set; }
         /// <summary>
@@ -495,6 +503,14 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public dynamic SupportedVersions { get; set; }
+            /// <summary>
+            /// ListingFailureMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-mcpgatewayconfiguration.html#cfn-bedrockagentcore-gateway-mcpgatewayconfiguration-listingfailuremode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic ListingFailureMode { get; set; }
             /// <summary>
             /// Instructions
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-gateway-mcpgatewayconfiguration.html#cfn-bedrockagentcore-gateway-mcpgatewayconfiguration-instructions

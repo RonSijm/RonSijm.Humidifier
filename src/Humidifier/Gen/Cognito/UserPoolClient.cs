@@ -8,6 +8,7 @@ namespace Humidifier.Cognito
         public class Attributes
         {
             public static string ClientSecret =  "ClientSecret" ;
+            public static string ClientSecretArn =  "ClientSecretArn" ;
             public static string ClientId =  "ClientId" ;
             public static string Name =  "Name" ;
         }
@@ -79,6 +80,14 @@ namespace Humidifier.Cognito
         /// PrimitiveItemType: String
         /// </summary>
         public dynamic AllowedOAuthScopes { get; set; }
+        /// <summary>
+        /// PublishSecretsInAWSSecretsManager
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolclient.html#cfn-cognito-userpoolclient-publishsecretsinawssecretsmanager
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public dynamic PublishSecretsInAWSSecretsManager { get; set; }
         /// <summary>
         /// TokenValidityUnits
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolclient.html#cfn-cognito-userpoolclient-tokenvalidityunits

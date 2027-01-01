@@ -43,6 +43,34 @@ namespace Humidifier.Route53Resolver
 
     namespace FirewallRuleGroupTypes
     {
+        public class AutoAllowlistConfig : Humidifier.Base.BaseSubResource, IHaveImportFromFirewallDomainListId, IHaveAutoAllowlistFirewallDomainListId, IHaveInitialDataTimeframeHours_Integer
+        {
+            /// <summary>
+            /// ImportFromFirewallDomainListId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-importfromfirewalldomainlistid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ImportFromFirewallDomainListId { get; set; }
+            /// <summary>
+            /// AutoAllowlistFirewallDomainListId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-autoallowlistfirewalldomainlistid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AutoAllowlistFirewallDomainListId { get; set; }
+            /// <summary>
+            /// InitialDataTimeframeHours
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.html#cfn-route53resolver-firewallrulegroup-autoallowlistconfig-initialdatatimeframehours
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? InitialDataTimeframeHours { get; set; }
+        }
+
         public class FirewallAdvancedContentCategoryConfig : Humidifier.Base.BaseSubResource, IHaveCategory
         {
             /// <summary>
@@ -183,7 +211,7 @@ namespace Humidifier.Route53Resolver
             public Union<string, BaseFunction>? FirewallDomainRedirectionAction { get; set; }
         }
 
-        public class FirewallRuleType : Humidifier.Base.BaseSubResource, IHaveRoute53ResolverFirewallRuleGroupTypesFirewallAdvancedThreatCategoryConfigFirewallAdvancedThreatCategory, IHaveRoute53ResolverFirewallRuleGroupTypesPartnerThreatProtectionConfigPartnerThreatProtection, IHaveRoute53ResolverFirewallRuleGroupTypesFirewallAdvancedContentCategoryConfigFirewallAdvancedContentCategory
+        public class FirewallRuleType : Humidifier.Base.BaseSubResource, IHaveRoute53ResolverFirewallRuleGroupTypesFirewallAdvancedThreatCategoryConfigFirewallAdvancedThreatCategory, IHaveRoute53ResolverFirewallRuleGroupTypesPartnerThreatProtectionConfigPartnerThreatProtection, IHaveRoute53ResolverFirewallRuleGroupTypesFirewallAdvancedContentCategoryConfigFirewallAdvancedContentCategory, IHaveRoute53ResolverFirewallRuleGroupTypesAutoAllowlistConfigAutoAllowlist
         {
             /// <summary>
             /// FirewallAdvancedThreatCategory
@@ -209,6 +237,14 @@ namespace Humidifier.Route53Resolver
             /// Type: FirewallAdvancedContentCategoryConfig
             /// </summary>
             public Union<Humidifier.Route53Resolver.FirewallRuleGroupTypes.FirewallAdvancedContentCategoryConfig, BaseFunction>? FirewallAdvancedContentCategory { get; set; }
+            /// <summary>
+            /// AutoAllowlist
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-firewallrulegroup-firewallruletype.html#cfn-route53resolver-firewallrulegroup-firewallruletype-autoallowlist
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: AutoAllowlistConfig
+            /// </summary>
+            public Union<Humidifier.Route53Resolver.FirewallRuleGroupTypes.AutoAllowlistConfig, BaseFunction>? AutoAllowlist { get; set; }
         }
 
         public class PartnerThreatProtectionConfig : Humidifier.Base.BaseSubResource, IHavePartner

@@ -3,7 +3,7 @@ namespace Humidifier.Timestream
     using global::System.Collections.Generic;
     using InfluxDBClusterTypes;
 
-    public class InfluxDBCluster : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDbParameterGroupIdentifier, IHaveOrganization, IHaveKmsKeyId, IHavePort_Integer, IHaveDbInstanceType, IHaveStringListOfVpcSubnetIds, IHaveFailoverMode, IHaveDeploymentType, IHaveName, IHaveAllocatedStorage_Integer, IHaveDbStorageType, IHaveTimestreamInfluxDBClusterTypesLogDeliveryConfigurationLogDeliveryConfiguration, IHaveUsername, IHaveBucket, IHaveStringListOfVpcSecurityGroupIds, IHaveNetworkType, IHavePubliclyAccessible_Boolean, IHaveTimestreamInfluxDBClusterTypesMaintenanceScheduleMaintenanceSchedule, IHavePassword
+    public class InfluxDBCluster : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDbParameterGroupIdentifier, IHaveOrganization, IHaveKmsKeyId, IHavePort_Integer, IHaveDbInstanceType, IHaveStringListOfVpcSubnetIds, IHaveFailoverMode, IHaveDeploymentType, IHaveName, IHaveAllocatedStorage_Integer, IHaveDbStorageType, IHaveTimestreamInfluxDBClusterTypesLogDeliveryConfigurationLogDeliveryConfiguration, IHaveUsername, IHaveBucket, IHaveStringListOfVpcSecurityGroupIds, IHaveNetworkType, IHavePubliclyAccessible_Boolean, IHaveTimestreamInfluxDBClusterTypesMaintenanceScheduleMaintenanceSchedule, IHaveTimestreamInfluxDBClusterTypesDeploymentConfigurationDeploymentConfiguration, IHavePassword
     {
         public class Attributes
         {
@@ -170,6 +170,14 @@ namespace Humidifier.Timestream
         /// </summary>
         public Union<Humidifier.Timestream.InfluxDBClusterTypes.MaintenanceSchedule, BaseFunction>? MaintenanceSchedule { get; set; }
         /// <summary>
+        /// DeploymentConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-timestream-influxdbcluster.html#cfn-timestream-influxdbcluster-deploymentconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DeploymentConfiguration
+        /// </summary>
+        public Union<Humidifier.Timestream.InfluxDBClusterTypes.DeploymentConfiguration, BaseFunction>? DeploymentConfiguration { get; set; }
+        /// <summary>
         /// Password
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-timestream-influxdbcluster.html#cfn-timestream-influxdbcluster-password
         /// Required: False
@@ -181,6 +189,31 @@ namespace Humidifier.Timestream
 
     namespace InfluxDBClusterTypes
     {
+        public class DeploymentConfiguration : Humidifier.Base.BaseSubResource, IHaveTimestreamInfluxDBClusterTypesInfluxDBv3EnterpriseDeploymentConfigurationInfluxDBv3Enterprise
+        {
+            /// <summary>
+            /// InfluxDBv3Enterprise
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-deploymentconfiguration.html#cfn-timestream-influxdbcluster-deploymentconfiguration-influxdbv3enterprise
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: InfluxDBv3EnterpriseDeploymentConfiguration
+            /// </summary>
+            public Union<Humidifier.Timestream.InfluxDBClusterTypes.InfluxDBv3EnterpriseDeploymentConfiguration, BaseFunction>? InfluxDBv3Enterprise { get; set; }
+        }
+
+        public class InfluxDBv3EnterpriseDeploymentConfiguration : Humidifier.Base.BaseSubResource, IHaveListOfTimestreamInfluxDBClusterTypesNodeGroupNodeGroups
+        {
+            /// <summary>
+            /// NodeGroups
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-influxdbv3enterprisedeploymentconfiguration.html#cfn-timestream-influxdbcluster-influxdbv3enterprisedeploymentconfiguration-nodegroups
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: NodeGroup
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup>, IReadOnlyList<Union<Humidifier.Timestream.InfluxDBClusterTypes.NodeGroup, BaseFunction>>, BaseFunction>? NodeGroups { get; set; }
+        }
+
         public class LogDeliveryConfiguration : Humidifier.Base.BaseSubResource, IHaveTimestreamInfluxDBClusterTypesS3ConfigurationS3Configuration
         {
             /// <summary>
@@ -231,6 +264,35 @@ namespace Humidifier.Timestream
             /// PrimitiveType: Integer
             /// </summary>
             public Union<int, BaseFunction>? Count { get; set; }
+        }
+
+        public class NodeGroup : Humidifier.Base.BaseSubResource, IHaveStringListOfInstanceModes, IHaveCount_Integer, IHaveInstanceType
+        {
+            /// <summary>
+            /// InstanceModes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-instancemodes
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? InstanceModes { get; set; }
+            /// <summary>
+            /// Count
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-count
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? Count { get; set; }
+            /// <summary>
+            /// InstanceType
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-timestream-influxdbcluster-nodegroup.html#cfn-timestream-influxdbcluster-nodegroup-instancetype
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? InstanceType { get; set; }
         }
 
         public class S3Configuration : Humidifier.Base.BaseSubResource, IHaveBucketName, IHaveEnabled_Boolean

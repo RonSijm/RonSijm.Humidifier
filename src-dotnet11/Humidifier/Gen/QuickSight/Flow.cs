@@ -3,7 +3,7 @@ namespace Humidifier.QuickSight
     using global::System.Collections.Generic;
     using FlowTypes;
 
-    public class Flow : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAwsAccountId, IHaveListOfQuickSightFlowTypesPermissionPermissions, IHaveFlowDefinition_Json, IHaveName
+    public class Flow : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveDescription, IHaveAwsAccountId, IHaveListOfQuickSightFlowTypesPermissionPermissions, IHaveFlowDefinition_Json, IHaveListOfQuickSightFlowTypesFlowTagTags, IHaveName
     {
         public class Attributes
         {
@@ -53,11 +53,40 @@ namespace Humidifier.QuickSight
         /// </summary>
         [Required]
         public Union<object, BaseFunction>? FlowDefinition { get; set; }
+        /// <summary>
+        /// Tags
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-quicksight-flow.html#cfn-quicksight-flow-tags
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: FlowTag
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.QuickSight.FlowTypes.FlowTag>, IReadOnlyList<Union<Humidifier.QuickSight.FlowTypes.FlowTag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         public Union<string, BaseFunction>? Name { get => GivenName; set => GivenName = value; }
     }
 
     namespace FlowTypes
     {
+        public class FlowTag : Humidifier.Base.BaseSubResource, IHaveValue, IHaveKey
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-flow-flowtag.html#cfn-quicksight-flow-flowtag-value
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Value { get; set; }
+            /// <summary>
+            /// Key
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-quicksight-flow-flowtag.html#cfn-quicksight-flow-flowtag-key
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Key { get; set; }
+        }
+
         public class Permission : Humidifier.Base.BaseSubResource, IHaveStringListOfActions, IHavePrincipal
         {
             /// <summary>

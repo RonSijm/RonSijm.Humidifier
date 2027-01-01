@@ -3,11 +3,12 @@ namespace Humidifier.Cognito
     using global::System.Collections.Generic;
     using UserPoolClientTypes;
 
-    public class UserPoolClient : Humidifier.Base.BaseResource, IHaveCognitoUserPoolClientTypesAnalyticsConfigurationAnalyticsConfiguration, IHaveGenerateSecret_Boolean, IHaveStringListOfCallbackURLs, IHaveEnablePropagateAdditionalUserContextData_Boolean, IHaveIdTokenValidity_Integer, IHaveAuthSessionValidity_Integer, IHaveCognitoUserPoolClientTypesRefreshTokenRotationRefreshTokenRotation, IHaveStringListOfAllowedOAuthScopes, IHaveCognitoUserPoolClientTypesTokenValidityUnitsTokenValidityUnits, IHaveStringListOfReadAttributes, IHaveAllowedOAuthFlowsUserPoolClient_Boolean, IHaveDefaultRedirectURI, IHaveStringListOfSupportedIdentityProviders, IHaveClientName, IHaveUserPoolId, IHaveStringListOfAllowedOAuthFlows, IHaveStringListOfExplicitAuthFlows, IHaveStringListOfLogoutURLs, IHaveAccessTokenValidity_Integer, IHaveRefreshTokenValidity_Integer, IHaveStringListOfWriteAttributes, IHavePreventUserExistenceErrors, IHaveEnableTokenRevocation_Boolean
+    public class UserPoolClient : Humidifier.Base.BaseResource, IHaveCognitoUserPoolClientTypesAnalyticsConfigurationAnalyticsConfiguration, IHaveGenerateSecret_Boolean, IHaveStringListOfCallbackURLs, IHaveEnablePropagateAdditionalUserContextData_Boolean, IHaveIdTokenValidity_Integer, IHaveAuthSessionValidity_Integer, IHaveCognitoUserPoolClientTypesRefreshTokenRotationRefreshTokenRotation, IHaveStringListOfAllowedOAuthScopes, IHavePublishSecretsInAWSSecretsManager_Boolean, IHaveCognitoUserPoolClientTypesTokenValidityUnitsTokenValidityUnits, IHaveStringListOfReadAttributes, IHaveAllowedOAuthFlowsUserPoolClient_Boolean, IHaveDefaultRedirectURI, IHaveStringListOfSupportedIdentityProviders, IHaveClientName, IHaveUserPoolId, IHaveStringListOfAllowedOAuthFlows, IHaveStringListOfExplicitAuthFlows, IHaveStringListOfLogoutURLs, IHaveAccessTokenValidity_Integer, IHaveRefreshTokenValidity_Integer, IHaveStringListOfWriteAttributes, IHavePreventUserExistenceErrors, IHaveEnableTokenRevocation_Boolean
     {
         public class Attributes
         {
             public static string ClientSecret =  "ClientSecret" ;
+            public static string ClientSecretArn =  "ClientSecretArn" ;
             public static string ClientId =  "ClientId" ;
             public static string Name =  "Name" ;
         }
@@ -79,6 +80,14 @@ namespace Humidifier.Cognito
         /// PrimitiveItemType: String
         /// </summary>
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? AllowedOAuthScopes { get; set; }
+        /// <summary>
+        /// PublishSecretsInAWSSecretsManager
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolclient.html#cfn-cognito-userpoolclient-publishsecretsinawssecretsmanager
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: Boolean
+        /// </summary>
+        public Union<bool, BaseFunction>? PublishSecretsInAWSSecretsManager { get; set; }
         /// <summary>
         /// TokenValidityUnits
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cognito-userpoolclient.html#cfn-cognito-userpoolclient-tokenvalidityunits

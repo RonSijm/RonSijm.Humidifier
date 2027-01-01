@@ -104,6 +104,14 @@ namespace Humidifier.DynamoDB
         /// </summary>
         public List<Humidifier.DynamoDB.TableTypes.AttributeDefinition> AttributeDefinitions { get; set; }
         /// <summary>
+        /// BillingMode
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-billingmode
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic BillingMode { get; set; }
+        /// <summary>
         /// GlobalSecondaryIndexes
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-globalsecondaryindexes
         /// Required: False
@@ -113,14 +121,6 @@ namespace Humidifier.DynamoDB
         /// </summary>
         public List<Humidifier.DynamoDB.TableTypes.GlobalSecondaryIndex> GlobalSecondaryIndexes { get; set; }
         /// <summary>
-        /// BillingMode
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-billingmode
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic BillingMode { get; set; }
-        /// <summary>
         /// ResourcePolicy
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-resourcepolicy
         /// Required: False
@@ -128,15 +128,6 @@ namespace Humidifier.DynamoDB
         /// Type: ResourcePolicy
         /// </summary>
         public Humidifier.DynamoDB.TableTypes.ResourcePolicy ResourcePolicy { get; set; }
-        /// <summary>
-        /// LocalSecondaryIndexes
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-localsecondaryindexes
-        /// Required: False
-        /// UpdateType: Mutable
-        /// Type: List
-        /// ItemType: LocalSecondaryIndex
-        /// </summary>
-        public List<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex> LocalSecondaryIndexes { get; set; }
 
         /// <summary>
         /// KeySchema
@@ -148,6 +139,15 @@ namespace Humidifier.DynamoDB
         /// </summary>
         [Required]
         public List<Humidifier.DynamoDB.TableTypes.KeySchema> KeySchema { get; set; }
+        /// <summary>
+        /// LocalSecondaryIndexes
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-localsecondaryindexes
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: LocalSecondaryIndex
+        /// </summary>
+        public List<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex> LocalSecondaryIndexes { get; set; }
         /// <summary>
         /// DeletionProtectionEnabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-deletionprotectionenabled

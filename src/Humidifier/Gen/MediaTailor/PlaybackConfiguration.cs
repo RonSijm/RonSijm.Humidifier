@@ -597,6 +597,15 @@ namespace Humidifier.MediaTailor
             /// PrimitiveItemType: String
             /// </summary>
             public dynamic ExcludeEventTypes { get; set; }
+            /// <summary>
+            /// PublishOptInEventTypes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-playbackconfiguration-manifestserviceinteractionlog.html#cfn-mediatailor-playbackconfiguration-manifestserviceinteractionlog-publishoptineventtypes
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public dynamic PublishOptInEventTypes { get; set; }
         }
 
         public class PreRollAdDecisionServerConfiguration : Humidifier.Base.BaseSubResource

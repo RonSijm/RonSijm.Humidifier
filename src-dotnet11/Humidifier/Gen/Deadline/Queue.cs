@@ -111,7 +111,7 @@ namespace Humidifier.Deadline
 
     namespace QueueTypes
     {
-        public class JobAttachmentSettings : Humidifier.Base.BaseSubResource, IHaveRootPrefix, IHaveS3BucketName
+        public class JobAttachmentSettings : Humidifier.Base.BaseSubResource, IHaveRootPrefix, IHaveS3BucketName, IHaveDeadlineQueueTypesMultiRegionJobAttachmentSettingsMultiRegionSettings
         {
             /// <summary>
             /// RootPrefix
@@ -129,6 +129,14 @@ namespace Humidifier.Deadline
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? S3BucketName { get; set; }
+            /// <summary>
+            /// MultiRegionSettings
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-jobattachmentsettings.html#cfn-deadline-queue-jobattachmentsettings-multiregionsettings
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: MultiRegionJobAttachmentSettings
+            /// </summary>
+            public Union<Humidifier.Deadline.QueueTypes.MultiRegionJobAttachmentSettings, BaseFunction>? MultiRegionSettings { get; set; }
         }
 
         public class JobRunAsUser : Humidifier.Base.BaseSubResource, IHaveRunAs, IHaveDeadlineQueueTypesPosixUserPosix, IHaveDeadlineQueueTypesWindowsUserWindows
@@ -157,6 +165,19 @@ namespace Humidifier.Deadline
             /// Type: WindowsUser
             /// </summary>
             public Union<Humidifier.Deadline.QueueTypes.WindowsUser, BaseFunction>? Windows { get; set; }
+        }
+
+        public class MultiRegionJobAttachmentSettings : Humidifier.Base.BaseSubResource, IHaveListOfDeadlineQueueTypesRegionalJobAttachmentSettingRegions
+        {
+            /// <summary>
+            /// Regions
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-multiregionjobattachmentsettings.html#cfn-deadline-queue-multiregionjobattachmentsettings-regions
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: RegionalJobAttachmentSetting
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting>, IReadOnlyList<Union<Humidifier.Deadline.QueueTypes.RegionalJobAttachmentSetting, BaseFunction>>, BaseFunction>? Regions { get; set; }
         }
 
         public class PosixUser : Humidifier.Base.BaseSubResource, IHaveGroup, IHaveUser
@@ -189,6 +210,34 @@ namespace Humidifier.Deadline
             /// PrimitiveType: Integer
             /// </summary>
             public Union<int, BaseFunction>? RenderingTaskBuffer { get; set; }
+        }
+
+        public class RegionalJobAttachmentSetting : Humidifier.Base.BaseSubResource, IHaveRootPrefix, IHaveRegion, IHaveS3BucketName
+        {
+            /// <summary>
+            /// RootPrefix
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-rootprefix
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? RootPrefix { get; set; }
+            /// <summary>
+            /// Region
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-region
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Region { get; set; }
+            /// <summary>
+            /// S3BucketName
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-deadline-queue-regionaljobattachmentsetting.html#cfn-deadline-queue-regionaljobattachmentsetting-s3bucketname
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? S3BucketName { get; set; }
         }
 
         public class SchedulingConfiguration : Humidifier.Base.BaseSubResource, IHaveDeadlineQueueTypesPriorityBalancedSchedulingConfigurationPriorityBalanced, IHavePriorityFifo_Json, IHaveDeadlineQueueTypesWeightedBalancedSchedulingConfigurationWeightedBalanced

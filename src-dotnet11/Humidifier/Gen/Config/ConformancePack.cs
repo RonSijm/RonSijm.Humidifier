@@ -3,7 +3,7 @@ namespace Humidifier.Config
     using global::System.Collections.Generic;
     using ConformancePackTypes;
 
-    public class ConformancePack : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveListOfConfigConformancePackTypesConformancePackInputParameterConformancePackInputParameters, IHaveConfigConformancePackTypesScopeScope, IHaveConfigConformancePackTypesTemplateSSMDocumentDetailsTemplateSSMDocumentDetails, IHaveDeliveryS3Bucket, IHaveConformancePackName, IHaveDeliveryS3KeyPrefix, IHaveTemplateBody, IHaveConfigConformancePackTypesSourceSource, IHaveTemplateS3Uri
+    public class ConformancePack : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveConformancePackInputParameters_Json, IHaveConfigConformancePackTypesScopeScope, IHaveConfigConformancePackTypesTemplateSSMDocumentDetailsTemplateSSMDocumentDetails, IHaveDeliveryS3Bucket, IHaveConformancePackName, IHaveDeliveryS3KeyPrefix, IHaveTemplateBody, IHaveConfigConformancePackTypesSourceSource, IHaveTemplateS3Uri
     {
         public class Attributes
         {
@@ -17,10 +17,9 @@ namespace Humidifier.Config
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-conformancepack.html#cfn-config-conformancepack-conformancepackinputparameters
         /// Required: False
         /// UpdateType: Mutable
-        /// Type: List
-        /// ItemType: ConformancePackInputParameter
+        /// PrimitiveType: Json
         /// </summary>
-        public Union<IReadOnlyList<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter>, IReadOnlyList<Union<Humidifier.Config.ConformancePackTypes.ConformancePackInputParameter, BaseFunction>>, BaseFunction>? ConformancePackInputParameters { get; set; }
+        public Union<object, BaseFunction>? ConformancePackInputParameters { get; set; }
         /// <summary>
         /// Scope
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-conformancepack.html#cfn-config-conformancepack-scope
@@ -91,26 +90,6 @@ namespace Humidifier.Config
 
     namespace ConformancePackTypes
     {
-        public class ConformancePackInputParameter : Humidifier.Base.BaseSubResource, IHaveParameterValue, IHaveParameterName
-        {
-            /// <summary>
-            /// ParameterValue
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-conformancepackinputparameter.html#cfn-config-conformancepack-conformancepackinputparameter-parametervalue
-            /// Required: True
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? ParameterValue { get; set; }
-            /// <summary>
-            /// ParameterName
-            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-config-conformancepack-conformancepackinputparameter.html#cfn-config-conformancepack-conformancepackinputparameter-parametername
-            /// Required: True
-            /// UpdateType: Mutable
-            /// PrimitiveType: String
-            /// </summary>
-            public Union<string, BaseFunction>? ParameterName { get; set; }
-        }
-
         public class Scope : Humidifier.Base.BaseSubResource, IHaveTagKey, IHaveTagValue
         {
             /// <summary>

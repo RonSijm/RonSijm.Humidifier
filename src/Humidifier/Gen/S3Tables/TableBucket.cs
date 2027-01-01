@@ -169,6 +169,14 @@ namespace Humidifier.S3Tables
         public class ReplicationDestination : Humidifier.Base.BaseSubResource
         {
             /// <summary>
+            /// Metrics
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationdestination.html#cfn-s3tables-tablebucket-replicationdestination-metrics
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: ReplicationMetrics
+            /// </summary>
+            public Humidifier.S3Tables.TableBucketTypes.ReplicationMetrics Metrics { get; set; }
+            /// <summary>
             /// DestinationTableBucketARN
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationdestination.html#cfn-s3tables-tablebucket-replicationdestination-destinationtablebucketarn
             /// Required: True
@@ -176,6 +184,18 @@ namespace Humidifier.S3Tables
             /// PrimitiveType: String
             /// </summary>
             public dynamic DestinationTableBucketARN { get; set; }
+        }
+
+        public class ReplicationMetrics : Humidifier.Base.BaseSubResource, IHaveStatus
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-s3tables-tablebucket-replicationmetrics.html#cfn-s3tables-tablebucket-replicationmetrics-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Status { get; set; }
         }
 
         public class ReplicationRule : Humidifier.Base.BaseSubResource

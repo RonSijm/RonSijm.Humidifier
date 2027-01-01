@@ -39,13 +39,13 @@ namespace Humidifier.EC2
         /// </summary>
         public dynamic VpcLatticeExclusionInput { get; set; }
         /// <summary>
-        /// VpcId
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-vpcid
+        /// GlobalAcceleratorExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-globalacceleratorexclusioninput
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Mutable
         /// PrimitiveType: String
         /// </summary>
-        public dynamic VpcId { get; set; }
+        public dynamic GlobalAcceleratorExclusionInput { get; set; }
         /// <summary>
         /// NatGatewayExclusionInput
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-natgatewayexclusioninput
@@ -79,14 +79,6 @@ namespace Humidifier.EC2
         /// </summary>
         public dynamic Mode { get; set; }
         /// <summary>
-        /// InternetGatewayExclusionInput
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public dynamic InternetGatewayExclusionInput { get; set; }
-        /// <summary>
         /// LambdaExclusionInput
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-lambdaexclusioninput
         /// Required: False
@@ -94,6 +86,30 @@ namespace Humidifier.EC2
         /// PrimitiveType: String
         /// </summary>
         public dynamic LambdaExclusionInput { get; set; }
+        /// <summary>
+        /// VpcId
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-vpcid
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic VpcId { get; set; }
+        /// <summary>
+        /// ApiGatewayV2ExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-apigatewayv2exclusioninput
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic ApiGatewayV2ExclusionInput { get; set; }
+        /// <summary>
+        /// InternetGatewayExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic InternetGatewayExclusionInput { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-tags
@@ -125,6 +141,14 @@ namespace Humidifier.EC2
             /// Type: VpcEncryptionControlExclusion
             /// </summary>
             public Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion VpcLattice { get; set; }
+            /// <summary>
+            /// GlobalAccelerator
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-globalaccelerator
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: VpcEncryptionControlExclusion
+            /// </summary>
+            public Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion GlobalAccelerator { get; set; }
             /// <summary>
             /// VpcPeering
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-vpcpeering
@@ -165,6 +189,14 @@ namespace Humidifier.EC2
             /// Type: VpcEncryptionControlExclusion
             /// </summary>
             public Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion NatGateway { get; set; }
+            /// <summary>
+            /// ApiGatewayV2
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-apigatewayv2
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: VpcEncryptionControlExclusion
+            /// </summary>
+            public Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion ApiGatewayV2 { get; set; }
             /// <summary>
             /// Lambda
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-lambda

@@ -370,8 +370,16 @@ namespace Humidifier.MediaLive
             public Union<IReadOnlyList<Humidifier.MediaLive.InputTypes.MulticastSource>, IReadOnlyList<Union<Humidifier.MediaLive.InputTypes.MulticastSource, BaseFunction>>, BaseFunction>? Sources { get; set; }
         }
 
-        public class MulticastSource : Humidifier.Base.BaseSubResource, IHaveSourceIp, IHaveUrl
+        public class MulticastSource : Humidifier.Base.BaseSubResource, IHaveSecondaryUrl, IHaveSourceIp, IHaveSecondarySourceIp, IHaveUrl
         {
+            /// <summary>
+            /// SecondaryUrl
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsource.html#cfn-medialive-input-multicastsource-secondaryurl
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecondaryUrl { get; set; }
             /// <summary>
             /// SourceIp
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsource.html#cfn-medialive-input-multicastsource-sourceip
@@ -380,6 +388,14 @@ namespace Humidifier.MediaLive
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? SourceIp { get; set; }
+            /// <summary>
+            /// SecondarySourceIp
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsource.html#cfn-medialive-input-multicastsource-secondarysourceip
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecondarySourceIp { get; set; }
             /// <summary>
             /// Url
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-medialive-input-multicastsource.html#cfn-medialive-input-multicastsource-url

@@ -8,6 +8,7 @@ namespace Humidifier.DocDB
         public class Attributes
         {
             public static string ClusterResourceId =  "ClusterResourceId" ;
+            public static string PortAsString =  "PortAsString" ;
             public static string Endpoint =  "Endpoint" ;
             public static string Port =  "Port" ;
             public static string ServerlessV2PlatformVersion =  "ServerlessV2PlatformVersion" ;

@@ -3,7 +3,7 @@ namespace Humidifier.DataZone
     using global::System.Collections.Generic;
     using ProjectMembershipTypes;
 
-    public class ProjectMembership : Humidifier.Base.BaseResource, IHaveProjectIdentifier, IHaveDesignation, IHaveDataZoneProjectMembershipTypesMemberMember, IHaveDomainIdentifier
+    public class ProjectMembership : Humidifier.Base.BaseResource, IHaveProjectIdentifier, IHaveDesignation, IHaveUserCreatedDesignationId, IHaveDataZoneProjectMembershipTypesMemberMember, IHaveDomainIdentifier
     {
         public class Attributes
         {
@@ -32,6 +32,14 @@ namespace Humidifier.DataZone
         /// </summary>
         [Required]
         public Union<string, BaseFunction>? Designation { get; set; }
+        /// <summary>
+        /// UserCreatedDesignationId
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-datazone-projectmembership.html#cfn-datazone-projectmembership-usercreateddesignationid
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? UserCreatedDesignationId { get; set; }
 
         /// <summary>
         /// Member

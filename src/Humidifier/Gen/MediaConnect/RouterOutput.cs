@@ -141,6 +141,22 @@ namespace Humidifier.MediaConnect
         public class FabricConfiguration : Humidifier.Base.BaseSubResource
         {
             /// <summary>
+            /// SwitchingMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic SwitchingMode { get; set; }
+            /// <summary>
+            /// SwitchingConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: FabricSwitchingConfiguration
+            /// </summary>
+            public Humidifier.MediaConnect.RouterOutputTypes.FabricSwitchingConfiguration SwitchingConfiguration { get; set; }
+            /// <summary>
             /// RecoveryLatencyMode
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricconfiguration.html#cfn-mediaconnect-routeroutput-fabricconfiguration-recoverylatencymode
             /// Required: True
@@ -148,6 +164,26 @@ namespace Humidifier.MediaConnect
             /// PrimitiveType: String
             /// </summary>
             public dynamic RecoveryLatencyMode { get; set; }
+        }
+
+        public class FabricSwitchingConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// Immediate
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-immediate
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Json
+            /// </summary>
+            public dynamic Immediate { get; set; }
+            /// <summary>
+            /// KeyFrame
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-keyframe
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: KeyFrameFabricSwitchingConfiguration
+            /// </summary>
+            public Humidifier.MediaConnect.RouterOutputTypes.KeyFrameFabricSwitchingConfiguration KeyFrame { get; set; }
         }
 
         public class FlowTransitEncryption : Humidifier.Base.BaseSubResource
@@ -188,6 +224,18 @@ namespace Humidifier.MediaConnect
             /// PrimitiveType: Json
             /// </summary>
             public dynamic Automatic { get; set; }
+        }
+
+        public class KeyFrameFabricSwitchingConfiguration : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// KeyFrameWaitMilliseconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration.html#cfn-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-keyframewaitmilliseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic KeyFrameWaitMilliseconds { get; set; }
         }
 
         public class MaintenanceConfiguration : Humidifier.Base.BaseSubResource

@@ -26,6 +26,15 @@ namespace Humidifier.Route53Resolver
         /// </summary>
         public dynamic Protocols { get; set; }
         /// <summary>
+        /// UpdateIpAddresses
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53resolver-resolverendpoint.html#cfn-route53resolver-resolverendpoint-updateipaddresses
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: UpdateIpAddress
+        /// </summary>
+        public List<Humidifier.Route53Resolver.ResolverEndpointTypes.UpdateIpAddress> UpdateIpAddresses { get; set; }
+        /// <summary>
         /// OutpostArn
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-route53resolver-resolverendpoint.html#cfn-route53resolver-resolverendpoint-outpostarn
         /// Required: False
@@ -153,6 +162,26 @@ namespace Humidifier.Route53Resolver
             /// PrimitiveType: String
             /// </summary>
             public dynamic SubnetId { get; set; }
+        }
+
+        public class UpdateIpAddress : Humidifier.Base.BaseSubResource, IHaveIpv6
+        {
+            /// <summary>
+            /// IpId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-resolverendpoint-updateipaddress.html#cfn-route53resolver-resolverendpoint-updateipaddress-ipid
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic IpId { get; set; }
+            /// <summary>
+            /// Ipv6
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-route53resolver-resolverendpoint-updateipaddress.html#cfn-route53resolver-resolverendpoint-updateipaddress-ipv6
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Ipv6 { get; set; }
         }
     }
 }

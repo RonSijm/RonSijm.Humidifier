@@ -3,7 +3,7 @@ namespace Humidifier.RedshiftServerless
     using global::System.Collections.Generic;
     using NamespaceTypes;
 
-    public class Namespace : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveManageAdminPassword_Boolean, IHaveStringListOfIamRoles, IHaveListOfRedshiftServerlessNamespaceTypesSnapshotCopyConfigurationSnapshotCopyConfigurations, IHaveKmsKeyId, IHaveFinalSnapshotName, IHaveFinalSnapshotRetentionPeriod_Integer, IHaveAdminUserPassword, IHaveAdminPasswordSecretKmsKeyId, IHaveDefaultIamRoleArn, IHaveAdminUsername, IHaveNamespaceName, IHaveNamespaceResourcePolicy_Json, IHaveRedshiftIdcApplicationArn, IHaveDbName, IHaveStringListOfLogExports
+    public class Namespace : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveManageAdminPassword_Boolean, IHaveStringListOfIamRoles, IHaveListOfRedshiftServerlessNamespaceTypesSnapshotCopyConfigurationSnapshotCopyConfigurations, IHaveKmsKeyId, IHaveFinalSnapshotName, IHaveFinalSnapshotRetentionPeriod_Integer, IHaveAdminUserPassword, IHaveAdminPasswordSecretKmsKeyId, IHaveDefaultIamRoleArn, IHaveAdminUsername, IHaveNamespaceName, IHaveNamespaceResourcePolicy_Json, IHaveRedshiftIdcApplicationArn, IHaveDbName, IHaveRedshiftServerlessNamespaceTypesSystemTableIntegrationSystemTableIntegration, IHaveStringListOfLogExports
     {
         public class Attributes
         {
@@ -118,6 +118,14 @@ namespace Humidifier.RedshiftServerless
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? DbName { get; set; }
+        /// <summary>
+        /// SystemTableIntegration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-redshiftserverless-namespace.html#cfn-redshiftserverless-namespace-systemtableintegration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: SystemTableIntegration
+        /// </summary>
+        public Union<Humidifier.RedshiftServerless.NamespaceTypes.SystemTableIntegration, BaseFunction>? SystemTableIntegration { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-redshiftserverless-namespace.html#cfn-redshiftserverless-namespace-tags
@@ -276,6 +284,43 @@ namespace Humidifier.RedshiftServerless
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? DestinationRegion { get; set; }
+        }
+
+        public class SystemTableIntegration : Humidifier.Base.BaseSubResource, IHaveKmsKeyId, IHaveS3TableNamespace, IHaveGranularity, IHaveStringListOfSystemTables
+        {
+            /// <summary>
+            /// KmsKeyId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-kmskeyid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? KmsKeyId { get; set; }
+            /// <summary>
+            /// S3TableNamespace
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-s3tablenamespace
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? S3TableNamespace { get; set; }
+            /// <summary>
+            /// Granularity
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-granularity
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Granularity { get; set; }
+            /// <summary>
+            /// SystemTables
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-redshiftserverless-namespace-systemtableintegration.html#cfn-redshiftserverless-namespace-systemtableintegration-systemtables
+            /// Required: True
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? SystemTables { get; set; }
         }
     }
 }

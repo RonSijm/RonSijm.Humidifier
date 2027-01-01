@@ -198,8 +198,16 @@ namespace Humidifier.Connect
             public Union<IReadOnlyList<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementConditionOperand>, IReadOnlyList<Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementConditionOperand, BaseFunction>>, BaseFunction>? Operands { get; set; }
         }
 
-        public class EvaluationFormItemEnablementConditionOperand : Humidifier.Base.BaseSubResource, IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementExpressionExpression
+        public class EvaluationFormItemEnablementConditionOperand : Humidifier.Base.BaseSubResource, IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementConditionCondition, IHaveConnectEvaluationFormTypesEvaluationFormItemEnablementExpressionExpression
         {
+            /// <summary>
+            /// Condition
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementconditionoperand.html#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-condition
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: EvaluationFormItemEnablementCondition
+            /// </summary>
+            public Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormItemEnablementCondition, BaseFunction>? Condition { get; set; }
             /// <summary>
             /// Expression
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementconditionoperand.html#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-expression
@@ -267,7 +275,7 @@ namespace Humidifier.Connect
             public Union<string, BaseFunction>? Comparator { get; set; }
         }
 
-        public class EvaluationFormItemEnablementSource : Humidifier.Base.BaseSubResource, IHaveType, IHaveRefId
+        public class EvaluationFormItemEnablementSource : Humidifier.Base.BaseSubResource, IHaveType, IHaveSegmentAttributeKey, IHaveContactAttributeKey, IHaveEvaluationMetadataField, IHaveAiMetricsField, IHaveContactField, IHaveRefId
         {
             /// <summary>
             /// Type
@@ -278,6 +286,46 @@ namespace Humidifier.Connect
             /// </summary>
             public Union<string, BaseFunction>? Type { get; set; }
             /// <summary>
+            /// SegmentAttributeKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-segmentattributekey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SegmentAttributeKey { get; set; }
+            /// <summary>
+            /// ContactAttributeKey
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-contactattributekey
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ContactAttributeKey { get; set; }
+            /// <summary>
+            /// EvaluationMetadataField
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-evaluationmetadatafield
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? EvaluationMetadataField { get; set; }
+            /// <summary>
+            /// AiMetricsField
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-aimetricsfield
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AiMetricsField { get; set; }
+            /// <summary>
+            /// ContactField
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-contactfield
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ContactField { get; set; }
+            /// <summary>
             /// RefId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsource.html#cfn-connect-evaluationform-evaluationformitemenablementsource-refid
             /// Required: False
@@ -287,7 +335,7 @@ namespace Humidifier.Connect
             public Union<string, BaseFunction>? RefId { get; set; }
         }
 
-        public class EvaluationFormItemEnablementSourceValue : Humidifier.Base.BaseSubResource, IHaveType, IHaveRefId
+        public class EvaluationFormItemEnablementSourceValue : Humidifier.Base.BaseSubResource, IHaveType, IHaveBooleanValue_Boolean, IHaveRefId, IHaveStringValue, IHaveNumericValue_Double
         {
             /// <summary>
             /// Type
@@ -298,6 +346,14 @@ namespace Humidifier.Connect
             /// </summary>
             public Union<string, BaseFunction>? Type { get; set; }
             /// <summary>
+            /// BooleanValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsourcevalue.html#cfn-connect-evaluationform-evaluationformitemenablementsourcevalue-booleanvalue
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Boolean
+            /// </summary>
+            public Union<bool, BaseFunction>? BooleanValue { get; set; }
+            /// <summary>
             /// RefId
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsourcevalue.html#cfn-connect-evaluationform-evaluationformitemenablementsourcevalue-refid
             /// Required: False
@@ -305,6 +361,22 @@ namespace Humidifier.Connect
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? RefId { get; set; }
+            /// <summary>
+            /// StringValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsourcevalue.html#cfn-connect-evaluationform-evaluationformitemenablementsourcevalue-stringvalue
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? StringValue { get; set; }
+            /// <summary>
+            /// NumericValue
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformitemenablementsourcevalue.html#cfn-connect-evaluationform-evaluationformitemenablementsourcevalue-numericvalue
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Double
+            /// </summary>
+            public Union<double, BaseFunction>? NumericValue { get; set; }
         }
 
         public class EvaluationFormLanguageConfiguration : Humidifier.Base.BaseSubResource, IHaveFormLanguage
@@ -944,7 +1016,7 @@ namespace Humidifier.Connect
             public Union<Humidifier.Connect.EvaluationFormTypes.EvaluationFormSingleSelectQuestionAutomation, BaseFunction>? Automation { get; set; }
         }
 
-        public class EvaluationFormTargetConfiguration : Humidifier.Base.BaseSubResource, IHaveContactInteractionType
+        public class EvaluationFormTargetConfiguration : Humidifier.Base.BaseSubResource, IHaveContactInteractionType, IHaveAutomatedParticipantRole
         {
             /// <summary>
             /// ContactInteractionType
@@ -954,6 +1026,14 @@ namespace Humidifier.Connect
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? ContactInteractionType { get; set; }
+            /// <summary>
+            /// AutomatedParticipantRole
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-connect-evaluationform-evaluationformtargetconfiguration.html#cfn-connect-evaluationform-evaluationformtargetconfiguration-automatedparticipantrole
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? AutomatedParticipantRole { get; set; }
         }
 
         public class EvaluationFormTextQuestionAutomation : Humidifier.Base.BaseSubResource, IHaveConnectEvaluationFormTypesEvaluationFormQuestionAutomationAnswerSourceAnswerSource

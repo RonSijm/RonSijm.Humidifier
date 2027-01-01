@@ -133,7 +133,7 @@ namespace Humidifier.Batch
             /// ScalingPolicy
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-computeenvironment-computeresources.html#cfn-batch-computeenvironment-computeresources-scalingpolicy
             /// Required: False
-            /// UpdateType: Conditional
+            /// UpdateType: Mutable
             /// Type: ComputeScalingPolicy
             /// </summary>
             public Humidifier.Batch.ComputeEnvironmentTypes.ComputeScalingPolicy ScalingPolicy { get; set; }
@@ -311,7 +311,7 @@ namespace Humidifier.Batch
             /// MinScaleDownDelayMinutes
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-batch-computeenvironment-computescalingpolicy.html#cfn-batch-computeenvironment-computescalingpolicy-minscaledowndelayminutes
             /// Required: False
-            /// UpdateType: Conditional
+            /// UpdateType: Mutable
             /// PrimitiveType: Integer
             /// </summary>
             public dynamic MinScaleDownDelayMinutes { get; set; }

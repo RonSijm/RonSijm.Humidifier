@@ -3,11 +3,12 @@ namespace Humidifier.RolesAnywhere
     using global::System.Collections.Generic;
     using TrustAnchorTypes;
 
-    public class TrustAnchor : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveCrlDpRevocationEnabled_Boolean, IHaveListOfRolesAnywhereTrustAnchorTypesNotificationSettingNotificationSettings, IHaveEnabled_Boolean, IHaveRolesAnywhereTrustAnchorTypesSourceSource, IHaveName
+    public class TrustAnchor : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveCrlDpRevocationEnabled_Boolean, IHaveAliasName, IHaveListOfRolesAnywhereTrustAnchorTypesNotificationSettingNotificationSettings, IHaveEnabled_Boolean, IHaveRolesAnywhereTrustAnchorTypesSourceSource, IHaveName
     {
         public class Attributes
         {
             public static string TrustAnchorArn =  "TrustAnchorArn" ;
+            public static string AliasArn =  "AliasArn" ;
             public static string TrustAnchorId =  "TrustAnchorId" ;
         }
 
@@ -20,6 +21,14 @@ namespace Humidifier.RolesAnywhere
         /// PrimitiveType: Boolean
         /// </summary>
         public Union<bool, BaseFunction>? CrlDpRevocationEnabled { get; set; }
+        /// <summary>
+        /// AliasName
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-trustanchor.html#cfn-rolesanywhere-trustanchor-aliasname
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? AliasName { get; set; }
         /// <summary>
         /// NotificationSettings
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-trustanchor.html#cfn-rolesanywhere-trustanchor-notificationsettings

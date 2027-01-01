@@ -119,7 +119,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? SecretArn { get; set; }
         }
 
-        public class CustomOauth2ProviderConfigInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfTokenExchangeConfigOnBehalfOfTokenExchangeConfig, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSecretReferenceClientSecretConfig, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig, IHaveClientSecret, IHaveClientId, IHaveClientAuthenticationMethod, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesCertificateConfigurationCertificateConfigurations, IHaveClientSecretSource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointPrivateEndpoint, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOauth2DiscoveryOauthDiscovery
+        public class CustomOauth2ProviderConfigInput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfTokenExchangeConfigOnBehalfOfTokenExchangeConfig, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSecretReferenceClientSecretConfig, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenRefreshConfigTokenRefreshConfig, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig, IHaveClientSecret, IHaveClientId, IHaveClientAuthenticationMethod, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesCertificateConfigurationCertificateConfigurations, IHaveClientSecretSource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointPrivateEndpoint, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOauth2DiscoveryOauthDiscovery
         {
             /// <summary>
             /// OnBehalfOfTokenExchangeConfig
@@ -146,6 +146,14 @@ namespace Humidifier.BedrockAgentCore
             /// Type: SecretReference
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.SecretReference, BaseFunction>? ClientSecretConfig { get; set; }
+            /// <summary>
+            /// TokenRefreshConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-customoauth2providerconfiginput.html#cfn-bedrockagentcore-oauth2credentialprovider-customoauth2providerconfiginput-tokenrefreshconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: TokenRefreshConfig
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenRefreshConfig, BaseFunction>? TokenRefreshConfig { get; set; }
             /// <summary>
             /// PrivateKeyJwtConfig
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-customoauth2providerconfiginput.html#cfn-bedrockagentcore-oauth2credentialprovider-customoauth2providerconfiginput-privatekeyjwtconfig
@@ -625,7 +633,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.LinkedinOauth2ProviderConfigInput, BaseFunction>? LinkedinOauth2ProviderConfig { get; set; }
         }
 
-        public class Oauth2ProviderConfigOutput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfTokenExchangeConfigOnBehalfOfTokenExchangeConfig, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig, IHaveClientId, IHaveClientAuthenticationMethod, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesCertificateConfigurationCertificateConfigurations, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointPrivateEndpoint, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOauth2DiscoveryOauthDiscovery
+        public class Oauth2ProviderConfigOutput : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfTokenExchangeConfigOnBehalfOfTokenExchangeConfig, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenRefreshConfigTokenRefreshConfig, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateKeyJwtConfigPrivateKeyJwtConfig, IHaveClientId, IHaveClientAuthenticationMethod, IHaveListOfBedrockAgentCoreOAuth2CredentialProviderTypesCertificateConfigurationCertificateConfigurations, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesPrivateEndpointPrivateEndpoint, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOauth2DiscoveryOauthDiscovery
         {
             /// <summary>
             /// OnBehalfOfTokenExchangeConfig
@@ -644,6 +652,14 @@ namespace Humidifier.BedrockAgentCore
             /// ItemType: PrivateEndpointOverride
             /// </summary>
             public Union<IReadOnlyList<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.PrivateEndpointOverride>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.PrivateEndpointOverride, BaseFunction>>, BaseFunction>? PrivateEndpointOverrides { get; set; }
+            /// <summary>
+            /// TokenRefreshConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-oauth2providerconfigoutput.html#cfn-bedrockagentcore-oauth2credentialprovider-oauth2providerconfigoutput-tokenrefreshconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: TokenRefreshConfig
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenRefreshConfig, BaseFunction>? TokenRefreshConfig { get; set; }
             /// <summary>
             /// PrivateKeyJwtConfig
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-oauth2providerconfigoutput.html#cfn-bedrockagentcore-oauth2credentialprovider-oauth2providerconfigoutput-privatekeyjwtconfig
@@ -695,7 +711,19 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.Oauth2Discovery, BaseFunction>? OauthDiscovery { get; set; }
         }
 
-        public class OnBehalfOfTokenExchangeConfig : Humidifier.Base.BaseSubResource, IHaveGrantType, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenExchangeGrantTypeConfigTokenExchangeGrantTypeConfig
+        public class OnBehalfOfAuthenticationConfig : Humidifier.Base.BaseSubResource, IHaveClientAuthenticationMethod
+        {
+            /// <summary>
+            /// ClientAuthenticationMethod
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-onbehalfofauthenticationconfig.html#cfn-bedrockagentcore-oauth2credentialprovider-onbehalfofauthenticationconfig-clientauthenticationmethod
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? ClientAuthenticationMethod { get; set; }
+        }
+
+        public class OnBehalfOfTokenExchangeConfig : Humidifier.Base.BaseSubResource, IHaveGrantType, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesTokenExchangeGrantTypeConfigTokenExchangeGrantTypeConfig, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesOnBehalfOfAuthenticationConfigOnBehalfOfAuthenticationConfig
         {
             /// <summary>
             /// GrantType
@@ -713,6 +741,14 @@ namespace Humidifier.BedrockAgentCore
             /// Type: TokenExchangeGrantTypeConfig
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.TokenExchangeGrantTypeConfig, BaseFunction>? TokenExchangeGrantTypeConfig { get; set; }
+            /// <summary>
+            /// OnBehalfOfAuthenticationConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-onbehalfoftokenexchangeconfig.html#cfn-bedrockagentcore-oauth2credentialprovider-onbehalfoftokenexchangeconfig-onbehalfofauthenticationconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: OnBehalfOfAuthenticationConfig
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.OAuth2CredentialProviderTypes.OnBehalfOfAuthenticationConfig, BaseFunction>? OnBehalfOfAuthenticationConfig { get; set; }
         }
 
         public class PrivateEndpoint : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesSelfManagedLatticeResourceSelfManagedLatticeResource, IHaveBedrockAgentCoreOAuth2CredentialProviderTypesManagedVpcResourceManagedVpcResource
@@ -960,6 +996,18 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ActorTokenScopes { get; set; }
+        }
+
+        public class TokenRefreshConfig : Humidifier.Base.BaseSubResource, IHaveRefreshBeforeExpirySeconds_Integer
+        {
+            /// <summary>
+            /// RefreshBeforeExpirySeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-oauth2credentialprovider-tokenrefreshconfig.html#cfn-bedrockagentcore-oauth2credentialprovider-tokenrefreshconfig-refreshbeforeexpiryseconds
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? RefreshBeforeExpirySeconds { get; set; }
         }
     }
 }

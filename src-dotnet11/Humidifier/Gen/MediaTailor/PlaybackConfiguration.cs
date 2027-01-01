@@ -586,7 +586,7 @@ namespace Humidifier.MediaTailor
             public Union<Humidifier.MediaTailor.PlaybackConfigurationTypes.AdMarkerPassthrough, BaseFunction>? AdMarkerPassthrough { get; set; }
         }
 
-        public class ManifestServiceInteractionLog : Humidifier.Base.BaseSubResource, IHaveStringListOfExcludeEventTypes
+        public class ManifestServiceInteractionLog : Humidifier.Base.BaseSubResource, IHaveStringListOfExcludeEventTypes, IHaveStringListOfPublishOptInEventTypes
         {
             /// <summary>
             /// ExcludeEventTypes
@@ -597,6 +597,15 @@ namespace Humidifier.MediaTailor
             /// PrimitiveItemType: String
             /// </summary>
             public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ExcludeEventTypes { get; set; }
+            /// <summary>
+            /// PublishOptInEventTypes
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-mediatailor-playbackconfiguration-manifestserviceinteractionlog.html#cfn-mediatailor-playbackconfiguration-manifestserviceinteractionlog-publishoptineventtypes
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// PrimitiveItemType: String
+            /// </summary>
+            public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? PublishOptInEventTypes { get; set; }
         }
 
         public class PreRollAdDecisionServerConfiguration : Humidifier.Base.BaseSubResource, IHaveMediaTailorPlaybackConfigurationTypesPreRollVastResponseVastResponse

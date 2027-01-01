@@ -3,24 +3,16 @@ namespace Humidifier.RolesAnywhere
     using global::System.Collections.Generic;
     using ProfileTypes;
 
-    public class Profile : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveStringListOfManagedPolicyArns, IHaveRequireInstanceProperties_Boolean, IHaveStringListOfRoleArns, IHaveAcceptRoleSessionName_Boolean, IHaveSessionPolicy, IHaveListOfRolesAnywhereProfileTypesAttributeMappingAttributeMappings, IHaveEnabled_Boolean, IHaveDurationSeconds_Double, IHaveName
+    public class Profile : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveRequireInstanceProperties_Boolean, IHaveStringListOfRoleArns, IHaveStringListOfManagedPolicyArns, IHaveAcceptRoleSessionName_Boolean, IHaveListOfRolesAnywhereProfileTypesAttributeMappingAttributeMappings, IHaveSessionPolicy, IHaveAliasName, IHaveEnabled_Boolean, IHaveDurationSeconds_Double, IHaveName
     {
         public class Attributes
         {
             public static string ProfileId =  "ProfileId" ;
+            public static string AliasArn =  "AliasArn" ;
             public static string ProfileArn =  "ProfileArn" ;
         }
 
         public override string AWSTypeName { get => AWS.RolesAnywhere.Profile; }
-        /// <summary>
-        /// ManagedPolicyArns
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-managedpolicyarns
-        /// Required: False
-        /// UpdateType: Mutable
-        /// Type: List
-        /// PrimitiveItemType: String
-        /// </summary>
-        public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ManagedPolicyArns { get; set; }
         /// <summary>
         /// RequireInstanceProperties
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-requireinstanceproperties
@@ -41,6 +33,15 @@ namespace Humidifier.RolesAnywhere
         [Required]
         public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? RoleArns { get; set; }
         /// <summary>
+        /// ManagedPolicyArns
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-managedpolicyarns
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// PrimitiveItemType: String
+        /// </summary>
+        public Union<IReadOnlyList<string>, IReadOnlyList<Union<string, BaseFunction>>, BaseFunction>? ManagedPolicyArns { get; set; }
+        /// <summary>
         /// AcceptRoleSessionName
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-acceptrolesessionname
         /// Required: False
@@ -48,14 +49,6 @@ namespace Humidifier.RolesAnywhere
         /// PrimitiveType: Boolean
         /// </summary>
         public Union<bool, BaseFunction>? AcceptRoleSessionName { get; set; }
-        /// <summary>
-        /// SessionPolicy
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-sessionpolicy
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? SessionPolicy { get; set; }
         /// <summary>
         /// AttributeMappings
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-attributemappings
@@ -65,6 +58,22 @@ namespace Humidifier.RolesAnywhere
         /// ItemType: AttributeMapping
         /// </summary>
         public Union<IReadOnlyList<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping>, IReadOnlyList<Union<Humidifier.RolesAnywhere.ProfileTypes.AttributeMapping, BaseFunction>>, BaseFunction>? AttributeMappings { get; set; }
+        /// <summary>
+        /// SessionPolicy
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-sessionpolicy
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? SessionPolicy { get; set; }
+        /// <summary>
+        /// AliasName
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-aliasname
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? AliasName { get; set; }
         /// <summary>
         /// Enabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rolesanywhere-profile.html#cfn-rolesanywhere-profile-enabled

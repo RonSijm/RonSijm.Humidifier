@@ -3,7 +3,7 @@ namespace Humidifier.EC2
     using global::System.Collections.Generic;
     using VPCEncryptionControlTypes;
 
-    public class VPCEncryptionControl : Humidifier.Base.BaseResource, IHaveTags, IHaveVpcPeeringExclusionInput, IHaveElasticFileSystemExclusionInput, IHaveVpcLatticeExclusionInput, IHaveVpcId, IHaveNatGatewayExclusionInput, IHaveEgressOnlyInternetGatewayExclusionInput, IHaveVirtualPrivateGatewayExclusionInput, IHaveMode, IHaveInternetGatewayExclusionInput, IHaveLambdaExclusionInput
+    public class VPCEncryptionControl : Humidifier.Base.BaseResource, IHaveTags, IHaveVpcPeeringExclusionInput, IHaveElasticFileSystemExclusionInput, IHaveVpcLatticeExclusionInput, IHaveGlobalAcceleratorExclusionInput, IHaveNatGatewayExclusionInput, IHaveEgressOnlyInternetGatewayExclusionInput, IHaveVirtualPrivateGatewayExclusionInput, IHaveMode, IHaveLambdaExclusionInput, IHaveVpcId, IHaveApiGatewayV2ExclusionInput, IHaveInternetGatewayExclusionInput
     {
         public class Attributes
         {
@@ -39,13 +39,13 @@ namespace Humidifier.EC2
         /// </summary>
         public Union<string, BaseFunction>? VpcLatticeExclusionInput { get; set; }
         /// <summary>
-        /// VpcId
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-vpcid
+        /// GlobalAcceleratorExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-globalacceleratorexclusioninput
         /// Required: False
-        /// UpdateType: Immutable
+        /// UpdateType: Mutable
         /// PrimitiveType: String
         /// </summary>
-        public Union<string, BaseFunction>? VpcId { get; set; }
+        public Union<string, BaseFunction>? GlobalAcceleratorExclusionInput { get; set; }
         /// <summary>
         /// NatGatewayExclusionInput
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-natgatewayexclusioninput
@@ -79,14 +79,6 @@ namespace Humidifier.EC2
         /// </summary>
         public Union<string, BaseFunction>? Mode { get; set; }
         /// <summary>
-        /// InternetGatewayExclusionInput
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? InternetGatewayExclusionInput { get; set; }
-        /// <summary>
         /// LambdaExclusionInput
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-lambdaexclusioninput
         /// Required: False
@@ -94,6 +86,30 @@ namespace Humidifier.EC2
         /// PrimitiveType: String
         /// </summary>
         public Union<string, BaseFunction>? LambdaExclusionInput { get; set; }
+        /// <summary>
+        /// VpcId
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-vpcid
+        /// Required: False
+        /// UpdateType: Immutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? VpcId { get; set; }
+        /// <summary>
+        /// ApiGatewayV2ExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-apigatewayv2exclusioninput
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? ApiGatewayV2ExclusionInput { get; set; }
+        /// <summary>
+        /// InternetGatewayExclusionInput
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? InternetGatewayExclusionInput { get; set; }
         /// <summary>
         /// Tags
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpcencryptioncontrol.html#cfn-ec2-vpcencryptioncontrol-tags
@@ -107,7 +123,7 @@ namespace Humidifier.EC2
 
     namespace VPCEncryptionControlTypes
     {
-        public class ResourceExclusions : Humidifier.Base.BaseSubResource, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionElasticFileSystem, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcLattice, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcPeering, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionInternetGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionEgressOnlyInternetGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVirtualPrivateGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionNatGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionLambda
+        public class ResourceExclusions : Humidifier.Base.BaseSubResource, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionElasticFileSystem, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcLattice, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionGlobalAccelerator, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVpcPeering, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionInternetGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionEgressOnlyInternetGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionVirtualPrivateGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionNatGateway, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionApiGatewayV2, IHaveEC2VPCEncryptionControlTypesVpcEncryptionControlExclusionLambda
         {
             /// <summary>
             /// ElasticFileSystem
@@ -125,6 +141,14 @@ namespace Humidifier.EC2
             /// Type: VpcEncryptionControlExclusion
             /// </summary>
             public Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? VpcLattice { get; set; }
+            /// <summary>
+            /// GlobalAccelerator
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-globalaccelerator
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: VpcEncryptionControlExclusion
+            /// </summary>
+            public Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? GlobalAccelerator { get; set; }
             /// <summary>
             /// VpcPeering
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-vpcpeering
@@ -165,6 +189,14 @@ namespace Humidifier.EC2
             /// Type: VpcEncryptionControlExclusion
             /// </summary>
             public Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? NatGateway { get; set; }
+            /// <summary>
+            /// ApiGatewayV2
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-apigatewayv2
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: VpcEncryptionControlExclusion
+            /// </summary>
+            public Union<Humidifier.EC2.VPCEncryptionControlTypes.VpcEncryptionControlExclusion, BaseFunction>? ApiGatewayV2 { get; set; }
             /// <summary>
             /// Lambda
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpcencryptioncontrol-resourceexclusions.html#cfn-ec2-vpcencryptioncontrol-resourceexclusions-lambda

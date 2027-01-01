@@ -3,7 +3,7 @@ namespace Humidifier.BedrockAgentCore
     using global::System.Collections.Generic;
     using RuntimeTypes;
 
-    public class Runtime : Humidifier.Base.BaseResource, IHavePlatformVersion, IHaveDescription, IHaveListOfBedrockAgentCoreRuntimeTypesResourceConfigurationResourceConfigurations, IHaveBedrockAgentCoreRuntimeTypesLifecycleConfigurationLifecycleConfiguration, IHaveBedrockAgentCoreRuntimeTypesAgentRuntimeArtifactAgentRuntimeArtifact, IHaveRoleArn, IHaveProtocolConfiguration, IHaveBedrockAgentCoreRuntimeTypesRuntimeHooksConfigurationHooksConfiguration, IHaveStringDictionaryOfEnvironmentVariables, IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration, IHaveListOfBedrockAgentCoreRuntimeTypesFilesystemConfigurationFilesystemConfigurations, IHaveBedrockAgentCoreRuntimeTypesNetworkConfigurationNetworkConfiguration, IHaveAgentRuntimeName, IHaveBedrockAgentCoreRuntimeTypesCapacityProviderConfigurationCapacityProviderConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreRuntimeTypesAuthorizerConfigurationAuthorizerConfiguration
+    public class Runtime : Humidifier.Base.BaseResource, IHavePlatformVersion, IHaveDescription, IHaveListOfBedrockAgentCoreRuntimeTypesResourceConfigurationResourceConfigurations, IHaveBedrockAgentCoreRuntimeTypesLifecycleConfigurationLifecycleConfiguration, IHaveWorkloadIdentityTemplateArn, IHaveListOfBedrockAgentCoreRuntimeTypesCpuConfigurationCpuConfigurations, IHaveBedrockAgentCoreRuntimeTypesAgentRuntimeArtifactAgentRuntimeArtifact, IHaveRoleArn, IHaveBedrockAgentCoreRuntimeTypesRuntimeHooksConfigurationHooksConfiguration, IHaveProtocolConfiguration, IHaveStringDictionaryOfEnvironmentVariables, IHaveListOfBedrockAgentCoreRuntimeTypesFilesystemConfigurationFilesystemConfigurations, IHaveBedrockAgentCoreRuntimeTypesRequestHeaderConfigurationRequestHeaderConfiguration, IHaveBedrockAgentCoreRuntimeTypesNetworkConfigurationNetworkConfiguration, IHaveAgentRuntimeName, IHaveBedrockAgentCoreRuntimeTypesCapacityProviderConfigurationCapacityProviderConfiguration, IHaveStringDictionaryOfTags, IHaveBedrockAgentCoreRuntimeTypesAuthorizerConfigurationAuthorizerConfiguration
     {
         public class Attributes
         {
@@ -51,6 +51,23 @@ namespace Humidifier.BedrockAgentCore
         /// Type: LifecycleConfiguration
         /// </summary>
         public Union<Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleConfiguration, BaseFunction>? LifecycleConfiguration { get; set; }
+        /// <summary>
+        /// WorkloadIdentityTemplateArn
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-workloadidentitytemplatearn
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? WorkloadIdentityTemplateArn { get; set; }
+        /// <summary>
+        /// CpuConfigurations
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-cpuconfigurations
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: List
+        /// ItemType: CpuConfiguration
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.CpuConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.CpuConfiguration, BaseFunction>>, BaseFunction>? CpuConfigurations { get; set; }
 
         /// <summary>
         /// AgentRuntimeArtifact
@@ -72,14 +89,6 @@ namespace Humidifier.BedrockAgentCore
         [Required]
         public Union<string, BaseFunction>? RoleArn { get; set; }
         /// <summary>
-        /// ProtocolConfiguration
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-protocolconfiguration
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? ProtocolConfiguration { get; set; }
-        /// <summary>
         /// HooksConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-hooksconfiguration
         /// Required: False
@@ -87,6 +96,14 @@ namespace Humidifier.BedrockAgentCore
         /// Type: RuntimeHooksConfiguration
         /// </summary>
         public Union<Humidifier.BedrockAgentCore.RuntimeTypes.RuntimeHooksConfiguration, BaseFunction>? HooksConfiguration { get; set; }
+        /// <summary>
+        /// ProtocolConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-protocolconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? ProtocolConfiguration { get; set; }
         /// <summary>
         /// EnvironmentVariables
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-environmentvariables
@@ -97,14 +114,6 @@ namespace Humidifier.BedrockAgentCore
         /// </summary>
         public Union<IReadOnlyDictionary<string, string>, IReadOnlyDictionary<string, Union<string, BaseFunction>>, BaseFunction>? EnvironmentVariables { get; set; }
         /// <summary>
-        /// RequestHeaderConfiguration
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-requestheaderconfiguration
-        /// Required: False
-        /// UpdateType: Mutable
-        /// Type: RequestHeaderConfiguration
-        /// </summary>
-        public Union<Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration, BaseFunction>? RequestHeaderConfiguration { get; set; }
-        /// <summary>
         /// FilesystemConfigurations
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-filesystemconfigurations
         /// Required: False
@@ -113,6 +122,14 @@ namespace Humidifier.BedrockAgentCore
         /// ItemType: FilesystemConfiguration
         /// </summary>
         public Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.FilesystemConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.FilesystemConfiguration, BaseFunction>>, BaseFunction>? FilesystemConfigurations { get; set; }
+        /// <summary>
+        /// RequestHeaderConfiguration
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-requestheaderconfiguration
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: RequestHeaderConfiguration
+        /// </summary>
+        public Union<Humidifier.BedrockAgentCore.RuntimeTypes.RequestHeaderConfiguration, BaseFunction>? RequestHeaderConfiguration { get; set; }
         /// <summary>
         /// NetworkConfiguration
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-bedrockagentcore-runtime.html#cfn-bedrockagentcore-runtime-networkconfiguration
@@ -246,8 +263,16 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.RuntimeTypes.LifecycleHook, BaseFunction>? Warmup { get; set; }
         }
 
-        public class CapacityProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveCapacityProviderArn
+        public class CapacityProviderConfiguration : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreRuntimeTypesOperatingSystemConfigurationOperatingSystemConfiguration, IHaveCapacityProviderArn
         {
+            /// <summary>
+            /// OperatingSystemConfiguration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-capacityproviderconfiguration.html#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-operatingsystemconfiguration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: OperatingSystemConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.RuntimeTypes.OperatingSystemConfiguration, BaseFunction>? OperatingSystemConfiguration { get; set; }
             /// <summary>
             /// CapacityProviderArn
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-capacityproviderconfiguration.html#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-capacityproviderarn
@@ -276,6 +301,26 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? VolumeName { get; set; }
+        }
+
+        public class CertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreRuntimeTypesS3CertificateConfigurationS3, IHaveBedrockAgentCoreRuntimeTypesSecretsManagerCertificateConfigurationSecretsManager
+        {
+            /// <summary>
+            /// S3
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-certificateconfiguration.html#cfn-bedrockagentcore-runtime-certificateconfiguration-s3
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: S3CertificateConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.RuntimeTypes.S3CertificateConfiguration, BaseFunction>? S3 { get; set; }
+            /// <summary>
+            /// SecretsManager
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-certificateconfiguration.html#cfn-bedrockagentcore-runtime-certificateconfiguration-secretsmanager
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: SecretsManagerCertificateConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.RuntimeTypes.SecretsManagerCertificateConfiguration, BaseFunction>? SecretsManager { get; set; }
         }
 
         public class ClaimMatchValueType : Humidifier.Base.BaseSubResource, IHaveMatchValueString, IHaveStringListOfMatchValueStringList
@@ -352,6 +397,18 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? ContainerUri { get; set; }
         }
 
+        public class CpuConfiguration : Humidifier.Base.BaseSubResource, IHaveArchitecture
+        {
+            /// <summary>
+            /// Architecture
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-cpuconfiguration.html#cfn-bedrockagentcore-runtime-cpuconfiguration-architecture
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Architecture { get; set; }
+        }
+
         public class CustomClaimValidationType : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreRuntimeTypesAuthorizingClaimMatchValueTypeAuthorizingClaimMatchValue, IHaveInboundTokenClaimName, IHaveInboundTokenClaimValueType
         {
             /// <summary>
@@ -380,7 +437,7 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? InboundTokenClaimValueType { get; set; }
         }
 
-        public class CustomJWTAuthorizerConfiguration : Humidifier.Base.BaseSubResource, IHaveListOfBedrockAgentCoreRuntimeTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveDiscoveryUrl, IHaveStringListOfAllowedAudience, IHaveBedrockAgentCoreRuntimeTypesAllowedWorkloadConfigurationAllowedWorkloadConfiguration, IHaveListOfBedrockAgentCoreRuntimeTypesCustomClaimValidationTypeCustomClaims, IHaveBedrockAgentCoreRuntimeTypesPrivateEndpointPrivateEndpoint, IHaveStringListOfAllowedClients, IHaveStringListOfAllowedScopes
+        public class CustomJWTAuthorizerConfiguration : Humidifier.Base.BaseSubResource, IHaveListOfBedrockAgentCoreRuntimeTypesPrivateEndpointOverridePrivateEndpointOverrides, IHaveDiscoveryUrl, IHaveStringListOfAllowedAudience, IHaveBedrockAgentCoreRuntimeTypesAllowedWorkloadConfigurationAllowedWorkloadConfiguration, IHaveListOfBedrockAgentCoreRuntimeTypesCertificateConfigurationCertificateConfigurations, IHaveListOfBedrockAgentCoreRuntimeTypesCustomClaimValidationTypeCustomClaims, IHaveBedrockAgentCoreRuntimeTypesPrivateEndpointPrivateEndpoint, IHaveStringListOfAllowedClients, IHaveStringListOfAllowedScopes
         {
             /// <summary>
             /// PrivateEndpointOverrides
@@ -416,6 +473,15 @@ namespace Humidifier.BedrockAgentCore
             /// Type: AllowedWorkloadConfiguration
             /// </summary>
             public Union<Humidifier.BedrockAgentCore.RuntimeTypes.AllowedWorkloadConfiguration, BaseFunction>? AllowedWorkloadConfiguration { get; set; }
+            /// <summary>
+            /// CertificateConfigurations
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-customjwtauthorizerconfiguration.html#cfn-bedrockagentcore-runtime-customjwtauthorizerconfiguration-certificateconfigurations
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: CertificateConfiguration
+            /// </summary>
+            public Union<IReadOnlyList<Humidifier.BedrockAgentCore.RuntimeTypes.CertificateConfiguration>, IReadOnlyList<Union<Humidifier.BedrockAgentCore.RuntimeTypes.CertificateConfiguration, BaseFunction>>, BaseFunction>? CertificateConfigurations { get; set; }
             /// <summary>
             /// CustomClaims
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-customjwtauthorizerconfiguration.html#cfn-bedrockagentcore-runtime-customjwtauthorizerconfiguration-customclaims
@@ -593,6 +659,18 @@ namespace Humidifier.BedrockAgentCore
             public Union<Humidifier.BedrockAgentCore.RuntimeTypes.HttpPostLifecycleHookAction, BaseFunction>? HttpPost { get; set; }
         }
 
+        public class LinuxOperatingSystemConfiguration : Humidifier.Base.BaseSubResource, IHavePrivilegeMode
+        {
+            /// <summary>
+            /// PrivilegeMode
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-linuxoperatingsystemconfiguration.html#cfn-bedrockagentcore-runtime-linuxoperatingsystemconfiguration-privilegemode
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? PrivilegeMode { get; set; }
+        }
+
         public class ManagedVpcResource : Humidifier.Base.BaseSubResource, IHaveRoutingDomain, IHaveVpcIdentifier, IHaveStringListOfSubnetIds, IHaveEndpointIpAddressType, IHaveStringListOfSecurityGroupIds, IHaveStringDictionaryOfTags
         {
             /// <summary>
@@ -666,6 +744,18 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? NetworkMode { get; set; }
+        }
+
+        public class OperatingSystemConfiguration : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreRuntimeTypesLinuxOperatingSystemConfigurationLinux
+        {
+            /// <summary>
+            /// Linux
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-operatingsystemconfiguration.html#cfn-bedrockagentcore-runtime-operatingsystemconfiguration-linux
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: LinuxOperatingSystemConfiguration
+            /// </summary>
+            public Union<Humidifier.BedrockAgentCore.RuntimeTypes.LinuxOperatingSystemConfiguration, BaseFunction>? Linux { get; set; }
         }
 
         public class PrivateEndpoint : Humidifier.Base.BaseSubResource, IHaveBedrockAgentCoreRuntimeTypesSelfManagedLatticeResourceSelfManagedLatticeResource, IHaveBedrockAgentCoreRuntimeTypesManagedVpcResourceManagedVpcResource
@@ -789,6 +879,26 @@ namespace Humidifier.BedrockAgentCore
             public Union<string, BaseFunction>? Prefix { get; set; }
         }
 
+        public class S3CertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveBucketOwnerAccountId, IHaveUri
+        {
+            /// <summary>
+            /// BucketOwnerAccountId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3certificateconfiguration.html#cfn-bedrockagentcore-runtime-s3certificateconfiguration-bucketowneraccountid
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? BucketOwnerAccountId { get; set; }
+            /// <summary>
+            /// Uri
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-s3certificateconfiguration.html#cfn-bedrockagentcore-runtime-s3certificateconfiguration-uri
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Uri { get; set; }
+        }
+
         public class S3FilesAccessPointConfiguration : Humidifier.Base.BaseSubResource, IHaveMountPath, IHaveAccessPointArn
         {
             /// <summary>
@@ -835,6 +945,18 @@ namespace Humidifier.BedrockAgentCore
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? Prefix { get; set; }
+        }
+
+        public class SecretsManagerCertificateConfiguration : Humidifier.Base.BaseSubResource, IHaveSecretArn
+        {
+            /// <summary>
+            /// SecretArn
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-bedrockagentcore-runtime-secretsmanagercertificateconfiguration.html#cfn-bedrockagentcore-runtime-secretsmanagercertificateconfiguration-secretarn
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? SecretArn { get; set; }
         }
 
         public class SelfManagedLatticeResource : Humidifier.Base.BaseSubResource, IHaveResourceConfigurationIdentifier

@@ -3,7 +3,7 @@ namespace Humidifier.CodeDeploy
     using global::System.Collections.Generic;
     using DeploymentGroupTypes;
 
-    public class DeploymentGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveCodeDeployDeploymentGroupTypesOnPremisesTagSetOnPremisesTagSet, IHaveApplicationName, IHaveCodeDeployDeploymentGroupTypesDeploymentStyleDeploymentStyle, IHaveServiceRoleArn, IHaveCodeDeployDeploymentGroupTypesBlueGreenDeploymentConfigurationBlueGreenDeploymentConfiguration, IHaveStringListOfAutoScalingGroups, IHaveCodeDeployDeploymentGroupTypesEC2TagSetEc2TagSet, IHaveOutdatedInstancesStrategy, IHaveListOfCodeDeployDeploymentGroupTypesTriggerConfigTriggerConfigurations, IHaveCodeDeployDeploymentGroupTypesDeploymentDeployment, IHaveDeploymentConfigName, IHaveCodeDeployDeploymentGroupTypesAlarmConfigurationAlarmConfiguration, IHaveListOfCodeDeployDeploymentGroupTypesEC2TagFilterEc2TagFilters, IHaveTerminationHookEnabled_Boolean, IHaveCodeDeployDeploymentGroupTypesEc2DeploymentOptionsEc2DeploymentOptions, IHaveListOfCodeDeployDeploymentGroupTypesECSServiceECSServices, IHaveCodeDeployDeploymentGroupTypesAutoRollbackConfigurationAutoRollbackConfiguration, IHaveCodeDeployDeploymentGroupTypesLoadBalancerInfoLoadBalancerInfo, IHaveDeploymentGroupName, IHaveListOfCodeDeployDeploymentGroupTypesTagFilterOnPremisesInstanceTagFilters
+    public class DeploymentGroup : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveCodeDeployDeploymentGroupTypesOnPremisesTagSetOnPremisesTagSet, IHaveApplicationName, IHaveCodeDeployDeploymentGroupTypesDeploymentStyleDeploymentStyle, IHaveServiceRoleArn, IHaveCodeDeployDeploymentGroupTypesBlueGreenDeploymentConfigurationBlueGreenDeploymentConfiguration, IHaveStringListOfAutoScalingGroups, IHaveCodeDeployDeploymentGroupTypesEC2TagSetEc2TagSet, IHaveOutdatedInstancesStrategy, IHaveListOfCodeDeployDeploymentGroupTypesTriggerConfigTriggerConfigurations, IHaveCodeDeployDeploymentGroupTypesDeploymentDeployment, IHaveDeploymentConfigName, IHaveCodeDeployDeploymentGroupTypesAlarmConfigurationAlarmConfiguration, IHaveListOfCodeDeployDeploymentGroupTypesEC2TagFilterEc2TagFilters, IHaveTerminationHookEnabled_Boolean, IHaveCodeDeployDeploymentGroupTypesEc2DeploymentOptionsEc2DeploymentOptions, IHaveListOfCodeDeployDeploymentGroupTypesECSServiceECSServices, IHaveCodeDeployDeploymentGroupTypesAutoRollbackConfigurationAutoRollbackConfiguration, IHaveCodeDeployDeploymentGroupTypesLoadBalancerInfoLoadBalancerInfo, IHaveDeploymentGroupName, IHaveCodeDeployDeploymentGroupTypesDeploymentQueueDeploymentQueue, IHaveListOfCodeDeployDeploymentGroupTypesTagFilterOnPremisesInstanceTagFilters
     {
         public override string AWSTypeName { get => AWS.CodeDeploy.DeploymentGroup; }
         /// <summary>
@@ -169,6 +169,14 @@ namespace Humidifier.CodeDeploy
         /// </summary>
         public Union<IReadOnlyList<Humidifier.Tag>, IReadOnlyList<Union<Humidifier.Tag, BaseFunction>>, BaseFunction>? Tags { get; set; }
         /// <summary>
+        /// DeploymentQueue
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codedeploy-deploymentgroup.html#cfn-codedeploy-deploymentgroup-deploymentqueue
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: DeploymentQueue
+        /// </summary>
+        public Union<Humidifier.CodeDeploy.DeploymentGroupTypes.DeploymentQueue, BaseFunction>? DeploymentQueue { get; set; }
+        /// <summary>
         /// OnPremisesInstanceTagFilters
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-codedeploy-deploymentgroup.html#cfn-codedeploy-deploymentgroup-onpremisesinstancetagfilters
         /// Required: False
@@ -317,6 +325,18 @@ namespace Humidifier.CodeDeploy
             /// PrimitiveType: Boolean
             /// </summary>
             public Union<bool, BaseFunction>? IgnoreApplicationStopFailures { get; set; }
+        }
+
+        public class DeploymentQueue : Humidifier.Base.BaseSubResource, IHaveStatus
+        {
+            /// <summary>
+            /// Status
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codedeploy-deploymentgroup-deploymentqueue.html#cfn-codedeploy-deploymentgroup-deploymentqueue-status
+            /// Required: True
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? Status { get; set; }
         }
 
         public class DeploymentReadyOption : Humidifier.Base.BaseSubResource, IHaveWaitTimeInMinutes_Integer, IHaveActionOnTimeout

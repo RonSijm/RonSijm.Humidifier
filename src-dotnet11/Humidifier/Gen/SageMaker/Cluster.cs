@@ -122,7 +122,7 @@ namespace Humidifier.SageMaker
             public Union<string, BaseFunction>? AlarmName { get; set; }
         }
 
-        public class AutoPatchConfig : Humidifier.Base.BaseSubResource, IHavePatchingStrategy, IHaveSageMakerClusterTypesPatchSchedulePatchSchedule, IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig
+        public class AutoPatchConfig : Humidifier.Base.BaseSubResource, IHavePatchingStrategy, IHaveIdleWaitWindowInSeconds_Integer, IHaveSageMakerClusterTypesDrainPolicyDrainPolicy, IHaveSageMakerClusterTypesPatchSchedulePatchSchedule, IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig
         {
             /// <summary>
             /// PatchingStrategy
@@ -132,6 +132,22 @@ namespace Humidifier.SageMaker
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? PatchingStrategy { get; set; }
+            /// <summary>
+            /// IdleWaitWindowInSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-idlewaitwindowinseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? IdleWaitWindowInSeconds { get; set; }
+            /// <summary>
+            /// DrainPolicy
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-drainpolicy
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DrainPolicy
+            /// </summary>
+            public Union<Humidifier.SageMaker.ClusterTypes.DrainPolicy, BaseFunction>? DrainPolicy { get; set; }
             /// <summary>
             /// PatchSchedule
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-autopatchconfig.html#cfn-sagemaker-cluster-autopatchconfig-patchschedule
@@ -322,7 +338,7 @@ namespace Humidifier.SageMaker
             public Union<string, BaseFunction>? DnsName { get; set; }
         }
 
-        public class ClusterInstanceGroup : Humidifier.Base.BaseSubResource, IHaveSageMakerClusterTypesClusterSlurmConfigSlurmConfig, IHaveSageMakerClusterTypesClusterCapacityRequirementsCapacityRequirements, IHaveInstanceGroupName, IHaveListOfSageMakerClusterTypesClusterInstanceStorageConfigInstanceStorageConfigs, IHaveSageMakerClusterTypesClusterKubernetesConfigKubernetesConfig, IHaveSageMakerClusterTypesClusterNetworkInterfaceNetworkInterface, IHaveSageMakerClusterTypesClusterLifeCycleConfigLifeCycleConfig, IHaveTrainingPlanArn, IHaveThreadsPerCore_Integer, IHaveSageMakerClusterTypesVpcConfigOverrideVpcConfig, IHaveInstanceCount_Integer, IHaveStringListOfOnStartDeepHealthChecks, IHaveImageId, IHaveCurrentCount_Integer, IHaveSageMakerClusterTypesScheduledUpdateConfigScheduledUpdateConfig, IHaveSageMakerClusterTypesInstanceRequirementsInstanceRequirements, IHaveInstanceType, IHaveSageMakerClusterTypesAutoPatchConfigAutoPatchConfig, IHaveImageReleaseVersion, IHaveExecutionRole, IHaveMinInstanceCount_Integer
+        public class ClusterInstanceGroup : Humidifier.Base.BaseSubResource, IHaveSageMakerClusterTypesClusterSlurmConfigSlurmConfig, IHaveSageMakerClusterTypesClusterCapacityRequirementsCapacityRequirements, IHaveInstanceGroupName, IHaveListOfSageMakerClusterTypesClusterInstanceStorageConfigInstanceStorageConfigs, IHaveSageMakerClusterTypesClusterKubernetesConfigKubernetesConfig, IHaveSageMakerClusterTypesClusterNetworkInterfaceNetworkInterface, IHaveSageMakerClusterTypesClusterLifeCycleConfigLifeCycleConfig, IHaveTrainingPlanArn, IHaveThreadsPerCore_Integer, IHaveSageMakerClusterTypesVpcConfigOverrideVpcConfig, IHaveInstanceCount_Integer, IHaveStringListOfOnStartDeepHealthChecks, IHaveImageId, IHaveCurrentCount_Integer, IHaveSageMakerClusterTypesScheduledUpdateConfigScheduledUpdateConfig, IHaveSageMakerClusterTypesInstanceRequirementsInstanceRequirements, IHaveInstanceType, IHaveSageMakerClusterTypesDeploymentConfigDeploymentConfig, IHaveSageMakerClusterTypesAutoPatchConfigAutoPatchConfig, IHaveImageReleaseVersion, IHaveExecutionRole, IHaveMinInstanceCount_Integer
         {
             /// <summary>
             /// SlurmConfig
@@ -462,6 +478,14 @@ namespace Humidifier.SageMaker
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? InstanceType { get; set; }
+            /// <summary>
+            /// DeploymentConfig
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-clusterinstancegroup.html#cfn-sagemaker-cluster-clusterinstancegroup-deploymentconfig
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: DeploymentConfig
+            /// </summary>
+            public Union<Humidifier.SageMaker.ClusterTypes.DeploymentConfig, BaseFunction>? DeploymentConfig { get; set; }
             /// <summary>
             /// AutoPatchConfig
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-clusterinstancegroup.html#cfn-sagemaker-cluster-clusterinstancegroup-autopatchconfig
@@ -788,6 +812,26 @@ namespace Humidifier.SageMaker
             /// Type: RollingUpdatePolicy
             /// </summary>
             public Union<Humidifier.SageMaker.ClusterTypes.RollingUpdatePolicy, BaseFunction>? RollingUpdatePolicy { get; set; }
+        }
+
+        public class DrainPolicy : Humidifier.Base.BaseSubResource, IHaveOnDrainTimeout, IHaveDrainTimeoutInSeconds_Integer
+        {
+            /// <summary>
+            /// OnDrainTimeout
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-drainpolicy.html#cfn-sagemaker-cluster-drainpolicy-ondraintimeout
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? OnDrainTimeout { get; set; }
+            /// <summary>
+            /// DrainTimeoutInSeconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-sagemaker-cluster-drainpolicy.html#cfn-sagemaker-cluster-drainpolicy-draintimeoutinseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public Union<int, BaseFunction>? DrainTimeoutInSeconds { get; set; }
         }
 
         public class EnvironmentConfig : Humidifier.Base.BaseSubResource, IHaveSageMakerClusterTypesFSxLustreConfigFSxLustreConfig

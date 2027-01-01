@@ -29,6 +29,14 @@ namespace Humidifier.DRS
         /// </summary>
         public dynamic LaunchIntoSourceInstance { get; set; }
         /// <summary>
+        /// RecoveryMode
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-drs-launchconfigurationtemplate.html#cfn-drs-launchconfigurationtemplate-recoverymode
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic RecoveryMode { get; set; }
+        /// <summary>
         /// CopyPrivateIp
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-drs-launchconfigurationtemplate.html#cfn-drs-launchconfigurationtemplate-copyprivateip
         /// Required: False

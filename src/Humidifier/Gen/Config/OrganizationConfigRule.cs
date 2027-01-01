@@ -3,7 +3,7 @@ namespace Humidifier.Config
     using global::System.Collections.Generic;
     using OrganizationConfigRuleTypes;
 
-    public class OrganizationConfigRule : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveExcludedAccounts
+    public class OrganizationConfigRule : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveExcludedAccounts
     {
         public class Attributes
         {
@@ -45,6 +45,15 @@ namespace Humidifier.Config
         /// Type: OrganizationCustomPolicyRuleMetadata
         /// </summary>
         public Humidifier.Config.OrganizationConfigRuleTypes.OrganizationCustomPolicyRuleMetadata OrganizationCustomPolicyRuleMetadata { get; set; }
+        /// <summary>
+        /// Tags
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-config-organizationconfigrule.html#cfn-config-organizationconfigrule-tags
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: Tag
+        /// </summary>
+        public List<Humidifier.Tag> Tags { get; set; }
     }
 
     namespace OrganizationConfigRuleTypes

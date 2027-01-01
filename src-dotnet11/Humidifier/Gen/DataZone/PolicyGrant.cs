@@ -434,7 +434,7 @@ namespace Humidifier.DataZone
             public Union<Humidifier.DataZone.PolicyGrantTypes.DomainUnitFilterForProject, BaseFunction>? DomainUnitFilter { get; set; }
         }
 
-        public class ProjectPolicyGrantPrincipal : Humidifier.Base.BaseSubResource, IHaveProjectIdentifier, IHaveProjectDesignation, IHaveDataZonePolicyGrantTypesProjectGrantFilterProjectGrantFilter
+        public class ProjectPolicyGrantPrincipal : Humidifier.Base.BaseSubResource, IHaveProjectIdentifier, IHaveUserCreatedDesignationId, IHaveProjectDesignation, IHaveDataZonePolicyGrantTypesProjectGrantFilterProjectGrantFilter
         {
             /// <summary>
             /// ProjectIdentifier
@@ -444,6 +444,14 @@ namespace Humidifier.DataZone
             /// PrimitiveType: String
             /// </summary>
             public Union<string, BaseFunction>? ProjectIdentifier { get; set; }
+            /// <summary>
+            /// UserCreatedDesignationId
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-policygrant-projectpolicygrantprincipal.html#cfn-datazone-policygrant-projectpolicygrantprincipal-usercreateddesignationid
+            /// Required: False
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public Union<string, BaseFunction>? UserCreatedDesignationId { get; set; }
             /// <summary>
             /// ProjectDesignation
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-datazone-policygrant-projectpolicygrantprincipal.html#cfn-datazone-policygrant-projectpolicygrantprincipal-projectdesignation

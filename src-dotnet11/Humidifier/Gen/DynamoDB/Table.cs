@@ -3,7 +3,7 @@ namespace Humidifier.DynamoDB
     using global::System.Collections.Generic;
     using TableTypes;
 
-    public class Table : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDynamoDBTableTypesOnDemandThroughputOnDemandThroughput, IHaveDynamoDBTableTypesSSESpecificationSSESpecification, IHaveDynamoDBTableTypesKinesisStreamSpecificationKinesisStreamSpecification, IHaveDynamoDBTableTypesStreamSpecificationStreamSpecification, IHaveDynamoDBTableTypesContributorInsightsSpecificationContributorInsightsSpecification, IHaveDynamoDBTableTypesImportSourceSpecificationImportSourceSpecification, IHaveDynamoDBTableTypesPointInTimeRecoverySpecificationPointInTimeRecoverySpecification, IHaveDynamoDBTableTypesProvisionedThroughputProvisionedThroughput, IHaveDynamoDBTableTypesWarmThroughputWarmThroughput, IHaveListOfDynamoDBTableTypesVectorIndexVectorIndexes, IHaveTableName, IHaveListOfDynamoDBTableTypesAttributeDefinitionAttributeDefinitions, IHaveListOfDynamoDBTableTypesGlobalSecondaryIndexGlobalSecondaryIndexes, IHaveBillingMode, IHaveDynamoDBTableTypesResourcePolicyResourcePolicy, IHaveListOfDynamoDBTableTypesLocalSecondaryIndexLocalSecondaryIndexes, IHaveListOfDynamoDBTableTypesKeySchemaKeySchema, IHaveDeletionProtectionEnabled_Boolean, IHaveTableClass, IHaveDynamoDBTableTypesTimeToLiveSpecificationTimeToLiveSpecification
+    public class Table : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDynamoDBTableTypesOnDemandThroughputOnDemandThroughput, IHaveDynamoDBTableTypesSSESpecificationSSESpecification, IHaveDynamoDBTableTypesKinesisStreamSpecificationKinesisStreamSpecification, IHaveDynamoDBTableTypesStreamSpecificationStreamSpecification, IHaveDynamoDBTableTypesContributorInsightsSpecificationContributorInsightsSpecification, IHaveDynamoDBTableTypesImportSourceSpecificationImportSourceSpecification, IHaveDynamoDBTableTypesPointInTimeRecoverySpecificationPointInTimeRecoverySpecification, IHaveDynamoDBTableTypesProvisionedThroughputProvisionedThroughput, IHaveDynamoDBTableTypesWarmThroughputWarmThroughput, IHaveListOfDynamoDBTableTypesVectorIndexVectorIndexes, IHaveTableName, IHaveListOfDynamoDBTableTypesAttributeDefinitionAttributeDefinitions, IHaveBillingMode, IHaveListOfDynamoDBTableTypesGlobalSecondaryIndexGlobalSecondaryIndexes, IHaveDynamoDBTableTypesResourcePolicyResourcePolicy, IHaveListOfDynamoDBTableTypesKeySchemaKeySchema, IHaveListOfDynamoDBTableTypesLocalSecondaryIndexLocalSecondaryIndexes, IHaveDeletionProtectionEnabled_Boolean, IHaveTableClass, IHaveDynamoDBTableTypesTimeToLiveSpecificationTimeToLiveSpecification
     {
         public class Attributes
         {
@@ -104,6 +104,14 @@ namespace Humidifier.DynamoDB
         /// </summary>
         public Union<IReadOnlyList<Humidifier.DynamoDB.TableTypes.AttributeDefinition>, IReadOnlyList<Union<Humidifier.DynamoDB.TableTypes.AttributeDefinition, BaseFunction>>, BaseFunction>? AttributeDefinitions { get; set; }
         /// <summary>
+        /// BillingMode
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-billingmode
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public Union<string, BaseFunction>? BillingMode { get; set; }
+        /// <summary>
         /// GlobalSecondaryIndexes
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-globalsecondaryindexes
         /// Required: False
@@ -113,14 +121,6 @@ namespace Humidifier.DynamoDB
         /// </summary>
         public Union<IReadOnlyList<Humidifier.DynamoDB.TableTypes.GlobalSecondaryIndex>, IReadOnlyList<Union<Humidifier.DynamoDB.TableTypes.GlobalSecondaryIndex, BaseFunction>>, BaseFunction>? GlobalSecondaryIndexes { get; set; }
         /// <summary>
-        /// BillingMode
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-billingmode
-        /// Required: False
-        /// UpdateType: Mutable
-        /// PrimitiveType: String
-        /// </summary>
-        public Union<string, BaseFunction>? BillingMode { get; set; }
-        /// <summary>
         /// ResourcePolicy
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-resourcepolicy
         /// Required: False
@@ -128,15 +128,6 @@ namespace Humidifier.DynamoDB
         /// Type: ResourcePolicy
         /// </summary>
         public Union<Humidifier.DynamoDB.TableTypes.ResourcePolicy, BaseFunction>? ResourcePolicy { get; set; }
-        /// <summary>
-        /// LocalSecondaryIndexes
-        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-localsecondaryindexes
-        /// Required: False
-        /// UpdateType: Mutable
-        /// Type: List
-        /// ItemType: LocalSecondaryIndex
-        /// </summary>
-        public Union<IReadOnlyList<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex>, IReadOnlyList<Union<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex, BaseFunction>>, BaseFunction>? LocalSecondaryIndexes { get; set; }
 
         /// <summary>
         /// KeySchema
@@ -148,6 +139,15 @@ namespace Humidifier.DynamoDB
         /// </summary>
         [Required]
         public Union<IReadOnlyList<Humidifier.DynamoDB.TableTypes.KeySchema>, IReadOnlyList<Union<Humidifier.DynamoDB.TableTypes.KeySchema, BaseFunction>>, BaseFunction>? KeySchema { get; set; }
+        /// <summary>
+        /// LocalSecondaryIndexes
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-localsecondaryindexes
+        /// Required: False
+        /// UpdateType: Mutable
+        /// Type: List
+        /// ItemType: LocalSecondaryIndex
+        /// </summary>
+        public Union<IReadOnlyList<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex>, IReadOnlyList<Union<Humidifier.DynamoDB.TableTypes.LocalSecondaryIndex, BaseFunction>>, BaseFunction>? LocalSecondaryIndexes { get; set; }
         /// <summary>
         /// DeletionProtectionEnabled
         /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html#cfn-dynamodb-table-deletionprotectionenabled

@@ -1,8 +1,9 @@
 namespace Humidifier.RAM
 {
     using global::System.Collections.Generic;
+    using PermissionTypes;
 
-    public class Permission : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveName, IHaveTags, IHaveResourceType
+    public class Permission : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveName, IHaveTags, IHaveStatus, IHaveResourceType
     {
         public class Attributes
         {
@@ -13,6 +14,14 @@ namespace Humidifier.RAM
         }
 
         public override string AWSTypeName { get => AWS.RAM.Permission; }
+        /// <summary>
+        /// Status
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permission.html#cfn-ram-permission-status
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic Status { get; set; }
 
         /// <summary>
         /// ResourceType
@@ -23,6 +32,15 @@ namespace Humidifier.RAM
         /// </summary>
         [Required]
         public dynamic ResourceType { get; set; }
+        /// <summary>
+        /// PermissionTemplateParameters
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ram-permission.html#cfn-ram-permission-permissiontemplateparameters
+        /// Required: False
+        /// UpdateType: Immutable
+        /// Type: List
+        /// ItemType: PermissionTemplateParameterDeclaration
+        /// </summary>
+        public List<Humidifier.RAM.PermissionTypes.PermissionTemplateParameterDeclaration> PermissionTemplateParameters { get; set; }
 
         /// <summary>
         /// PolicyTemplate
@@ -43,5 +61,36 @@ namespace Humidifier.RAM
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
         public dynamic Name { get => GivenName; set => GivenName = value; }
+    }
+
+    namespace PermissionTypes
+    {
+        public class PermissionTemplateParameterDeclaration : Humidifier.Base.BaseSubResource, IHaveName, IHaveDescription, IHaveType
+        {
+            /// <summary>
+            /// Type
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-type
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Type { get; set; }
+            /// <summary>
+            /// Description
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-description
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Description { get; set; }
+            /// <summary>
+            /// Name
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ram-permission-permissiontemplateparameterdeclaration.html#cfn-ram-permission-permissiontemplateparameterdeclaration-name
+            /// Required: True
+            /// UpdateType: Immutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Name { get; set; }
+        }
     }
 }

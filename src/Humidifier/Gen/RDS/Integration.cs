@@ -1,6 +1,7 @@
 namespace Humidifier.RDS
 {
     using global::System.Collections.Generic;
+    using IntegrationTypes;
 
     public class Integration : Humidifier.Base.BaseResource, IHaveImpliedResourceName, IHaveTags, IHaveDescription, IHaveTargetArn, IHaveSourceArn, IHaveKMSKeyId, IHaveIntegrationName
     {
@@ -8,6 +9,7 @@ namespace Humidifier.RDS
         {
             public static string IntegrationArn =  "IntegrationArn" ;
             public static string CreateTime =  "CreateTime" ;
+            public static string Statistics =  "Statistics" ;
         }
 
         public override string AWSTypeName { get => AWS.RDS.Integration; }
@@ -74,5 +76,52 @@ namespace Humidifier.RDS
         /// ItemType: Tag
         /// </summary>
         public List<Humidifier.Tag> Tags { get; set; }
+        /// <summary>
+        /// DataRules
+        /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-integration.html#cfn-rds-integration-datarules
+        /// Required: False
+        /// UpdateType: Mutable
+        /// PrimitiveType: String
+        /// </summary>
+        public dynamic DataRules { get; set; }
+    }
+
+    namespace IntegrationTypes
+    {
+        public class IntegrationStatistics : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// ReplicationLagMilliseconds
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-integration-integrationstatistics.html#cfn-rds-integration-integrationstatistics-replicationlagmilliseconds
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Long
+            /// </summary>
+            public dynamic ReplicationLagMilliseconds { get; set; }
+            /// <summary>
+            /// TablesDropped
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-integration-integrationstatistics.html#cfn-rds-integration-integrationstatistics-tablesdropped
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Long
+            /// </summary>
+            public dynamic TablesDropped { get; set; }
+            /// <summary>
+            /// TablesReplicating
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-integration-integrationstatistics.html#cfn-rds-integration-integrationstatistics-tablesreplicating
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Long
+            /// </summary>
+            public dynamic TablesReplicating { get; set; }
+            /// <summary>
+            /// TablesErrored
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-rds-integration-integrationstatistics.html#cfn-rds-integration-integrationstatistics-tableserrored
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Long
+            /// </summary>
+            public dynamic TablesErrored { get; set; }
+        }
     }
 }

@@ -165,6 +165,18 @@ namespace Humidifier.EC2
 
     namespace VPNConnectionTypes
     {
+        public class AdditionalKeyExchangeMethodsRequestListValue : Humidifier.Base.BaseSubResource, IHaveValue
+        {
+            /// <summary>
+            /// Value
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-additionalkeyexchangemethodsrequestlistvalue.html#cfn-ec2-vpnconnection-additionalkeyexchangemethodsrequestlistvalue-value
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic Value { get; set; }
+        }
+
         public class CloudwatchLogOptionsSpecification : Humidifier.Base.BaseSubResource, IHaveLogGroupArn
         {
             /// <summary>
@@ -301,6 +313,35 @@ namespace Humidifier.EC2
             public dynamic Value { get; set; }
         }
 
+        public class VpnAdditionalKeyExchangeSpecification : Humidifier.Base.BaseSubResource
+        {
+            /// <summary>
+            /// Requirement
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-requirement
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: String
+            /// </summary>
+            public dynamic Requirement { get; set; }
+            /// <summary>
+            /// KeyExchangeMethods
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-keyexchangemethods
+            /// Required: False
+            /// UpdateType: Mutable
+            /// Type: List
+            /// ItemType: AdditionalKeyExchangeMethodsRequestListValue
+            /// </summary>
+            public List<Humidifier.EC2.VPNConnectionTypes.AdditionalKeyExchangeMethodsRequestListValue> KeyExchangeMethods { get; set; }
+            /// <summary>
+            /// AdditionalKeyExchangeRound
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpnadditionalkeyexchangespecification.html#cfn-ec2-vpnconnection-vpnadditionalkeyexchangespecification-additionalkeyexchangeround
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic AdditionalKeyExchangeRound { get; set; }
+        }
+
         public class VpnTunnelLogOptionsSpecification : Humidifier.Base.BaseSubResource
         {
             /// <summary>
@@ -355,9 +396,9 @@ namespace Humidifier.EC2
             /// Required: False
             /// UpdateType: Mutable
             /// Type: List
-            /// PrimitiveItemType: Json
+            /// ItemType: VpnAdditionalKeyExchangeSpecification
             /// </summary>
-            public List<dynamic> Phase2AdditionalKeyExchanges { get; set; }
+            public List<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification> Phase2AdditionalKeyExchanges { get; set; }
             /// <summary>
             /// TunnelInsideCidr
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpntunneloptionsspecification.html#cfn-ec2-vpnconnection-vpntunneloptionsspecification-tunnelinsidecidr
@@ -430,9 +471,9 @@ namespace Humidifier.EC2
             /// Required: False
             /// UpdateType: Mutable
             /// Type: List
-            /// PrimitiveItemType: Json
+            /// ItemType: VpnAdditionalKeyExchangeSpecification
             /// </summary>
-            public List<dynamic> Phase1AdditionalKeyExchanges { get; set; }
+            public List<Humidifier.EC2.VPNConnectionTypes.VpnAdditionalKeyExchangeSpecification> Phase1AdditionalKeyExchanges { get; set; }
             /// <summary>
             /// Phase2LifetimeSeconds
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-vpnconnection-vpntunneloptionsspecification.html#cfn-ec2-vpnconnection-vpntunneloptionsspecification-phase2lifetimeseconds

@@ -87,6 +87,14 @@ namespace Humidifier.IAM
             /// </summary>
             public dynamic PasswordResetRequired { get; set; }
             /// <summary>
+            /// MaxSigninSessionDuration
+            /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-user-loginprofile.html#cfn-iam-user-loginprofile-maxsigninsessionduration
+            /// Required: False
+            /// UpdateType: Mutable
+            /// PrimitiveType: Integer
+            /// </summary>
+            public dynamic MaxSigninSessionDuration { get; set; }
+            /// <summary>
             /// Password
             /// http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-iam-user-loginprofile.html#cfn-iam-user-loginprofile-password
             /// Required: True
